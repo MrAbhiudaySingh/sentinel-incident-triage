@@ -61,7 +61,7 @@ def test_ungrounded_model_output_falls_back_to_rules(pool, patch):
     report = with_models(pool, local=Fake("ollama", False, {**GOOD, **patch}))
     assert report.analysis.provider == "rules"
     assert report.probable_root_cause.service == "orders-api"
-    assert any("output was not used" in l for l in report.investigation_limitations)
+    assert any("output was not used" in line for line in report.investigation_limitations)
 
 
 def test_local_failure_and_cloud_failure_still_produce_a_report(pool):

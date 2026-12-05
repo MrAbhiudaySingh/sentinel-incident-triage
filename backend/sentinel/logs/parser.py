@@ -3,7 +3,8 @@
 import json
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from typing import Any, TypedDict
 
 from ..schemas import LogLevel
 
@@ -54,7 +55,7 @@ def normalise_timestamp(value: object) -> str | None:
     try:
         if isinstance(value, (int, float)):
             seconds = value / 1000 if value > 1e11 else value
-            parsed = datetime.fromtimestamp(seconds, timezone.utc)
+            parsed = datetime.fromtimestamp(seconds, UTC)
         else:
             text = str(value).strip().replace(",", ".")
             if re.fullmatch(r"[A-Z][a-z]{2} [ \d]\d \d\d:\d\d:\d\d", text):
@@ -65,20 +66,31 @@ def normalise_timestamp(value: object) -> str | None:
             else:
                 parsed = datetime.fromisoformat(text)
         if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=timezone.utc)
-        return parsed.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+            parsed = parsed.replace(tzinfo=UTC)
+        return parsed.astimezone(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     except (ValueError, OverflowError, OSError):
         return None
 
 
-def _first(data: dict, *keys: str):
+class Fields(TypedDict):
+    """The parts of a record that come from the content of its first line."""
+
+    timestamp: str | None
+    level: LogLevel
+    service: str
+    message: str
+    stack: str | None
+    trace_id: str | None
+
+
+def _first(data: dict[str, Any], *keys: str) -> Any:
     for key in keys:
         if data.get(key) not in (None, ""):
             return data[key]
     return None
 
 
-def _parse_json(line: str) -> dict | None:
+def _parse_json(line: str) -> dict[str, Any] | None:
     if not line.startswith("{"):
         return None
     try:
@@ -88,7 +100,7 @@ def _parse_json(line: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
-def _parse_line(line: str, default_service: str) -> tuple[dict, bool]:
+def _parse_line(line: str, default_service: str) -> tuple[Fields, bool]:
     """Return record fields and whether the line starts a new event."""
     data = _parse_json(line)
     if data is not None:
@@ -147,7 +159,7 @@ def parse_log(filename: str, text: str) -> list[Record]:
     default_service = re.sub(r"\.[^.]+$", "", filename)[:64] or "unknown"
     lines = text.splitlines()
     # In timestamped files any unrecognised line belongs to the event above it.
-    timestamped = any(ISO.match(l) or SYSLOG.match(l) or EPOCH.match(l) for l in lines[:200])
+    timestamped = any(ISO.match(x) or SYSLOG.match(x) or EPOCH.match(x) for x in lines[:200])
     records: list[Record] = []
     for number, line in enumerate(lines, 1):
         line = line[:MAX_LINE]
@@ -158,8 +170,8 @@ def parse_log(filename: str, text: str) -> list[Record]:
         if timestamped:
             # "Error: ..." inside a trace looks like a level; only a timestamp or JSON starts a new event
             started = bool(ISO.match(line) or SYSLOG.match(line) or EPOCH.match(line) or _parse_json(line))
-        continues = not started and previous is not None and (timestamped or CONTINUATION.match(line))
-        if continues and previous.line_end - previous.line_start < MAX_CONTINUATION:
+        continues = not started and (timestamped or CONTINUATION.match(line))
+        if previous and continues and previous.line_end - previous.line_start < MAX_CONTINUATION:
             previous.raw += "\n" + line
             previous.line_end = number
             previous.stack = f"{previous.stack}\n{line}" if previous.stack else line

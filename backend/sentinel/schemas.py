@@ -5,11 +5,11 @@ The report contains no wall-clock values, so identical inputs give identical JSO
 """
 
 from enum import Enum
-from typing import Literal
+from typing import Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION: Final = "1.0"
 
 # where an engineer has got to with an investigation; not part of the report itself
 Workflow = Literal["open", "investigating", "mitigated", "resolved"]

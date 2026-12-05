@@ -59,7 +59,7 @@ def main(source: str) -> None:
     for i in FRAMES:
         frame = sheet.crop((i * W, 0, (i + 1) * W, H)).filter(ImageFilter.GaussianBlur(1))
         traced = soften(soften(outline(frame)))
-        shape = [max(new * (1 + ripple), old) for new, old, ripple in zip(traced, shapes[-1], texture)]  # ink only spreads
+        shape = [max(new * (1 + ripple), old) for new, old, ripple in zip(traced, shapes[-1], texture, strict=True)]  # ink only spreads
         shapes.append(shape)
     shapes.append([FULL * (1.15 + ripple) for ripple in texture])
     rows = ",\n".join("  [" + ",".join(str(round(r)) for r in s) + "]" for s in shapes)

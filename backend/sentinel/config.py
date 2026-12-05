@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     max_concurrent_analyses: int = 2
 
 
-def allow_port(settings: Settings, port: int):
+def allow_port(settings: Settings, port: int) -> None:
     """Trust the UI's own origin when the server runs on a chosen port."""
     settings.allowed_origins += f",http://127.0.0.1:{port},http://localhost:{port}"
 

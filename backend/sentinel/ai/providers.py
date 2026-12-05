@@ -4,7 +4,7 @@ import json
 import os
 import time
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 from urllib.parse import urlsplit
 
 import httpx
@@ -107,7 +107,8 @@ class OllamaProvider:
 class AnthropicProvider:
     name, is_cloud = "anthropic", True
 
-    def __init__(self, settings: Settings, client=None):
+    def __init__(self, settings: Settings, client: Any = None) -> None:
+        # client: an anthropic.Anthropic, or a stand-in with the same call in tests
         self.model = settings.anthropic_model
         self._settings = settings
         self._client = client
@@ -151,6 +152,6 @@ class AnthropicProvider:
             raise ProviderError("unavailable", "Anthropic client is not configured") from None
         if response.stop_reason in ("refusal", "max_tokens"):
             raise ProviderError("invalid_output", f"model stopped early: {response.stop_reason}")
-        text = "".join(block.text for block in response.content if block.type == "text")
+        text = "".join(getattr(block, "text", "") for block in response.content if block.type == "text")
         return Completion(_load(text), response.usage.input_tokens, response.usage.output_tokens,
                           int((time.perf_counter() - started) * 1000))

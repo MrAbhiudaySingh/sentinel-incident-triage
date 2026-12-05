@@ -58,7 +58,7 @@ def test_insufficient_evidence_is_inconclusive():
     report = run({"a.log": "2026-01-01T10:00:00Z ERROR [web] request failed with 502"}).report
     assert report.status == ReportStatus.INCONCLUSIVE and report.probable_root_cause is None
     assert report.remediation_checklist == [] and report.confidence.score == 0
-    assert any("Missing evidence" in l for l in report.investigation_limitations)
+    assert any("Missing evidence" in line for line in report.investigation_limitations)
 
 
 def test_contradictory_evidence_is_inconclusive_with_alternatives():

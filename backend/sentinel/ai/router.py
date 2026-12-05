@@ -34,8 +34,8 @@ class Complexity:
 def route(policy: AiPolicy, complexity: Complexity, local: Provider | None, cloud: Provider | None) \
         -> list[tuple[Provider, str]]:
     """Providers to try in order, each with the reason. An empty list means rules only."""
-    local_ok = bool(local and policy.use_local_model and local.health()[0])
-    cloud_ok = bool(cloud and policy.cloud_permitted and cloud.health()[0])
+    usable_local = local if local and policy.use_local_model and local.health()[0] else None
+    usable_cloud = cloud if cloud and policy.cloud_permitted and cloud.health()[0] else None
     hard = []
     if complexity.services >= policy.complexity_services:
         hard.append(f"{complexity.services} services involved")
@@ -45,15 +45,17 @@ def route(policy: AiPolicy, complexity: Complexity, local: Provider | None, clou
         hard.append("evidence is too large for the local model")
 
     plan: list[tuple[Provider, str]] = []
-    if local_ok and cloud_ok:
+    if usable_local and usable_cloud:
         if hard:
-            plan = [(cloud, "cloud first: " + "; ".join(hard)), (local, "local fallback after cloud failure")]
+            plan = [(usable_cloud, "cloud first: " + "; ".join(hard)),
+                    (usable_local, "local fallback after cloud failure")]
         else:
-            plan = [(local, "local first: routine complexity"), (cloud, "cloud fallback after local failure")]
-    elif local_ok:
-        plan = [(local, "local model: cloud not permitted or not configured")]
-    elif cloud_ok:
-        plan = [(cloud, "cloud model: local model unavailable")]
+            plan = [(usable_local, "local first: routine complexity"),
+                    (usable_cloud, "cloud fallback after local failure")]
+    elif usable_local:
+        plan = [(usable_local, "local model: cloud not permitted or not configured")]
+    elif usable_cloud:
+        plan = [(usable_cloud, "cloud model: local model unavailable")]
     if complexity.prompt_chars > policy.max_local_prompt_chars:
         plan = [p for p in plan if p[0].is_cloud]
     return plan

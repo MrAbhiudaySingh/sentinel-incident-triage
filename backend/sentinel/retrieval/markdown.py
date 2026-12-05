@@ -86,7 +86,7 @@ def chunk_document(document: Document) -> list[Chunk]:
             while last >= first and not lines[last].strip():
                 last -= 1
             body = lines[first:last + 1]
-            if any(l.strip() and not HEADING.match(l) for l in body):
+            if any(line.strip() and not HEADING.match(line) for line in body):
                 chunks.append(Chunk(document.document_id, document.path, sections[start] or document.path,
                                     first + 1, last + 1, "\n".join(body)))
             start = index

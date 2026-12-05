@@ -29,7 +29,8 @@ Explain the causal reasoning in plain sentences. Do not write shell commands, SQ
 Separate what the logs show from what you infer."""
 
 SHELLISH = re.compile(
-    r"`[^`]+`|\b(?:sudo|kubectl|rm -\w+|systemctl|psql|redis-cli|helm|docker (?:run|rm|exec)|curl -|DROP TABLE)\b", re.I)
+    r"`[^`]+`|\b(?:sudo|kubectl|rm -\w+|systemctl|psql|redis-cli|helm|docker (?:run|rm|exec)|curl -|DROP TABLE)\b",
+    re.I)
 
 
 def build_prompt(hypotheses: list[dict], evidence: list[dict], steps: list[dict]) -> str:

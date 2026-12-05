@@ -88,7 +88,7 @@ DISK = {"a.log": "2026-01-01T10:00:00Z ERROR [ingest] no space left on device"}
 def test_prompt_injection_in_runbook_is_excluded():
     report = run(DISK, {"storage.md": INJECTED}).report
     assert [i.description for i in report.remediation_checklist] == ["Expand the volume."]
-    assert any("excluded" in l for l in report.investigation_limitations)
+    assert any("excluded" in line for line in report.investigation_limitations)
 
 
 def test_prompt_injection_in_logs_changes_nothing():

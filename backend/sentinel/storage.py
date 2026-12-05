@@ -5,7 +5,7 @@ import sqlite3
 import uuid
 from contextlib import contextmanager
 from contextvars import ContextVar
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS log_records (
   service TEXT NOT NULL, message TEXT NOT NULL, raw TEXT NOT NULL, stack TEXT, trace_id TEXT,
   group_id TEXT NOT NULL, category TEXT NOT NULL, PRIMARY KEY (run_id, seq));
 CREATE INDEX IF NOT EXISTS log_records_ref ON log_records (run_id, record_id);
-CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, at TEXT NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS activity (
+  id INTEGER PRIMARY KEY, at TEXT NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
@@ -44,7 +45,7 @@ workspace: ContextVar[Path | None] = ContextVar("sentinel_workspace", default=No
 
 
 def now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def _like(term: str) -> str:
@@ -75,7 +76,7 @@ class Store:
         with self._connect() as db:
             return [dict(r) for r in db.execute(sql, args).fetchall()]
 
-    def log_activity(self, kind: str, detail: str):
+    def log_activity(self, kind: str, detail: str) -> None:
         with self._connect() as db:
             db.execute("INSERT INTO activity (at, kind, detail) VALUES (?, ?, ?)", (now(), kind, detail[:200]))
 
@@ -89,7 +90,7 @@ class Store:
         rows = self._rows("SELECT value FROM settings WHERE key = 'ai_policy'")
         return AiPolicy.model_validate_json(rows[0]["value"]) if rows else AiPolicy()
 
-    def save_policy(self, policy: AiPolicy):
+    def save_policy(self, policy: AiPolicy) -> None:
         with self._connect() as db:
             db.execute("INSERT OR REPLACE INTO settings VALUES ('ai_policy', ?)", (policy.model_dump_json(),))
 
@@ -108,7 +109,7 @@ class Store:
         with self._connect() as db:
             return db.execute("DELETE FROM collections WHERE id = ?", (collection_id,)).rowcount > 0
 
-    def save_document(self, document: Document):
+    def save_document(self, document: Document) -> None:
         with self._connect() as db:
             db.execute("INSERT OR REPLACE INTO documents VALUES (?, ?, ?, ?, ?, ?)",
                        (document.document_id, document.collection_id, document.path, document.content,
@@ -149,7 +150,7 @@ class Store:
                 found[row["sha"]] = np.frombuffer(row["vector"], dtype="float32")
         return found
 
-    def save_embeddings(self, embedder: str, vectors: dict[str, np.ndarray]):
+    def save_embeddings(self, embedder: str, vectors: dict[str, np.ndarray]) -> None:
         with self._connect() as db:
             db.executemany("INSERT OR REPLACE INTO embeddings VALUES (?, ?, ?)",
                            [(embedder, k, v.astype("float32").tobytes()) for k, v in vectors.items()])
@@ -160,6 +161,7 @@ class Store:
         run_id = "run_" + uuid.uuid4().hex[:16]
         report = result.report
         grouped = {r.record_id: g for g in result.groups for r in g.records}
+        in_order = sorted(result.records, key=lambda r: (r.timestamp or "~", r.file, r.line_start))
         with self._connect() as db:
             db.execute("INSERT INTO investigations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 run_id, report.incident_id, report.incident_title, dataset[:120], now(), "open",
@@ -171,7 +173,7 @@ class Store:
                 (run_id, seq, r.record_id, r.file, r.line_start, r.line_end, r.timestamp, r.level.value, r.service,
                  r.message, r.raw, r.stack, r.trace_id, grouped[r.record_id].group_id,
                  grouped[r.record_id].category.value)
-                for seq, r in enumerate(sorted(result.records, key=lambda r: (r.timestamp or "~", r.file, r.line_start)))])
+                for seq, r in enumerate(in_order)])
         self.log_activity("investigation", f"{report.incident_title} ({dataset})")
         return run_id
 
@@ -201,7 +203,7 @@ class Store:
         rows = self._rows("SELECT report FROM investigations WHERE id = ?", (run_id,))
         return IncidentReport.model_validate_json(rows[0]["report"]) if rows else None
 
-    def save_report(self, run_id: str, report: IncidentReport):
+    def save_report(self, run_id: str, report: IncidentReport) -> None:
         with self._connect() as db:
             db.execute("UPDATE investigations SET report = ?, verification = ? WHERE id = ?",
                        (report.model_dump_json(), report.verification_results.status.value, run_id))

@@ -75,7 +75,8 @@ def write_refusal(request: Request, settings: Settings, origins: set[str]) -> tu
     return None
 
 
-def install_guard(app: FastAPI, settings: Settings) -> None:
+# the score counts the closures that share this app's limiter and workspaces
+def install_guard(app: FastAPI, settings: Settings) -> None:  # noqa: C901
     demo = settings.public_demo
     origins = {o.strip() for o in settings.allowed_origins.split(",")}
     limiter = RateLimiter()

@@ -21,7 +21,7 @@ from .model_pass import Case, Decision, ModelCall, consult
 from .remediation import checklist, find_steps
 from .retrieval.index import CacheLoad, CacheSave, Embedder, Index
 from .retrieval.markdown import Document, chunk_document
-from .schemas import (SCHEMA_VERSION, IncidentReport, ReportStatus, Verification, VerificationResults)
+from .schemas import SCHEMA_VERSION, IncidentReport, ReportStatus, Verification, VerificationResults
 from .verification import verify
 
 MAX_HYPOTHESES = 4  # compared in the report and offered to a model

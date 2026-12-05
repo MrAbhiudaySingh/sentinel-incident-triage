@@ -104,13 +104,13 @@ class Workspaces:
                     yield path, status.st_mtime, status.st_size
 
 
-def _create(path: Path):
+def _create(path: Path) -> None:
     with closing(sqlite3.connect(path)) as db:
         db.execute("PRAGMA auto_vacuum = FULL")  # deleting an investigation gives its space back
         db.executescript(SCHEMA)
 
 
-def _remove(path: Path):
+def _remove(path: Path) -> None:
     for name in (path, path.with_name(path.name + "-journal")):
         with suppress(OSError):  # still open elsewhere: the next sweep tries again
             name.unlink(missing_ok=True)

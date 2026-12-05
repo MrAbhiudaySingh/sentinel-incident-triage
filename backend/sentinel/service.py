@@ -11,6 +11,7 @@ from .ingest import IngestError, read_folder, unique_names
 from .logs.parser import parse_log
 from .retrieval.index import Embedder, Index, make_embedder
 from .retrieval.markdown import chunk_document, make_document
+from .schemas import IncidentReport
 from .storage import Store
 from .verification import verify
 
@@ -76,7 +77,7 @@ class Service:
                              self.store.load_embeddings, self.store.save_embeddings)
         return self.store.save_investigation(result, logs, dataset, collection_ids)
 
-    def reverify(self, run_id: str):
+    def reverify(self, run_id: str) -> IncidentReport | None:
         """Re-check a stored report against the runbooks as they are now."""
         report, row = self.store.report(run_id), self.store.investigation(run_id)
         if report is None or row is None:

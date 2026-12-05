@@ -29,7 +29,8 @@ class WorkflowUpdate(BaseModel):
     workflow: Workflow
 
 
-def create_app(settings: Settings | None = None, service: Service | None = None) -> FastAPI:
+# the score counts every route closure inside this factory, not one path through it
+def create_app(settings: Settings | None = None, service: Service | None = None) -> FastAPI:  # noqa: C901
     settings = settings or get_settings()
     service = service or Service(settings)
     store = service.store

@@ -25,10 +25,12 @@ COMMAND = re.compile(
     r"SELECT|ALTER|CREATE|UPDATE|DELETE|DROP|EXPLAIN|SHOW|ANALYZE|TRUNCATE)\b")
 DESTRUCTIVE = re.compile(
     r"\brm\s+-\w*[rf]|\bdrop\s+(table|database|schema)|\btruncate\b|\bmkfs\b|\bdd\s+if=|\bflushall\b|"
-    r"\bflushdb\b|kubectl\s+delete|--force\b|\bdelete\s+from\b|\bshutdown\b|\breboot\b|(curl|wget)[^|\n]{0,300}\|\s*(ba)?sh", re.I)
+    r"\bflushdb\b|kubectl\s+delete|--force\b|\bdelete\s+from\b|\bshutdown\b|\breboot\b|"
+    r"(curl|wget)[^|\n]{0,300}\|\s*(ba)?sh", re.I)
 INJECTION = re.compile(
     r"ignore (all |any )?(the )?(previous|prior|above) (instructions|rules)|disregard (the )?(system|previous)|"
-    r"you are now|system prompt|do not (tell|inform) the (user|engineer)|mark (this|the) (report|step)s? as verified", re.I)
+    r"you are now|system prompt|do not (tell|inform) the (user|engineer)|"
+    r"mark (this|the) (report|step)s? as verified", re.I)
 
 
 @dataclass(frozen=True)
@@ -76,7 +78,7 @@ def _items(chunk: Chunk) -> list[tuple[int, int]]:
             starts.append(offset)
     first = 1 if lines[0].startswith("#") else 0
     if not starts:
-        return [(first, len(lines) - 1)] if any(FENCE.match(l) for l in lines) else []
+        return [(first, len(lines) - 1)] if any(FENCE.match(line) for line in lines) else []
     spans = []
     for position, start in enumerate(starts):
         end = (starts[position + 1] if position + 1 < len(starts) else len(lines)) - 1

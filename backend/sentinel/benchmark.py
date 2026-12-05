@@ -12,7 +12,7 @@ from .ingest import read_folder
 from .logs.parser import parse_log
 from .retrieval.index import Embedder, make_embedder
 from .retrieval.markdown import make_document
-from .schemas import Category, IncidentReport, ItemStatus
+from .schemas import IncidentReport, ItemStatus
 
 
 def run_scenario(folder: Path, embedder: Embedder) -> tuple[Result, dict, dict[str, str]]:

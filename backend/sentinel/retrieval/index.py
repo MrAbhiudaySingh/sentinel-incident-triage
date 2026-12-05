@@ -5,8 +5,10 @@ import logging
 import math
 import re
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Protocol
+from itertools import pairwise
+from typing import Protocol
 
 import faiss
 import numpy as np
@@ -37,7 +39,7 @@ class HashEmbedder:
         vectors = np.zeros((len(texts), 512), dtype="float32")
         for row, text in enumerate(texts):
             words = tokens(text)
-            for term, count in Counter(words + [" ".join(p) for p in zip(words, words[1:])]).items():
+            for term, count in Counter(words + [" ".join(p) for p in pairwise(words)]).items():
                 digest = hashlib.blake2b(term.encode(), digest_size=8).digest()
                 slot = int.from_bytes(digest[:4], "little") % 512
                 vectors[row, slot] += (1 if digest[4] & 1 else -1) * (1 + math.log(count))
@@ -93,10 +95,10 @@ class Index:
             return
         keys = [c.sha256 for c in chunks]
         cached = load(embedder.name, keys) if load else {}
-        missing = {k: c for k, c in zip(keys, chunks) if k not in cached}
+        missing = {k: c for k, c in zip(keys, chunks, strict=True) if k not in cached}
         if missing:
             vectors = embedder.embed([f"{c.section}\n{c.text}" for c in missing.values()])
-            fresh = dict(zip(missing, vectors))
+            fresh = dict(zip(missing, vectors, strict=True))
             cached.update(fresh)
             self.embedded = len(fresh)
             if save:
@@ -112,7 +114,7 @@ class Index:
     def _bm25(self, query: list[str]) -> list[float]:
         total = len(self.chunks)
         scores = []
-        for terms, length in zip(self._terms, self._lengths):
+        for terms, length in zip(self._terms, self._lengths, strict=True):
             score = 0.0
             for term in set(query):
                 if tf := terms.get(term):
@@ -125,7 +127,7 @@ class Index:
         if self._faiss is None:
             return []
         similarity, ids = self._faiss.search(self.embedder.embed([query]), len(self.chunks))
-        semantic = {int(i): max(float(s), 0.0) for s, i in zip(similarity[0], ids[0])}
+        semantic = {int(i): max(float(s), 0.0) for s, i in zip(similarity[0], ids[0], strict=True)}
         keyword = self._bm25(tokens(query))
         peak = max(keyword) or 1.0
         hits = [Hit(c, round(0.5 * semantic[i] + 0.5 * keyword[i] / peak, 4),

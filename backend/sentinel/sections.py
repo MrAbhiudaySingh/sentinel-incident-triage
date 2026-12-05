@@ -6,8 +6,18 @@ from .correlation import FAILING_LEVELS, NO_COMPETITOR_MARGIN, Candidate, Relati
 from .evidence import first_record
 from .logs.pipeline import Group
 from .logs.signatures import SYMPTOM, match_failure
-from .schemas import (AffectedService, Anomaly, Category, Confidence, Hypothesis, LogLevel, Role, RootCause, Severity,
-                      TimelineEntry)
+from .schemas import (
+    AffectedService,
+    Anomaly,
+    Category,
+    Confidence,
+    Hypothesis,
+    LogLevel,
+    Role,
+    RootCause,
+    Severity,
+    TimelineEntry,
+)
 
 CHAIN_LINKS = 7
 TIMELINE_ENTRIES = 100

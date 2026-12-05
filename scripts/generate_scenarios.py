@@ -3,11 +3,11 @@
 import json
 import random
 import shutil
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "benchmarks" / "scenarios"
-START = datetime(2026, 11, 14, 9, 40, tzinfo=timezone.utc)
+START = datetime(2026, 11, 14, 9, 40, tzinfo=UTC)
 
 NOISE = [
     ("INFO", "GET /healthz 200 in {ms}ms"),
