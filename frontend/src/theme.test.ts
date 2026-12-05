@@ -24,20 +24,27 @@ beforeEach(() => {
   vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => queue.push(frame));
   vi.stubGlobal("cancelAnimationFrame", () => { queue = []; });
 });
-afterEach(() => { step(0); step(1e9); document.body.innerHTML = ""; });
+afterEach(() => { step(0); step(1e9); step(2e9); document.body.innerHTML = ""; });
 
 test("ink covers the page, the theme changes underneath, then the ink recedes", () => {
   setTheme("dark");
   expect(ink()).toHaveLength(1);
-  step(1000); step(1500);
+  step(1000); step(1300);
   expect(root.dataset.theme).toBe("light");
-  step(1950);
+  step(1610);
   expect(root.dataset.theme).toBe("dark");
+  step(1700); step(2350);
   expect(ink()).toHaveLength(1);
-  step(3100);
-  expect(ink()).toHaveLength(1);
-  step(3300);
+  step(2410);
   expect(ink()).toHaveLength(0);
+});
+
+test("the ink never stands still: apart from the theme change itself, each moment looks different", () => {
+  setTheme("dark");
+  const seen: string[] = [];
+  for (let time = 1000; ink().length; time += 40) { drawn = []; step(time); if (ink().length) seen.push(drawn.join()); }
+  expect(seen.filter((look, i) => look === seen[i - 1]).length).toBeLessThanOrEqual(1);
+  expect(seen.length * 40).toBeLessThanOrEqual(1500);
 });
 
 test("every display frame differs: neighbouring ink frames are blended, not stepped", () => {
