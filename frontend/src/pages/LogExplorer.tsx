@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import type { Facets, LogPage, LogRow, Summary } from "../api";
 import { Histogram } from "../charts";
 import { Badge, clock, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+import { Illustration } from "../art";
 
 const LIMIT = 100;
 
@@ -173,9 +174,9 @@ export default function LogExplorer() {
         )}
       </PageHeader>
       {error ? <Problem message={error} retry={reload} /> : !data ? <Skeleton /> :
-        missing ? <Panel><Empty title="That investigation no longer exists">Choose another dataset above.</Empty></Panel> :
+        missing ? <Panel><Empty title="That investigation no longer exists" art={<Illustration scene="broken" decorative />}>Choose another dataset above.</Empty></Panel> :
         run ? <Explorer key={run} run={run} /> :
-        <Panel><Empty title="No logs yet"><Link to="/incidents?new=1">Start an investigation</Link> to explore its logs.</Empty></Panel>}
+        <Panel><Empty title="No logs yet" art={<Illustration scene="quiet" decorative />}><Link to="/incidents?new=1">Start an investigation</Link> to explore its logs.</Empty></Panel>}
     </>
   );
 }

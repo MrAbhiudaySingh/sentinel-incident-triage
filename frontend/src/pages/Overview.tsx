@@ -5,6 +5,7 @@ import { Bars, Columns } from "../charts";
 import { IncidentTable, SEVERITIES, severityTone, sortIncidents } from "../incidents";
 import { Badge, day, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad } from "../ui";
 import { Samples } from "./Incidents";
+import { Illustration } from "../art";
 
 /** Not live monitoring: only the services that open investigations name, with their worst severity. */
 function OpenServices({ active }: { active: Summary[] }) {
@@ -48,6 +49,7 @@ export default function Overview() {
       </PageHeader>
       {!rows.length ? (
         <Panel title="Start with a sample incident" note="Synthetic data, processed live by the engine">
+          <figure className="scene"><Illustration scene="topology" /></figure>
           <Samples />
         </Panel>
       ) : (
@@ -66,8 +68,13 @@ export default function Overview() {
             <div><dt>Median analysis time</dt><dd>{number(a.median_duration_ms)} ms</dd></div>
           </dl>
 
+          <figure className="scene panel">
+            <Illustration scene="topology" />
+            <figcaption className="muted">Logs are correlated, matched to your runbooks and verified before a report is shown.</figcaption>
+          </figure>
+
           <Panel title="Priority queue" note={<Link to="/incidents">All incidents</Link>}>
-            {active.length ? <IncidentTable rows={active} limit={6} /> : <Empty title="Nothing open">Resolved investigations stay in Incidents.</Empty>}
+            {active.length ? <IncidentTable rows={active} limit={6} /> : <Empty title="Nothing open" art={<Illustration scene="quiet" decorative />}>Resolved investigations stay in Incidents.</Empty>}
           </Panel>
 
           <div className="grid three">

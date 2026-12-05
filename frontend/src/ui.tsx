@@ -2,6 +2,7 @@ import { AlertOctagon, AlertTriangle, CheckCircle2, CircleHelp, Info, ShieldAler
 import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, Verification } from "./api";
+import { Illustration } from "./art";
 
 export function useLoad<T>(path: string | null) {
   const [state, setState] = useState<{ path: string | null; data?: T; error?: string }>({ path: null });
@@ -68,14 +69,11 @@ export const Confidence = ({ score }: { score: number }) => (
   <span className="confidence"><Meter score={score} label="Confidence" />{Math.round(score * 100)}%</span>
 );
 
-/** Shown while the engine works: log lines streaming into a scanned window. */
+/** Shown while the engine works: data pulsing quickly through a small topology. */
 export function Analysing({ label }: { label: string }) {
   return (
     <div className="analysing" role="status">
-      <svg viewBox="0 0 220 64" aria-hidden>
-        {[62, 88, 44, 96, 70].map((w, i) => <rect key={i} x={12} y={8 + i * 11} width={w * 2} height={5} rx={2.5} style={{ animationDelay: `${i * 140}ms` }} />)}
-        <line x1={4} x2={216} y1={4} y2={4} />
-      </svg>
+      <Illustration scene="topology" decorative />
       <span>{label}</span>
     </div>
   );

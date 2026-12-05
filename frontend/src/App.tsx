@@ -11,6 +11,7 @@ import Runbooks from "./pages/Runbooks";
 import Settings from "./pages/Settings";
 import { setTheme } from "./theme";
 import { Empty, Panel, ToastContext, useLoad } from "./ui";
+import { Illustration } from "./art";
 
 const NAV = [
   ["/", "Overview", LayoutDashboard], ["/incidents", "Incidents", Siren], ["/logs", "Log explorer", FileSearch],
@@ -112,7 +113,7 @@ export default function App() {
               <Route path="/runbooks/:id?" element={<Runbooks />} />
               <Route path="/analytics" element={<Analytics />} />
               <Route path="/settings" element={<Settings />} />
-              <Route path="*" element={<Panel><Empty title="Page not found"><Link to="/">Go to the overview</Link></Empty></Panel>} />
+              <Route path="*" element={<Panel><Empty title="Page not found" art={<Illustration scene="broken" />}><Link to="/">Go to the overview</Link></Empty></Panel>} />
             </Routes>
             </div>
           </main>

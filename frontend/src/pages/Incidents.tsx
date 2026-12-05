@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { api, Collection, Scenario, Summary, upload } from "../api";
 import { IncidentTable, SEVERITIES } from "../incidents";
 import { Analysing, capital, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+import { Illustration } from "../art";
 
 export function Samples() {
   const { data, error, reload } = useLoad<Scenario[]>("/scenarios");
@@ -162,7 +163,7 @@ export default function Incidents() {
         </div>
         {error ? <Problem message={error} retry={reload} /> : !rows ? <Skeleton /> :
           rows.length ? <IncidentTable rows={rows} /> :
-          <Empty title={data!.length ? "No incidents match" : "No investigations yet"}>{data!.length ? "Clear the search or filters." : "Upload logs with New investigation, or run a sample below."}</Empty>}
+          <Empty title={data!.length ? "No incidents match" : "No investigations yet"} art={<Illustration scene="quiet" decorative />}>{data!.length ? "Clear the search or filters." : "Upload logs with New investigation, or run a sample below."}</Empty>}
       </Panel>
       <Panel title="Sample incidents" note="Synthetic benchmark data"><Samples /></Panel>
     </>

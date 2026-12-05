@@ -3,6 +3,7 @@ import type { Analytics as Data } from "../api";
 import { Bars, Columns, Composition } from "../charts";
 import { severityTone } from "../incidents";
 import { causeName, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad } from "../ui";
+import { Illustration } from "../art";
 
 const outcomeTone = (v: string) => (v === "verified" ? "good" : v === "unverified" ? "bad" : v === "partially_verified" ? "warn" : "accent");
 
@@ -17,7 +18,7 @@ export default function Analytics() {
   return (
     <>
       <PageHeader title="Analytics" sub={`Computed from the ${number(a.investigations)} investigations stored on this machine.`} />
-      {!a.investigations ? <Panel><Empty title="Nothing to chart yet"><Link to="/incidents">Run an investigation</Link> first.</Empty></Panel> : (
+      {!a.investigations ? <Panel><Empty title="Nothing to chart yet" art={<Illustration scene="quiet" decorative />}><Link to="/incidents">Run an investigation</Link> first.</Empty></Panel> : (
         <>
           <div className="grid two-one">
             <Panel title="Investigations per day" note="Days with activity, last 30">

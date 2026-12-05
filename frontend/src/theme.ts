@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import inkSprite from "./assets/ink.png";
+import inkSprite from "./assets/ink.webp";
 
 export type Theme = "system" | "light" | "dark";
 const KEY = "sentinel.theme";
@@ -13,23 +13,27 @@ export function applyTheme(theme: Theme = read()) {
 }
 
 /*
- * Ink bleed: technique and 25 frame sprite from CodyHouse, https://github.com/codyhouse/ink-transition-effect
+ * Ink bleed: technique and frames from CodyHouse (re-timed by scripts/make_ink_sprite.py), https://github.com/codyhouse/ink-transition-effect
  * License: https://codyhouse.co/mit (see docs/ASSETS.md)
  */
-const FRAMES = 25, RATIO = 16 / 9;
+const COLS = 6, ROWS = 8, RATIO = 16 / 9, DURATION = 2200;
 new Image().src = inkSprite; // fetched ahead, or the first switch would have no mask to draw
 let latest: ViewTransition | undefined;
 
 /** Reveals the new theme through the spreading ink. */
 function bleed(apply: () => void) {
   const width = Math.max(innerWidth, innerHeight * 1.2 * RATIO), height = width / RATIO;
-  const at = (frame: number) => `${Math.round((innerWidth - width) / 2 - frame * width)}px ${Math.round((innerHeight - height) / 2)}px`;
-  const size = `${Math.round(width * FRAMES)}px ${Math.round(height)}px`;
+  const maskSize = `${Math.round(width * COLS)}px ${Math.round(height * ROWS)}px`;
+  const frames = Array.from({ length: COLS * ROWS }, (_, i) => ({
+    maskPosition: `${Math.round((innerWidth - width) / 2 - (i % COLS) * width)}px ${Math.round((innerHeight - height) / 2 - Math.floor(i / COLS) * height)}px`,
+    maskSize,
+    easing: "steps(1, end)",
+  }));
   document.documentElement.classList.add("inking");
   const transition = (latest = document.startViewTransition(apply));
   transition.ready.then(() => document.documentElement.animate(
-    { maskPosition: [at(0), at(FRAMES - 1)], maskSize: [size, size] },
-    { duration: 1100, easing: `steps(${FRAMES - 1})`, fill: "forwards", pseudoElement: "::view-transition-new(root)" },
+    frames,
+    { duration: DURATION, fill: "forwards", pseudoElement: "::view-transition-new(root)" },
   )).catch(() => {}); // a skipped transition has already switched the theme
   const clear = () => { if (latest === transition) document.documentElement.classList.remove("inking"); };
   transition.finished.then(clear, clear);

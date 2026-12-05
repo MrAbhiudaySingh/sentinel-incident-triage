@@ -3,6 +3,7 @@
   --accent: #2456c9; --accent-ink: #fff; --accent-soft: #e8eefb;
   --bad: #b3332a; --bad-soft: #fbebe9; --warn: #825600; --warn-soft: #fbf1da; --good: #196a43; --good-soft: #e4f3ea;
   --warn-mark: #c98700; --other-mark: #bdc6d6;
+  --iso-top: #3d4a6f; --iso-left: #212a47; --iso-right: #2d3859; --iso-slot: #6c7fcb; --iso-pale: #dbe0ea; --iso-shade: #a9b1c3;
   --rail: #101a2e; --rail-ink: #eef2f9; --rail-muted: #a3b1cb; --rail-hover: #1a2743; --rail-active: #243558;
   --shadow: 0 1px 2px rgb(19 26 39 / .05);
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
@@ -13,6 +14,7 @@
   --accent: #7da3ff; --accent-ink: #0b1224; --accent-soft: #1d2a49;
   --bad: #ff8074; --bad-soft: #38202a; --warn: #e8b04c; --warn-soft: #322a1a; --good: #57c795; --good-soft: #14302a;
   --warn-mark: #c98a12; --other-mark: #45506a;
+  --iso-top: #59699a; --iso-left: #2f3b60; --iso-right: #425080; --iso-slot: #8fa4f0; --iso-pale: #cdd4e3; --iso-shade: #8f99b1;
   --rail: #0a0d14; --rail-ink: #e5e9f2; --rail-muted: #929fb8; --rail-hover: #151c2b; --rail-active: #1f2c49;
   --shadow: none;
   color-scheme: dark;
@@ -344,8 +346,12 @@ mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; pad
 .empty { padding: 28px 12px; text-align: center; }
 .empty p { color: var(--muted); margin: 4px auto 0; max-width: 52ch; }
 .empty .actions { justify-content: center; margin-top: 14px; }
-.art { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--raised); }
-.empty .art { max-width: 460px; margin: 0 auto 16px; }
+.iso { display: block; width: 100%; height: auto; overflow: visible; }
+.empty .iso { max-width: 340px; max-height: 190px; margin: 0 auto 18px; }
+.scene { display: grid; justify-items: center; gap: 10px; margin: 0 0 14px; text-align: center; }
+.scene.panel { margin: 0; padding: 20px 18px 14px; }
+.scene .iso { max-width: 760px; max-height: 230px; }
+.scene.small .iso { max-width: 280px; }
 .problem { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; padding: 12px 14px; background: var(--bad-soft); color: var(--bad); border-radius: 8px; }
 .skeleton { display: flex; flex-direction: column; gap: 12px; padding: 6px 0; }
 .skeleton div { height: 13px; border-radius: 6px; background: var(--line); animation: pulse 1.3s ease-in-out infinite alternate; }
@@ -388,11 +394,42 @@ details[open] > summary ~ * { animation: slide-in .2s ease-out; }
 .samples button:hover:not(:disabled) svg { transform: translateX(3px); }
 
 .analysing { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 0; font-weight: 540; }
-.analysing svg { width: 160px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
-.analysing rect { fill: var(--other-mark); animation: read 1.6s ease-in-out infinite; }
-.analysing line { stroke: var(--accent); stroke-width: 2; animation: scan 1.6s ease-in-out infinite alternate; }
-@keyframes read { 40% { fill: var(--accent); } }
-@keyframes scan { to { transform: translateY(56px); } }
+.analysing .iso { width: 260px; max-width: 100%; }
+.analysing .packet { animation-duration: .9s; }
+
+/* illustrations: parts drop into place, lights blink, data travels the conduits */
+.iso-top { fill: var(--iso-top); } .iso-left { fill: var(--iso-left); } .iso-right { fill: var(--iso-right); }
+.iso-vent { fill: #131a30; opacity: .5; } .iso-slot { fill: var(--iso-slot); }
+.iso-pale { fill: var(--iso-pale); } .iso-pale.dim { filter: brightness(.94); } .iso-shade { fill: var(--iso-shade); } .iso-shade.deep { filter: brightness(.88); }
+.iso-accent { fill: #2f63d8; } .iso-accent.deep { fill: #1c48b4; } .iso-shine { fill: #eef2f9; }
+.iso-divider { fill: var(--iso-right); stroke: var(--iso-slot); stroke-width: 1.5; opacity: .92; }
+.pipe, .packet { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pipe { stroke: var(--iso-shade); stroke-width: 10; } .pipe.live { stroke: #2f63d8; }
+.packet { stroke: #3f78f0; stroke-width: 6; stroke-dasharray: 14 120; stroke-dashoffset: 14; animation: travel 3s linear infinite backwards; }
+.packet.on-live { stroke: #e8f0ff; }
+@keyframes travel { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -120; } }
+.led { fill: #e8f0ff; animation: blink 2.8s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.drop { animation: drop .8s cubic-bezier(.2,1.2,.35,1) backwards; }
+@keyframes drop { from { opacity: 0; transform: translateY(-34px); } }
+.bob { animation: bob 4.5s 1.4s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-9px); } }
+.drift { animation: drift 5s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(12px, -5px); } }
+.iso .ping { fill: none; stroke: #2f63d8; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: radiate 2.4s ease-out infinite; }
+@keyframes radiate { from { opacity: .8; } to { opacity: 0; transform: scale(2.4); } }
+
+/* ambient: a heartbeat in the mark, a pulse on what is urgent, deeper sections surfacing as you scroll */
+.logo svg path { stroke-dasharray: 64; animation: beat 4.5s ease-in-out infinite; }
+@keyframes beat { 0%, 60% { stroke-dashoffset: 0; } 61% { stroke-dashoffset: 64; } 100% { stroke-dashoffset: 0; } }
+.lead-cell.bad dt::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: var(--bad); animation: alarm 1.8s ease-out infinite; }
+@keyframes alarm { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--bad) 55%, transparent); } to { box-shadow: 0 0 0 9px transparent; } }
+.sidebar nav a:hover svg { animation: nudge .45s ease-in-out; }
+@keyframes nudge { 40% { transform: rotate(-12deg) scale(1.15); } 70% { transform: rotate(8deg); } }
+@supports (animation-timeline: view()) {
+  .detail > *, .grid.three > *, .grid.two > .panel { animation: surface linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+@keyframes surface { from { opacity: .25; transform: translateY(22px) scale(.985); } }
 
 /* arrivals: sections rise in turn, then their rows */
 .page > * { animation: rise-in .45s cubic-bezier(.2,.8,.2,1) backwards; }
@@ -430,7 +467,8 @@ details[open] > summary ~ * { animation: slide-in .2s ease-out; }
 
 /* theme switch: the new theme shows through the ink sprite; theme.ts steps through its frames */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-.inking::view-transition-new(root) { mask-image: url("./assets/ink.png"); mask-repeat: no-repeat; mask-size: 2500% 100%; }
+.inking::view-transition-new(root) { mask-image: url("./assets/ink.webp"); mask-repeat: no-repeat; mask-size: 600% 800%; }
+::view-transition { pointer-events: none; } /* the switch is slow: keep the page usable under it */
 
 @media (max-width: 1180px) {
   .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "finding" "rail" "detail"; grid-template-rows: none; }

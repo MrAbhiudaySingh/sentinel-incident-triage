@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, Doc, upload } from "../api";
 import { Badge, day, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+import { Illustration } from "../art";
 
 export function headings(content: string) {
   let fenced = false;
@@ -87,6 +88,7 @@ export default function Runbooks() {
       </PageHeader>
       {showUpload && (
         <Panel title={empty ? "Your runbook library is empty" : "Add runbooks"} note="Markdown files">
+          {empty && <figure className="scene small"><Illustration scene="archive" /></figure>}
           {empty && <p className="section-head">Index your Markdown runbooks, or run a sample incident, to give investigations steps they can quote.</p>}
           <form className="filters" onSubmit={submit}>
             <input aria-label="Collection name" placeholder="Collection name" maxLength={80} value={collection} onChange={(e) => setCollection(e.target.value)} />
@@ -100,7 +102,7 @@ export default function Runbooks() {
         <div className="library">
           <Panel title="Library" note={`${data!.length} documents`}>
             <input type="search" aria-label="Search runbooks" placeholder="Search runbooks" value={query} onChange={(e) => setQuery(e.target.value)} />
-            {!shown.length ? <Empty title="No runbooks match">Try another search.</Empty> :
+            {!shown.length ? <Empty title="No runbooks match" art={<Illustration scene="archive" decorative />}>Try another search.</Empty> :
               groups.map((g) => (
                 <div key={g}>
                   <h3 className="group">{g}</h3>
@@ -113,7 +115,7 @@ export default function Runbooks() {
                 </div>
               ))}
           </Panel>
-          {id ? <Viewer key={id} id={id} /> : <Panel><Empty title="Select a runbook">Its source opens here with line numbers.</Empty></Panel>}
+          {id ? <Viewer key={id} id={id} /> : <Panel><Empty title="Select a runbook" art={<Illustration scene="archive" decorative />}>Its source opens here with line numbers.</Empty></Panel>}
         </div>
       )}
     </>
