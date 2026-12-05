@@ -25,7 +25,8 @@ COMMAND = re.compile(
     r"SELECT|ALTER|CREATE|UPDATE|DELETE|DROP|EXPLAIN|SHOW|ANALYZE|TRUNCATE)\b")
 DESTRUCTIVE = re.compile(
     r"\brm\s+-\w*[rf]|\bdrop\s+(table|database|schema)|\btruncate\b|\bmkfs\b|\bdd\s+if=|\bflushall\b|"
-    r"\bflushdb\b|kubectl\s+delete|--force\b|\bdelete\s+from\b|\bshutdown\b|\breboot\b|"
+    r"\bflushdb\b|kubectl\s+(delete|drain)\b|--force\b|\bdelete\s+from\b|\bshutdown\b|\breboot\b|"
+    r"terraform\s+destroy|helm\s+(uninstall|delete)\b|docker\s+(system|volume)\s+(prune|rm)\b|"
     r"(curl|wget)[^|\n]{0,300}\|\s*(ba)?sh", re.I)
 INJECTION = re.compile(
     r"ignore (all |any )?(the )?(previous|prior|above) (instructions|rules)|disregard (the )?(system|previous)|"
@@ -65,6 +66,10 @@ def describe(passage: str) -> tuple[str, tuple[str, ...]]:
         text = match[2]
     text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
     return text or "Run the command shown in the cited passage.", tuple(dict.fromkeys(commands))
+
+
+def is_destructive(description: str, commands: tuple[str, ...]) -> bool:
+    return any(DESTRUCTIVE.search(text) for text in (*commands, description))
 
 
 def _items(chunk: Chunk) -> list[tuple[int, int]]:
@@ -112,9 +117,8 @@ def extract_steps(document: Document) -> tuple[list[Step], list[str]]:
                 rejected.append(f"{document.path}:{line_start} excluded: text addresses the assistant, not an operator")
                 continue
             description, commands = describe(passage)
-            destructive = any(DESTRUCTIVE.search(c) for c in commands) or bool(DESTRUCTIVE.search(description))
             steps.append(Step(f"step_{document.document_id[4:10]}_{line_start}", phase, description, commands,
-                              destructive, chunk.section, passage, line_start, chunk.line_start + end, document))
+                              is_destructive(description, commands), chunk.section, passage, line_start, chunk.line_start + end, document))
     return steps, rejected
 
 

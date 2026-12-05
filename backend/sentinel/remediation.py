@@ -26,7 +26,11 @@ def find_steps(candidate: Candidate, index: Index, documents: dict[str, Document
         found += [(rank, step) for step in steps]
         rejected += excluded
     found.sort(key=lambda pair: (_PHASE_ORDER[pair[1].phase], pair[0], pair[1].line_start))
-    return [step for _, step in found][:MAX_STEPS], rejected
+    # two runbooks often repeat a step word for word; the better ranked copy keeps its citation
+    unique: dict[tuple, Step] = {}
+    for _, step in found:
+        unique.setdefault((step.phase, step.description, step.commands), step)
+    return list(unique.values())[:MAX_STEPS], rejected
 
 
 def _citation(step: Step) -> Citation:
