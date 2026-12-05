@@ -26,6 +26,21 @@ test("empty overview offers a way to start, with no invented numbers", async () 
   expect(screen.queryByText("Records processed")).toBeNull();
 });
 
+test("the queue narrows by severity, and the sidebar offers no way to hide itself", async () => {
+  const row = (id: string, title: string, severity: string) => ({ id, title, severity, dataset: "d", workflow: "open", verification: "verified", services: ["api"], confidence: 0.9, root_category: "dns_failure", created_at: "2026-01-01T00:00:00Z" });
+  const rows = [row("a", "Alpha outage", "critical"), row("b", "Beta slowdown", "medium")];
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("/investigations/")
+    ? new Response(JSON.stringify({ detail: "not needed here" }), { status: 404 })
+    : new Response(JSON.stringify(url.endsWith("/analytics") ? { ...analytics, investigations: 2 } : url.endsWith("/investigations") ? rows : []), { status: 200 })));
+  mount();
+  const queue = await screen.findByRole("region", { name: "Priority queue" });
+  expect(queue.querySelectorAll(".queue li")).toHaveLength(2);
+  fireEvent.click(screen.getByRole("group", { name: "Open incidents by severity" }).querySelector(".band-medium")!);
+  expect(queue.querySelectorAll(".queue li")).toHaveLength(1);
+  expect(queue.textContent).toContain("Beta slowdown");
+  expect(screen.queryByRole("button", { name: /collapse|expand sidebar/i })).toBeNull();
+});
+
 test("Ctrl+K opens the command palette", async () => {
   mount();
   fireEvent.keyDown(window, { key: "k", ctrlKey: true });

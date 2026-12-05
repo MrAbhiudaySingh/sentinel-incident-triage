@@ -1,20 +1,21 @@
 /** The global frame: navigation, command palette and activity centre. Everything shown comes from stored data. */
-import { Activity, BarChart3, Bell, BookOpen, Cloud, CornerDownLeft, FileSearch, FileText, HardDrive, LayoutDashboard, Moon, PanelLeftClose, PanelLeftOpen, Plus, Search, Settings as Cog, Siren, Sun } from "lucide-react";
+import { Activity, Bell, Cloud, CornerDownLeft, FileText, HardDrive, Menu as Burger, Moon, Plus, Search, Siren, Sun } from "lucide-react";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import type { Analytics, Doc, Policy, Summary } from "./api";
-import { sortIncidents } from "./incidents";
+import { SEVERITIES, sortIncidents } from "./incidents";
 import { Drawer } from "./kit";
+import { AnalyticsMark, IncidentMark, LogMark, OverviewMark, RunbookMark, SettingsMark } from "./navicons";
 import { setTheme } from "./theme";
 import { Badge, capital, day, useLoad } from "./ui";
 
 const NAV = [
-  { path: "/", label: "Overview", short: "Overview", icon: LayoutDashboard, group: "Operate" },
-  { path: "/incidents", label: "Incidents", short: "Incidents", icon: Siren, group: "Operate" },
-  { path: "/logs", label: "Log explorer", short: "Logs", icon: FileSearch, group: "Operate" },
-  { path: "/runbooks", label: "Runbooks", short: "Runbooks", icon: BookOpen, group: "Knowledge" },
-  { path: "/analytics", label: "Analytics", short: "Analytics", icon: BarChart3, group: "Knowledge" },
-  { path: "/settings", label: "Settings", short: "Settings", icon: Cog, group: "System" },
+  { path: "/", label: "Overview", icon: OverviewMark, group: "Operate" },
+  { path: "/incidents", label: "Incidents", icon: IncidentMark, group: "Operate" },
+  { path: "/logs", label: "Log explorer", icon: LogMark, group: "Operate" },
+  { path: "/runbooks", label: "Runbooks", icon: RunbookMark, group: "Knowledge" },
+  { path: "/analytics", label: "Analytics", icon: AnalyticsMark, group: "Knowledge" },
+  { path: "/settings", label: "Settings", icon: SettingsMark, group: "System" },
 ];
 
 export const isOpen = (r: Summary) => r.workflow === "open" || r.workflow === "investigating";
@@ -32,7 +33,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   useEffect(() => { document.getElementById(`cmd-${index}`)?.scrollIntoView?.({ block: "nearest" }); }, [index]);
   const go = (path: string) => () => navigate(path);
   const commands: Command[] = [
-    ...NAV.map((n) => ({ label: n.label, kind: "Pages", icon: <n.icon size={15} />, run: go(n.path) })),
+    ...NAV.map((n) => ({ label: n.label, kind: "Pages", icon: <n.icon />, run: go(n.path) })),
     { label: "New investigation", kind: "Actions", icon: <Plus size={15} />, run: go("/incidents?new=1") },
     { label: "Use dark theme", kind: "Actions", icon: <Moon size={15} />, run: () => setTheme("dark") },
     { label: "Use light theme", kind: "Actions", icon: <Sun size={15} />, run: () => setTheme("light") },
@@ -96,16 +97,68 @@ function ActivityCentre({ analytics, incidents, onClose }: { analytics?: Analyti
   );
 }
 
+function ThemeButton() {
+  const dark = () => document.documentElement.dataset.theme === "dark";
+  return (
+    <button className="btn icon theme" aria-label="Switch light or dark theme" title="Switch theme" onClick={() => setTheme(dark() ? "light" : "dark")}>
+      <Sun size={16} className="when-dark" /><Moon size={16} className="when-light" />
+    </button>
+  );
+}
+
+const Brand = () => <Link to="/" className="brand" aria-label="SENTINEL overview"><span className="logo"><Activity size={17} aria-hidden /></span><span>SENTINEL</span></Link>;
+
+/** The sidebar's contents, also used inside the phone's navigation drawer. */
+function Navigation({ rows, policy }: { rows: Summary[]; policy?: Policy }) {
+  const open = rows.filter(isOpen);
+  const pressing = sortIncidents(open.filter((r) => r.severity === "critical"), "severity", "descending").slice(0, 3);
+  const known = typeof policy?.local_only === "boolean";
+  const cloud = known && !policy!.local_only && policy!.allow_cloud;
+  return (
+    <>
+      <nav aria-label="Primary">
+        {NAV.map((n, i) => (
+          <div key={n.path}>
+            {n.group !== NAV[i - 1]?.group && <p className="nav-group">{n.group}</p>}
+            <NavLink to={n.path} end={n.path === "/"} aria-label={n.path === "/incidents" && open.length ? `${n.label}, ${open.length} open` : n.label}>
+              <n.icon /><span>{n.label}</span>
+              {n.path === "/incidents" && open.length > 0 && <b>{open.length}</b>}
+            </NavLink>
+            {n.path === "/incidents" && open.length > 0 && (
+              <div className="nav-severity" aria-hidden>
+                {SEVERITIES.map((s) => <i key={s} className={`sev-${s}`} style={{ flexGrow: open.filter((r) => r.severity === s).length }} />)}
+              </div>
+            )}
+          </div>
+        ))}
+      </nav>
+      {pressing.length > 0 && (
+        <div className="pressing">
+          <p className="nav-group">Open critical</p>
+          <ul>{pressing.map((r) => <li key={r.id}><Link to={`/incidents/${r.id}`}>{r.title}<small>{day(r.created_at)}</small></Link></li>)}</ul>
+        </div>
+      )}
+      {known && (
+        <Link to="/settings" className={`mode ${cloud ? "cloud" : ""}`}>
+          {cloud ? <Cloud size={18} aria-hidden /> : <HardDrive size={18} aria-hidden />}
+          <span><strong>{cloud ? "Cloud permitted" : "Local processing"}</strong>
+            <small>{cloud ? "Redacted evidence may be sent" : "Data stays on this machine"}</small></span>
+        </Link>
+      )}
+    </>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
-  const [collapsed, setCollapsed] = useState(() => localStorage.getItem("sentinel.nav") === "1");
   const [palette, setPalette] = useState(false);
   const [activity, setActivity] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [seen, setSeen] = useState(() => localStorage.getItem("sentinel.seen") ?? "");
   const location = useLocation();
   const analytics = useLoad<Analytics>("/analytics");
   const incidents = useLoad<Summary[]>("/investigations");
   const policy = useLoad<Policy>("/settings");
-  useEffect(() => { analytics.reload(); incidents.reload(); policy.reload(); }, [location.pathname]);
+  useEffect(() => { setMenu(false); analytics.reload(); incidents.reload(); policy.reload(); }, [location.pathname]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); }
@@ -116,62 +169,43 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { if (!location.hash) window.scrollTo(0, 0); }, [location.pathname]);
 
   const rows = Array.isArray(incidents.data) ? incidents.data : [];
-  const openCount = rows.filter(isOpen).length;
   const events = analytics.data?.recent_activity ?? [];
   const unread = events.filter((e) => e.at > seen).length;
-  const known = typeof policy.data?.local_only === "boolean";
-  const cloud = known && !policy.data!.local_only && policy.data!.allow_cloud;
-  const here = NAV.find((n) => (n.path === "/" ? location.pathname === "/" : location.pathname.startsWith(n.path)));
   const showActivity = () => {
     setActivity(true);
     if (events[0]) { setSeen(events[0].at); localStorage.setItem("sentinel.seen", events[0].at); }
   };
-  const dark = () => document.documentElement.dataset.theme === "dark";
+  const tools = (
+    <div className="tools">
+      <button className="search" aria-label="Search or jump to" onClick={() => { setMenu(false); setPalette(true); }}><Search size={15} aria-hidden /><span>Jump to</span><kbd>Ctrl K</kbd></button>
+      <button className="btn icon bell" aria-label={unread ? `Activity, ${unread} new` : "Activity"} title="Activity" onClick={showActivity}>
+        <Bell size={16} aria-hidden />{unread > 0 && <b className="count">{unread > 9 ? "9+" : unread}</b>}
+      </button>
+      <ThemeButton />
+    </div>
+  );
 
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
-      <div className={`shell ${collapsed ? "collapsed" : ""}`}>
-        <aside className="sidebar">
-          <Link to="/" className="brand" aria-label="SENTINEL overview"><span className="logo"><Activity size={17} aria-hidden /></span><span>SENTINEL</span></Link>
-          <nav aria-label="Primary">
-            {NAV.map((n, i) => (
-              <div key={n.path} className="nav-item">
-                {n.group !== NAV[i - 1]?.group && <p className="nav-group">{n.group}</p>}
-                <NavLink to={n.path} end={n.path === "/"} data-tip={n.label}
-                         aria-label={n.path === "/incidents" && openCount ? `${n.label}, ${openCount} open` : n.label}>
-                  <i><n.icon size={16} aria-hidden /></i><span className="wide">{n.label}</span><span className="narrow">{n.short}</span>
-                  {n.path === "/incidents" && openCount > 0 && <b className="count" title={`${openCount} open`}>{openCount}</b>}
-                </NavLink>
-              </div>
-            ))}
-          </nav>
-          {known && (
-            <Link to="/settings" className={`mode ${cloud ? "cloud" : ""}`} data-tip={cloud ? "Cloud permitted" : "Local processing"}>
-              <i>{cloud ? <Cloud size={16} aria-hidden /> : <HardDrive size={16} aria-hidden />}</i>
-              <span><strong>{cloud ? "Cloud permitted" : "Local processing"}</strong>
-                <small>{cloud ? "Redacted evidence may be sent" : "Data stays on this machine"}</small></span>
-            </Link>
-          )}
-          <button className="collapse" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                  onClick={() => { setCollapsed(!collapsed); localStorage.setItem("sentinel.nav", collapsed ? "0" : "1"); }}>
-            <i>{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</i><span>Collapse</span>
-          </button>
-        </aside>
+      <div className="shell">
+        <div className="rail-column">
+          <aside className="sidebar">
+            <Brand />
+            {tools}
+            <Navigation rows={rows} policy={policy.data} />
+          </aside>
+        </div>
         <div className="content">
-          <div className="topbar">
-            <p className="here"><span className="logo"><Activity size={15} aria-hidden /></span>{here?.label ?? "SENTINEL"}</p>
-            <button className="search" aria-label="Search or jump to" onClick={() => setPalette(true)}><Search size={15} aria-hidden /><span>Search or jump to</span><kbd>Ctrl K</kbd></button>
-            <button className="btn icon bell" aria-label={unread ? `Activity, ${unread} new` : "Activity"} title="Activity" onClick={showActivity}>
-              <Bell size={16} aria-hidden />{unread > 0 && <b className="count">{unread > 9 ? "9+" : unread}</b>}
-            </button>
-            <button className="btn icon theme" aria-label="Switch light or dark theme" title="Switch theme" onClick={() => setTheme(dark() ? "light" : "dark")}>
-              <Sun size={16} className="when-dark" /><Moon size={16} className="when-light" />
-            </button>
+          <div className="mobile-bar">
+            <button className="btn icon" aria-label="Open navigation" aria-haspopup="dialog" onClick={() => setMenu(true)}><Burger size={18} aria-hidden /></button>
+            <Brand />
+            {tools}
           </div>
           <main id="main" tabIndex={-1}>{children}</main>
         </div>
       </div>
+      {menu && <Drawer title="Navigation" className="nav-drawer" onClose={() => setMenu(false)}><Navigation rows={rows} policy={policy.data} /></Drawer>}
       {palette && <Palette onClose={() => setPalette(false)} />}
       {activity && <ActivityCentre analytics={analytics.data} incidents={rows} onClose={() => setActivity(false)} />}
     </>

@@ -5,7 +5,7 @@ import { capital, clock, number } from "./ui";
 const toneOf = (level: string) => (level === "critical" || level === "error" ? "bad" : level === "warning" ? "warn" : "plain");
 
 /** Swimlane per service on a shared time axis. The initiating failure is ringed and linked to its symptoms. */
-export function SignalTrace({ report, onOpen }: { report: Report; onOpen: (entry: TimelineEntry) => void }) {
+export function SignalTrace({ report, onOpen, compact }: { report: Report; onOpen: (entry: TimelineEntry) => void; compact?: boolean }) {
   const [active, setActive] = useState<TimelineEntry | null>(null);
   const events = report.timeline.filter((e) => e.timestamp);
   if (!events.length) return <p className="muted">No timestamped events to plot.</p>;
@@ -15,7 +15,7 @@ export function SignalTrace({ report, onOpen }: { report: Report; onOpen: (entry
   const lanes = [...new Set(events.map((e) => e.service))];
   // on phones the lane name sits above its line so the whole window stays visible
   const narrow = window.matchMedia?.("(max-width: 760px)").matches ?? false;
-  const width = narrow ? 340 : 920, left = narrow ? 0 : 150, lane = narrow ? 52 : 46, top = 8;
+  const width = narrow ? 340 : compact ? 540 : 920, left = narrow ? 0 : compact ? 118 : 150, lane = narrow ? 52 : 46, top = 8;
   const height = top + lanes.length * lane + 26;
   const mid = narrow ? 34 : lane / 2;
   const x = (e: TimelineEntry) => left + 14 + ((Date.parse(e.timestamp!) - start) / span) * (width - left - 36);
@@ -32,7 +32,7 @@ export function SignalTrace({ report, onOpen }: { report: Report; onOpen: (entry
           {lanes.map((name, i) => (
             <g key={name}>
               <text x={0} y={top + i * lane + (narrow ? 12 : mid + 4)} className="lane-name">
-                {name.length > 20 && !narrow ? `${name.slice(0, 19)}…` : name}
+                {!narrow && name.length > (compact ? 16 : 20) ? `${name.slice(0, compact ? 15 : 19)}…` : name}
               </text>
               <line x1={left} x2={width} y1={top + i * lane + mid} y2={top + i * lane + mid} className="lane" />
             </g>

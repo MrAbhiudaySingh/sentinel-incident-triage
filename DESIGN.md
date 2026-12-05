@@ -2,27 +2,43 @@
 
 Mode: operate. An on-call engineer reads this under pressure, so precision and hierarchy come before expression.
 
-## Identity: the deck
+## Identity: the triage console
 
-Every screen has at most one **deck**: a deep navy command surface, dark in both themes, holding the answer the screen
-exists to give (current situation on Overview, the incident's identity and verdict in the workspace, where data goes in
-Settings). Everything else sits on quiet slate surfaces. Inside `.deck` the colour tokens are redefined, so ordinary
-components work there unchanged.
+One continuous canvas. Regions are separated by rules, columns and type, not by cards. Severity is drawn to scale and
+by shape (square, triangle, diamond, circle), never colour alone. The only dark command surface left is the
+data-route diagram in Settings.
+
+* **Sidebar:** permanent above 760 px, 248 px wide, no collapsed mode. The active page is cut out of the rail and joins
+  the canvas. It carries search, activity, theme, the open severity split, open critical incidents (hidden on short
+  screens) and the processing mode. At 760 px and below the same contents open as a drawer.
+* **Overview:** severity scale (filters the queue), one line of totals, priority queue beside a preview of the selected
+  case, then a service-by-incident exposure matrix and the activity ledger.
+* **Investigation:** context (confidence, status, services, verification, input) | account (diagnosis, propagation,
+  observed against inferred, one time-ordered sequence with cited log lines and stack traces in place) | actions with
+  runbook passages that open under the step that cites them.
 
 Not used: gradients, glows, drop shadows, capsule shapes, live-indicator dots, purple, fade entrances, slogans,
 explanatory filler.
+
+### Overview concepts considered
+
+| Concept | Arrangement | Verdict |
+|---|---|---|
+| A. Triage console | queue and selected case side by side, severity scale above | chosen: the queue is on the first screen and a case can be judged without leaving it |
+| B. Exposure matrix | services by incidents fills the page | kept as a secondary region: good for shared dependencies, poor for deciding what to do first |
+| C. Shift briefing | large written summary over a numbered list, activity column | rejected: headline spends the first screen and repeats the list |
 
 ## Tokens (`frontend/src/styles.css`)
 
 | Group | Tokens |
 |---|---|
-| Surfaces | `--canvas` `--surface` `--raised` `--sunken` |
+| Surfaces | `--canvas` `--surface` `--raised` `--sunken`, rail `--rail*`, severity `--sev-*` |
 | Text | `--ink` `--muted` |
 | Borders | `--line` `--line-strong` |
 | Accent | `--accent` `--accent-ink` `--accent-soft` |
 | Semantic | `--bad` (critical, failure) `--warn` (attention) `--good` (verified, resolved), each with `-soft`; blue is `--accent` |
-| Radii | `--r1` 5 badges · `--r2` 8 controls · `--r3` 12 panels · `--r4` 16 deck |
-| Spacing | 4 px base; panels pad 18, page gap 18 |
+| Radii | `--r1` 3 marks and badges · `--r2` 4 controls · `--r3` 6 floating panels · `--r4` 8 dialogs |
+| Spacing | 4 px base; regions separated by a rule and 14 to 28 px |
 | Motion | `--fast` 120 ms · `--base` 180 ms · `--slow` 260 ms · `--ease` cubic-bezier(.2,.8,.2,1) |
 | Focus | 2 px `--accent` outline, 2 px offset, on every control |
 | Elevation | none. Floating layers are separated by a strong border and, for dialogs, a dimmed backdrop |
@@ -31,11 +47,11 @@ explanatory filler.
 
 | Role | Face |
 |---|---|
-| Display (page titles, deck headline, figures) | Archivo variable, width 112% |
-| Body and controls | Inter variable |
+| Headings and figures | Archivo variable, condensed (width 62 to 78%), heavy |
+| Body and controls | Archivo variable, normal width |
 | Logs, commands, stack traces, identifiers, runbook source | JetBrains Mono variable |
 
-All three are SIL OFL 1.1, self-hosted from `@fontsource-variable/*`. Mono is only for technical evidence.
+Both are SIL OFL 1.1, self-hosted from `@fontsource-variable/*`. Mono is only for technical evidence.
 
 ## Component states
 
@@ -69,6 +85,15 @@ spotlight and text-effect primitives (decoration an operational tool does not ne
 
 ## Responsive rules
 
-* ≤1180: the workspace rail drops under the finding; the log inspector becomes a bottom sheet.
+* ≤1180: the workspace becomes context facts, then the account, then actions, then verification and input; the log
+  inspector becomes a bottom sheet.
+* ≤1099: the Overview preview is dropped and a queue row opens the case.
 * ≤1100: incident rows become cards, with a sort control replacing the headers.
-* ≤760: sidebar becomes a bottom bar, filters collapse, drawers become full-width sheets, targets are at least 40 px.
+* ≤760: the sidebar becomes a drawer, filters collapse, drawers become full-width sheets, targets are at least 40 px.
+
+## Compositions studied for this revision
+
+shadcn/ui's dashboard example keeps its sidebar with `collapsible="none"` beside an inset content area; SENTINEL's
+permanent sidebar follows that arrangement, rewritten in plain CSS. File listings for ReUI, Spectrum UI and React
+Aria were checked for sidebar, resizable and data-grid compositions; nothing was installed or copied. Motion
+Primitives has no application layouts.
