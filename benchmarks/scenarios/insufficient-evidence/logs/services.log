@@ -1,0 +1,288 @@
+2026-11-14T09:40:01.798Z INFO [ledger-service] heartbeat ok seq=624
+2026-11-14T09:40:04.583Z INFO [billing-api] background job finished: digest batch 8067
+2026-11-14T09:40:04.664Z INFO [billing-api] GET /healthz 200 in 61ms
+2026-11-14T09:40:08.967Z INFO [ledger-service] metrics flushed: 414 series
+2026-11-14T09:40:13.268Z INFO [ledger-service] heartbeat ok seq=2064
+2026-11-14T09:40:13.522Z INFO [billing-api] background job finished: digest batch 7646
+2026-11-14T09:40:13.642Z INFO [ledger-service] metrics flushed: 6919 series
+2026-11-14T09:40:16.469Z INFO [billing-api] heartbeat ok seq=1897
+2026-11-14T09:40:17.315Z INFO [billing-api] heartbeat ok seq=822
+2026-11-14T09:40:19.432Z INFO [ledger-service] background job finished: digest batch 7238
+2026-11-14T09:40:19.633Z INFO [billing-api] heartbeat ok seq=8530
+2026-11-14T09:40:26.456Z INFO [ledger-service] GET /healthz 200 in 33ms
+2026-11-14T09:40:31.091Z DEBUG [ledger-service] cache lookup key=item:8782 hit=true
+2026-11-14T09:40:31.339Z INFO [ledger-service] GET /healthz 200 in 7ms
+2026-11-14T09:40:31.509Z INFO [ledger-service] GET /healthz 200 in 83ms
+2026-11-14T09:40:33.452Z INFO [ledger-service] background job finished: digest batch 851
+2026-11-14T09:40:33.836Z INFO [billing-api] heartbeat ok seq=8799
+2026-11-14T09:40:36.804Z DEBUG [ledger-service] cache lookup key=item:4394 hit=true
+2026-11-14T09:40:40.781Z INFO [billing-api] background job finished: digest batch 251
+2026-11-14T09:40:42.926Z INFO [ledger-service] background job finished: digest batch 3442
+2026-11-14T09:40:44.958Z DEBUG [ledger-service] cache lookup key=item:5312 hit=true
+2026-11-14T09:40:46.589Z INFO [ledger-service] metrics flushed: 1324 series
+2026-11-14T09:40:47.168Z INFO [ledger-service] metrics flushed: 6941 series
+2026-11-14T09:40:53.890Z INFO [billing-api] GET /healthz 200 in 55ms
+2026-11-14T09:40:54.051Z DEBUG [ledger-service] cache lookup key=item:4433 hit=true
+2026-11-14T09:40:54.616Z INFO [billing-api] heartbeat ok seq=9030
+2026-11-14T09:40:55.846Z INFO [ledger-service] GET /healthz 200 in 20ms
+2026-11-14T09:40:56.954Z INFO [billing-api] GET /healthz 200 in 12ms
+2026-11-14T09:41:02.748Z DEBUG [ledger-service] cache lookup key=item:2018 hit=true
+2026-11-14T09:41:04.298Z DEBUG [billing-api] cache lookup key=item:1587 hit=true
+2026-11-14T09:41:06.695Z INFO [billing-api] metrics flushed: 960 series
+2026-11-14T09:41:08.284Z INFO [billing-api] heartbeat ok seq=8258
+2026-11-14T09:41:08.583Z INFO [billing-api] metrics flushed: 6384 series
+2026-11-14T09:41:09.097Z INFO [ledger-service] heartbeat ok seq=6843
+2026-11-14T09:41:10.738Z DEBUG [ledger-service] cache lookup key=item:8109 hit=true
+2026-11-14T09:41:12.234Z INFO [billing-api] background job finished: digest batch 4424
+2026-11-14T09:41:12.243Z INFO [ledger-service] heartbeat ok seq=5102
+2026-11-14T09:41:12.985Z DEBUG [billing-api] cache lookup key=item:1107 hit=true
+2026-11-14T09:41:14.693Z INFO [ledger-service] GET /healthz 200 in 47ms
+2026-11-14T09:41:15.901Z INFO [ledger-service] background job finished: digest batch 7550
+2026-11-14T09:41:20.101Z INFO [ledger-service] request completed status=200 route=/v1/items duration=16ms request_id=req-8b58ff89
+2026-11-14T09:41:21.332Z INFO [billing-api] background job finished: digest batch 102
+2026-11-14T09:41:23.887Z INFO [ledger-service] heartbeat ok seq=7236
+2026-11-14T09:41:27.315Z INFO [billing-api] background job finished: digest batch 7422
+2026-11-14T09:41:27.734Z INFO [billing-api] request completed status=200 route=/v1/items duration=56ms request_id=req-a520576c
+2026-11-14T09:41:31.831Z DEBUG [ledger-service] cache lookup key=item:5707 hit=true
+2026-11-14T09:41:34.060Z INFO [ledger-service] background job finished: digest batch 6998
+2026-11-14T09:41:34.787Z DEBUG [billing-api] cache lookup key=item:7243 hit=true
+2026-11-14T09:41:35.453Z INFO [billing-api] heartbeat ok seq=2501
+2026-11-14T09:41:38.512Z INFO [ledger-service] metrics flushed: 3832 series
+2026-11-14T09:41:38.694Z INFO [billing-api] request completed status=200 route=/v1/items duration=67ms request_id=req-f958c92e
+2026-11-14T09:41:39.208Z DEBUG [ledger-service] cache lookup key=item:4749 hit=true
+2026-11-14T09:41:39.301Z INFO [billing-api] metrics flushed: 4917 series
+2026-11-14T09:41:44.379Z INFO [billing-api] GET /healthz 200 in 79ms
+2026-11-14T09:41:47.357Z INFO [ledger-service] heartbeat ok seq=2194
+2026-11-14T09:41:53.129Z INFO [ledger-service] heartbeat ok seq=7952
+2026-11-14T09:41:54.243Z DEBUG [ledger-service] cache lookup key=item:1864 hit=true
+2026-11-14T09:41:57.769Z DEBUG [ledger-service] cache lookup key=item:4409 hit=true
+2026-11-14T09:41:58.502Z WARN [ledger-service] client 9162 is using deprecated API version v1
+2026-11-14T09:41:59.079Z INFO [billing-api] heartbeat ok seq=9379
+2026-11-14T09:42:03.702Z INFO [billing-api] heartbeat ok seq=1665
+2026-11-14T09:42:06.752Z DEBUG [billing-api] cache lookup key=item:2122 hit=true
+2026-11-14T09:42:07.253Z INFO [ledger-service] background job finished: digest batch 2220
+2026-11-14T09:42:07.510Z INFO [ledger-service] heartbeat ok seq=7795
+2026-11-14T09:42:07.912Z INFO [billing-api] background job finished: digest batch 2690
+2026-11-14T09:42:08.548Z INFO [ledger-service] background job finished: digest batch 4841
+2026-11-14T09:42:09.201Z DEBUG [billing-api] cache lookup key=item:4439 hit=true
+2026-11-14T09:42:11.288Z INFO [ledger-service] request completed status=200 route=/v1/items duration=7ms request_id=req-66f24153
+2026-11-14T09:42:15.624Z INFO [ledger-service] heartbeat ok seq=6633
+2026-11-14T09:42:17.515Z INFO [billing-api] GET /healthz 200 in 16ms
+2026-11-14T09:42:17.628Z INFO [ledger-service] background job finished: digest batch 217
+2026-11-14T09:42:17.881Z INFO [ledger-service] request completed status=200 route=/v1/items duration=29ms request_id=req-244ac4d4
+2026-11-14T09:42:18.189Z INFO [billing-api] request completed status=200 route=/v1/items duration=56ms request_id=req-54b5e319
+2026-11-14T09:42:19.148Z INFO [ledger-service] heartbeat ok seq=6229
+2026-11-14T09:42:19.375Z INFO [billing-api] heartbeat ok seq=6806
+2026-11-14T09:42:21.698Z INFO [ledger-service] metrics flushed: 9325 series
+2026-11-14T09:42:24.688Z INFO [ledger-service] metrics flushed: 4252 series
+2026-11-14T09:42:25.761Z INFO [billing-api] heartbeat ok seq=6391
+2026-11-14T09:42:34.499Z INFO [ledger-service] request completed status=200 route=/v1/items duration=38ms request_id=req-1e11de3d
+2026-11-14T09:42:37.203Z INFO [ledger-service] background job finished: digest batch 3039
+2026-11-14T09:42:42.663Z INFO [billing-api] metrics flushed: 9410 series
+2026-11-14T09:42:43.154Z INFO [ledger-service] GET /healthz 200 in 72ms
+2026-11-14T09:42:43.647Z INFO [ledger-service] request completed status=200 route=/v1/items duration=8ms request_id=req-983d8474
+2026-11-14T09:42:45.754Z INFO [billing-api] heartbeat ok seq=399
+2026-11-14T09:42:48.901Z INFO [ledger-service] heartbeat ok seq=4485
+2026-11-14T09:42:48.924Z INFO [ledger-service] metrics flushed: 2303 series
+2026-11-14T09:42:52.403Z INFO [billing-api] background job finished: digest batch 9839
+2026-11-14T09:42:56.751Z DEBUG [billing-api] cache lookup key=item:4574 hit=true
+2026-11-14T09:42:58.915Z INFO [billing-api] heartbeat ok seq=6375
+2026-11-14T09:43:00.254Z INFO [billing-api] background job finished: digest batch 183
+2026-11-14T09:43:03.073Z INFO [billing-api] heartbeat ok seq=8475
+2026-11-14T09:43:07.305Z INFO [billing-api] heartbeat ok seq=371
+2026-11-14T09:43:12.483Z INFO [ledger-service] request completed status=200 route=/v1/items duration=37ms request_id=req-ea498266
+2026-11-14T09:43:14.219Z DEBUG [ledger-service] cache lookup key=item:4364 hit=true
+2026-11-14T09:43:15.046Z INFO [billing-api] metrics flushed: 3114 series
+2026-11-14T09:43:17.883Z INFO [billing-api] request completed status=200 route=/v1/items duration=48ms request_id=req-3aa38594
+2026-11-14T09:43:20.557Z DEBUG [ledger-service] cache lookup key=item:863 hit=true
+2026-11-14T09:43:25.801Z INFO [ledger-service] heartbeat ok seq=6226
+2026-11-14T09:43:26.000Z ERROR [billing-api] request failed with unexpected response from ledger-service
+2026-11-14T09:43:33.439Z INFO [billing-api] heartbeat ok seq=2877
+2026-11-14T09:43:35.736Z INFO [ledger-service] metrics flushed: 3575 series
+2026-11-14T09:43:38.594Z INFO [billing-api] background job finished: digest batch 9680
+2026-11-14T09:43:39.234Z DEBUG [ledger-service] cache lookup key=item:6385 hit=true
+2026-11-14T09:43:41.002Z INFO [billing-api] request completed status=200 route=/v1/items duration=81ms request_id=req-54ea71c9
+2026-11-14T09:43:41.712Z INFO [ledger-service] heartbeat ok seq=2699
+2026-11-14T09:43:42.676Z INFO [ledger-service] GET /healthz 200 in 66ms
+2026-11-14T09:43:42.868Z INFO [billing-api] GET /healthz 200 in 76ms
+2026-11-14T09:43:45.160Z ERROR [billing-api] request failed with unexpected response from ledger-service
+2026-11-14T09:43:48.419Z DEBUG [ledger-service] cache lookup key=item:1720 hit=true
+2026-11-14T09:43:48.927Z INFO [ledger-service] heartbeat ok seq=1400
+2026-11-14T09:43:52.828Z INFO [billing-api] background job finished: digest batch 8119
+2026-11-14T09:43:54.816Z INFO [billing-api] GET /healthz 200 in 6ms
+2026-11-14T09:43:58.324Z INFO [ledger-service] background job finished: digest batch 3259
+2026-11-14T09:43:58.533Z INFO [billing-api] background job finished: digest batch 661
+2026-11-14T09:44:00.247Z INFO [billing-api] heartbeat ok seq=9305
+2026-11-14T09:44:00.463Z INFO [billing-api] GET /healthz 200 in 74ms
+2026-11-14T09:44:02.093Z INFO [billing-api] request completed status=200 route=/v1/items duration=56ms request_id=req-0b077986
+2026-11-14T09:44:02.862Z INFO [billing-api] metrics flushed: 6102 series
+2026-11-14T09:44:03.834Z INFO [ledger-service] heartbeat ok seq=8874
+2026-11-14T09:44:03.859Z DEBUG [billing-api] cache lookup key=item:763 hit=true
+2026-11-14T09:44:04.137Z ERROR [billing-api] request failed with unexpected response from ledger-service
+2026-11-14T09:44:07.621Z INFO [ledger-service] metrics flushed: 2947 series
+2026-11-14T09:44:09.333Z INFO [billing-api] GET /healthz 200 in 52ms
+2026-11-14T09:44:13.845Z INFO [billing-api] metrics flushed: 760 series
+2026-11-14T09:44:14.753Z INFO [billing-api] heartbeat ok seq=8278
+2026-11-14T09:44:15.374Z INFO [ledger-service] metrics flushed: 5052 series
+2026-11-14T09:44:17.591Z INFO [ledger-service] background job finished: digest batch 5888
+2026-11-14T09:44:20.400Z INFO [billing-api] GET /healthz 200 in 81ms
+2026-11-14T09:44:23.184Z ERROR [billing-api] request failed with unexpected response from ledger-service
+2026-11-14T09:44:23.278Z INFO [billing-api] request completed status=200 route=/v1/items duration=77ms request_id=req-392beb69
+2026-11-14T09:44:24.731Z INFO [ledger-service] heartbeat ok seq=4788
+2026-11-14T09:44:28.844Z INFO [ledger-service] background job finished: digest batch 8884
+2026-11-14T09:44:29.312Z INFO [ledger-service] request completed status=200 route=/v1/items duration=8ms request_id=req-d327c524
+2026-11-14T09:44:30.989Z INFO [ledger-service] heartbeat ok seq=4986
+2026-11-14T09:44:32.985Z INFO [billing-api] heartbeat ok seq=9522
+2026-11-14T09:44:35.427Z INFO [ledger-service] request completed status=200 route=/v1/items duration=33ms request_id=req-64fc4be9
+2026-11-14T09:44:37.080Z INFO [billing-api] metrics flushed: 2777 series
+2026-11-14T09:44:38.206Z INFO [ledger-service] background job finished: digest batch 1662
+2026-11-14T09:44:40.120Z DEBUG [billing-api] cache lookup key=item:9423 hit=true
+2026-11-14T09:44:40.582Z INFO [ledger-service] request completed status=200 route=/v1/items duration=59ms request_id=req-2405fc59
+2026-11-14T09:44:42.187Z ERROR [billing-api] request failed with unexpected response from ledger-service
+2026-11-14T09:44:42.910Z INFO [ledger-service] background job finished: digest batch 1659
+2026-11-14T09:44:49.906Z INFO [billing-api] metrics flushed: 7824 series
+2026-11-14T09:44:51.605Z INFO [billing-api] metrics flushed: 6434 series
+2026-11-14T09:44:52.472Z INFO [ledger-service] GET /healthz 200 in 59ms
+2026-11-14T09:44:54.441Z INFO [billing-api] background job finished: digest batch 7030
+2026-11-14T09:44:55.566Z INFO [ledger-service] request completed status=200 route=/v1/items duration=14ms request_id=req-967003cf
+2026-11-14T09:44:55.577Z INFO [billing-api] background job finished: digest batch 9233
+2026-11-14T09:44:56.009Z DEBUG [ledger-service] cache lookup key=item:8874 hit=true
+2026-11-14T09:44:56.306Z INFO [billing-api] metrics flushed: 1303 series
+2026-11-14T09:44:58.134Z INFO [billing-api] background job finished: digest batch 5225
+2026-11-14T09:45:01.916Z ERROR [billing-api] request failed with unexpected response from ledger-service
+2026-11-14T09:45:04.173Z INFO [billing-api] metrics flushed: 6521 series
+2026-11-14T09:45:05.061Z INFO [ledger-service] background job finished: digest batch 249
+2026-11-14T09:45:05.894Z DEBUG [billing-api] cache lookup key=item:8715 hit=true
+2026-11-14T09:45:08.419Z INFO [ledger-service] GET /healthz 200 in 85ms
+2026-11-14T09:45:09.391Z INFO [ledger-service] background job finished: digest batch 6275
+2026-11-14T09:45:09.431Z INFO [billing-api] GET /healthz 200 in 82ms
+2026-11-14T09:45:10.499Z DEBUG [billing-api] cache lookup key=item:1909 hit=true
+2026-11-14T09:45:14.334Z INFO [ledger-service] metrics flushed: 8365 series
+2026-11-14T09:45:17.361Z DEBUG [billing-api] cache lookup key=item:7351 hit=true
+2026-11-14T09:45:19.517Z DEBUG [billing-api] cache lookup key=item:7114 hit=true
+2026-11-14T09:45:20.225Z ERROR [billing-api] request failed with unexpected response from ledger-service
+2026-11-14T09:45:21.934Z DEBUG [ledger-service] cache lookup key=item:5046 hit=true
+2026-11-14T09:45:24.049Z INFO [billing-api] request completed status=200 route=/v1/items duration=19ms request_id=req-7022b90e
+2026-11-14T09:45:27.371Z WARN [billing-api] client 3428 is using deprecated API version v1
+2026-11-14T09:45:30.828Z INFO [ledger-service] heartbeat ok seq=7023
+2026-11-14T09:45:32.565Z INFO [ledger-service] metrics flushed: 3619 series
+2026-11-14T09:45:33.403Z INFO [billing-api] GET /healthz 200 in 89ms
+2026-11-14T09:45:34.797Z INFO [billing-api] heartbeat ok seq=273
+2026-11-14T09:45:36.127Z INFO [billing-api] metrics flushed: 517 series
+2026-11-14T09:45:37.768Z DEBUG [ledger-service] cache lookup key=item:1535 hit=true
+2026-11-14T09:45:41.584Z INFO [billing-api] request completed status=200 route=/v1/items duration=13ms request_id=req-06d3a4ea
+2026-11-14T09:45:42.076Z INFO [billing-api] background job finished: digest batch 3982
+2026-11-14T09:45:43.598Z INFO [billing-api] metrics flushed: 6396 series
+2026-11-14T09:45:47.515Z DEBUG [billing-api] cache lookup key=item:3227 hit=true
+2026-11-14T09:45:47.858Z INFO [ledger-service] GET /healthz 200 in 62ms
+2026-11-14T09:45:49.364Z INFO [billing-api] request completed status=200 route=/v1/items duration=68ms request_id=req-9de1f1fc
+2026-11-14T09:45:50.556Z INFO [ledger-service] metrics flushed: 9542 series
+2026-11-14T09:45:52.925Z INFO [billing-api] heartbeat ok seq=9559
+2026-11-14T09:45:53.561Z DEBUG [ledger-service] cache lookup key=item:5178 hit=true
+2026-11-14T09:45:57.041Z DEBUG [billing-api] cache lookup key=item:7821 hit=true
+2026-11-14T09:45:59.203Z INFO [billing-api] background job finished: digest batch 8303
+2026-11-14T09:46:02.641Z INFO [billing-api] background job finished: digest batch 2927
+2026-11-14T09:46:02.780Z INFO [billing-api] GET /healthz 200 in 43ms
+2026-11-14T09:46:08.495Z DEBUG [ledger-service] cache lookup key=item:3286 hit=true
+2026-11-14T09:46:11.862Z INFO [ledger-service] metrics flushed: 7515 series
+2026-11-14T09:46:13.337Z INFO [billing-api] request completed status=200 route=/v1/items duration=67ms request_id=req-78f4ef7e
+2026-11-14T09:46:13.897Z INFO [ledger-service] heartbeat ok seq=9598
+2026-11-14T09:46:19.889Z INFO [ledger-service] metrics flushed: 2314 series
+2026-11-14T09:46:24.048Z DEBUG [ledger-service] cache lookup key=item:2886 hit=true
+2026-11-14T09:46:25.498Z INFO [billing-api] GET /healthz 200 in 19ms
+2026-11-14T09:46:26.623Z INFO [billing-api] heartbeat ok seq=6157
+2026-11-14T09:46:28.181Z INFO [billing-api] GET /healthz 200 in 78ms
+2026-11-14T09:46:28.404Z INFO [ledger-service] background job finished: digest batch 5395
+2026-11-14T09:46:33.034Z DEBUG [ledger-service] cache lookup key=item:9158 hit=true
+2026-11-14T09:46:33.621Z INFO [ledger-service] heartbeat ok seq=5518
+2026-11-14T09:46:41.662Z INFO [billing-api] GET /healthz 200 in 14ms
+2026-11-14T09:46:43.749Z INFO [billing-api] metrics flushed: 2105 series
+2026-11-14T09:46:45.124Z INFO [ledger-service] heartbeat ok seq=1790
+2026-11-14T09:46:46.906Z INFO [ledger-service] heartbeat ok seq=6603
+2026-11-14T09:46:48.313Z INFO [ledger-service] GET /healthz 200 in 76ms
+2026-11-14T09:46:49.790Z INFO [ledger-service] heartbeat ok seq=7953
+2026-11-14T09:46:57.822Z INFO [ledger-service] request completed status=200 route=/v1/items duration=78ms request_id=req-09a80e97
+2026-11-14T09:46:58.338Z INFO [billing-api] metrics flushed: 8926 series
+2026-11-14T09:46:59.208Z INFO [billing-api] request completed status=200 route=/v1/items duration=6ms request_id=req-f51d699d
+2026-11-14T09:46:59.745Z INFO [ledger-service] request completed status=200 route=/v1/items duration=88ms request_id=req-ffdd3e7d
+2026-11-14T09:47:01.646Z INFO [ledger-service] heartbeat ok seq=3527
+2026-11-14T09:47:02.171Z INFO [ledger-service] request completed status=200 route=/v1/items duration=45ms request_id=req-acba1e0d
+2026-11-14T09:47:15.386Z INFO [billing-api] GET /healthz 200 in 61ms
+2026-11-14T09:47:23.797Z INFO [billing-api] background job finished: digest batch 9113
+2026-11-14T09:47:33.682Z INFO [ledger-service] metrics flushed: 696 series
+2026-11-14T09:47:40.628Z INFO [ledger-service] background job finished: digest batch 6553
+2026-11-14T09:47:40.880Z INFO [ledger-service] background job finished: digest batch 880
+2026-11-14T09:47:41.146Z INFO [billing-api] background job finished: digest batch 3518
+2026-11-14T09:47:41.664Z INFO [billing-api] heartbeat ok seq=7780
+2026-11-14T09:47:42.258Z INFO [ledger-service] request completed status=200 route=/v1/items duration=47ms request_id=req-7f241afd
+2026-11-14T09:47:44.145Z INFO [billing-api] heartbeat ok seq=2403
+2026-11-14T09:47:45.521Z INFO [billing-api] metrics flushed: 7932 series
+2026-11-14T09:47:49.087Z INFO [billing-api] background job finished: digest batch 8329
+2026-11-14T09:47:55.489Z INFO [billing-api] heartbeat ok seq=1004
+2026-11-14T09:47:57.740Z INFO [billing-api] background job finished: digest batch 4708
+2026-11-14T09:48:01.831Z DEBUG [ledger-service] cache lookup key=item:8418 hit=true
+2026-11-14T09:48:04.534Z INFO [billing-api] background job finished: digest batch 8982
+2026-11-14T09:48:06.512Z DEBUG [ledger-service] cache lookup key=item:9987 hit=true
+2026-11-14T09:48:07.196Z INFO [billing-api] request completed status=200 route=/v1/items duration=41ms request_id=req-a26e2432
+2026-11-14T09:48:07.343Z INFO [billing-api] metrics flushed: 6181 series
+2026-11-14T09:48:13.904Z INFO [billing-api] background job finished: digest batch 5720
+2026-11-14T09:48:16.128Z INFO [ledger-service] request completed status=200 route=/v1/items duration=67ms request_id=req-0a663f62
+2026-11-14T09:48:16.686Z INFO [ledger-service] GET /healthz 200 in 36ms
+2026-11-14T09:48:17.684Z DEBUG [billing-api] cache lookup key=item:7975 hit=true
+2026-11-14T09:48:17.726Z INFO [ledger-service] GET /healthz 200 in 83ms
+2026-11-14T09:48:18.721Z INFO [billing-api] metrics flushed: 3776 series
+2026-11-14T09:48:21.334Z INFO [ledger-service] heartbeat ok seq=964
+2026-11-14T09:48:21.940Z INFO [billing-api] request completed status=200 route=/v1/items duration=68ms request_id=req-9b20f1b4
+2026-11-14T09:48:23.692Z INFO [ledger-service] GET /healthz 200 in 29ms
+2026-11-14T09:48:24.759Z INFO [billing-api] metrics flushed: 204 series
+2026-11-14T09:48:27.613Z INFO [billing-api] background job finished: digest batch 9163
+2026-11-14T09:48:28.555Z INFO [billing-api] GET /healthz 200 in 68ms
+2026-11-14T09:48:33.848Z INFO [ledger-service] background job finished: digest batch 9405
+2026-11-14T09:48:35.976Z DEBUG [ledger-service] cache lookup key=item:2910 hit=true
+2026-11-14T09:48:38.093Z DEBUG [billing-api] cache lookup key=item:615 hit=true
+2026-11-14T09:48:39.366Z INFO [billing-api] request completed status=200 route=/v1/items duration=84ms request_id=req-ca70d921
+2026-11-14T09:48:40.064Z INFO [ledger-service] background job finished: digest batch 9614
+2026-11-14T09:48:40.413Z DEBUG [billing-api] cache lookup key=item:4378 hit=true
+2026-11-14T09:48:43.049Z INFO [ledger-service] metrics flushed: 5231 series
+2026-11-14T09:48:43.114Z DEBUG [billing-api] cache lookup key=item:6707 hit=true
+2026-11-14T09:48:43.470Z DEBUG [ledger-service] cache lookup key=item:9924 hit=true
+2026-11-14T09:48:46.365Z INFO [ledger-service] metrics flushed: 4860 series
+2026-11-14T09:48:46.946Z INFO [ledger-service] background job finished: digest batch 1461
+2026-11-14T09:48:52.180Z INFO [billing-api] request completed status=200 route=/v1/items duration=52ms request_id=req-5aa3b950
+2026-11-14T09:48:53.183Z INFO [billing-api] request completed status=200 route=/v1/items duration=77ms request_id=req-499da925
+2026-11-14T09:48:54.863Z INFO [billing-api] background job finished: digest batch 5558
+2026-11-14T09:48:56.170Z INFO [billing-api] background job finished: digest batch 7184
+2026-11-14T09:48:59.225Z INFO [ledger-service] GET /healthz 200 in 67ms
+2026-11-14T09:48:59.351Z INFO [billing-api] heartbeat ok seq=5128
+2026-11-14T09:49:03.459Z INFO [billing-api] heartbeat ok seq=6461
+2026-11-14T09:49:03.860Z INFO [billing-api] request completed status=200 route=/v1/items duration=86ms request_id=req-99062011
+2026-11-14T09:49:09.162Z INFO [billing-api] heartbeat ok seq=6135
+2026-11-14T09:49:11.442Z INFO [ledger-service] request completed status=200 route=/v1/items duration=4ms request_id=req-c6f5f743
+2026-11-14T09:49:14.993Z INFO [ledger-service] metrics flushed: 7130 series
+2026-11-14T09:49:15.424Z DEBUG [ledger-service] cache lookup key=item:1707 hit=true
+2026-11-14T09:49:15.589Z DEBUG [ledger-service] cache lookup key=item:6770 hit=true
+2026-11-14T09:49:19.493Z INFO [ledger-service] GET /healthz 200 in 81ms
+2026-11-14T09:49:22.003Z INFO [ledger-service] heartbeat ok seq=8994
+2026-11-14T09:49:22.133Z INFO [ledger-service] heartbeat ok seq=4040
+2026-11-14T09:49:22.499Z INFO [ledger-service] GET /healthz 200 in 80ms
+2026-11-14T09:49:25.111Z INFO [ledger-service] background job finished: digest batch 5137
+2026-11-14T09:49:26.614Z INFO [billing-api] request completed status=200 route=/v1/items duration=4ms request_id=req-979c0c34
+2026-11-14T09:49:28.166Z DEBUG [billing-api] cache lookup key=item:1440 hit=true
+2026-11-14T09:49:28.665Z INFO [ledger-service] request completed status=200 route=/v1/items duration=34ms request_id=req-2c49093b
+2026-11-14T09:49:29.298Z INFO [billing-api] metrics flushed: 2585 series
+2026-11-14T09:49:29.875Z INFO [billing-api] background job finished: digest batch 5063
+2026-11-14T09:49:31.826Z DEBUG [ledger-service] cache lookup key=item:2483 hit=true
+2026-11-14T09:49:33.211Z INFO [billing-api] heartbeat ok seq=2321
+2026-11-14T09:49:36.241Z INFO [billing-api] GET /healthz 200 in 27ms
+2026-11-14T09:49:36.688Z INFO [billing-api] background job finished: digest batch 118
+2026-11-14T09:49:36.999Z INFO [ledger-service] heartbeat ok seq=6704
+2026-11-14T09:49:37.208Z INFO [ledger-service] background job finished: digest batch 6667
+2026-11-14T09:49:37.593Z INFO [billing-api] request completed status=200 route=/v1/items duration=34ms request_id=req-77ccc28e
+2026-11-14T09:49:37.793Z INFO [ledger-service] request completed status=200 route=/v1/items duration=50ms request_id=req-87bb64e7
+2026-11-14T09:49:39.247Z INFO [billing-api] request completed status=200 route=/v1/items duration=34ms request_id=req-66ef44fa
+2026-11-14T09:49:40.156Z DEBUG [ledger-service] cache lookup key=item:6937 hit=true
+2026-11-14T09:49:40.790Z INFO [billing-api] request completed status=200 route=/v1/items duration=58ms request_id=req-d249596f
+2026-11-14T09:49:46.641Z INFO [ledger-service] GET /healthz 200 in 4ms
+2026-11-14T09:49:55.011Z INFO [billing-api] GET /healthz 200 in 74ms
+2026-11-14T09:49:56.881Z INFO [billing-api] background job finished: digest batch 6323
+2026-11-14T09:49:59.936Z INFO [ledger-service] GET /healthz 200 in 31ms

@@ -1,0 +1,312 @@
+2026-11-14T09:40:06.852Z INFO [profile-api] heartbeat ok seq=9381
+2026-11-14T09:40:09.014Z INFO [profile-api] request completed status=200 route=/v1/items duration=90ms request_id=req-3c881e91
+2026-11-14T09:40:09.803Z INFO [auth-service] GET /healthz 200 in 78ms
+2026-11-14T09:40:09.804Z INFO [profile-api] metrics flushed: 2018 series
+2026-11-14T09:40:12.280Z INFO [auth-service] background job finished: digest batch 9447
+2026-11-14T09:40:19.794Z INFO [profile-api] background job finished: digest batch 7856
+2026-11-14T09:40:24.615Z INFO [auth-service] heartbeat ok seq=4674
+2026-11-14T09:40:26.344Z INFO [auth-service] background job finished: digest batch 9252
+2026-11-14T09:40:27.142Z DEBUG [profile-api] cache lookup key=item:787 hit=true
+2026-11-14T09:40:29.533Z INFO [auth-service] heartbeat ok seq=7431
+2026-11-14T09:40:30.132Z INFO [profile-api] background job finished: digest batch 9951
+2026-11-14T09:40:32.853Z INFO [profile-api] heartbeat ok seq=7910
+2026-11-14T09:40:36.935Z INFO [profile-api] heartbeat ok seq=5587
+2026-11-14T09:40:40.289Z INFO [auth-service] request completed status=200 route=/v1/items duration=90ms request_id=req-736c2991
+2026-11-14T09:40:41.774Z INFO [profile-api] heartbeat ok seq=279
+2026-11-14T09:40:42.599Z INFO [profile-api] GET /healthz 200 in 81ms
+2026-11-14T09:40:47.263Z DEBUG [auth-service] cache lookup key=item:328 hit=true
+2026-11-14T09:40:47.703Z INFO [profile-api] metrics flushed: 5208 series
+2026-11-14T09:40:48.477Z DEBUG [auth-service] cache lookup key=item:5330 hit=true
+2026-11-14T09:40:49.941Z INFO [auth-service] heartbeat ok seq=3601
+2026-11-14T09:40:51.477Z INFO [profile-api] heartbeat ok seq=3833
+2026-11-14T09:40:53.472Z INFO [profile-api] metrics flushed: 5089 series
+2026-11-14T09:40:55.836Z INFO [profile-api] background job finished: digest batch 8562
+2026-11-14T09:40:56.115Z INFO [profile-api] heartbeat ok seq=2471
+2026-11-14T09:40:56.598Z INFO [auth-service] GET /healthz 200 in 53ms
+2026-11-14T09:40:57.113Z INFO [auth-service] heartbeat ok seq=7776
+2026-11-14T09:40:57.510Z DEBUG [auth-service] cache lookup key=item:5092 hit=true
+2026-11-14T09:41:00.722Z INFO [auth-service] background job finished: digest batch 9275
+2026-11-14T09:41:03.240Z INFO [auth-service] background job finished: digest batch 3269
+2026-11-14T09:41:03.589Z INFO [profile-api] request completed status=200 route=/v1/items duration=41ms request_id=req-25d9cb69
+2026-11-14T09:41:07.379Z INFO [auth-service] heartbeat ok seq=6168
+2026-11-14T09:41:10.715Z INFO [auth-service] heartbeat ok seq=6899
+2026-11-14T09:41:11.898Z INFO [profile-api] metrics flushed: 4007 series
+2026-11-14T09:41:13.111Z INFO [auth-service] background job finished: digest batch 6652
+2026-11-14T09:41:13.556Z INFO [profile-api] request completed status=200 route=/v1/items duration=19ms request_id=req-17f83bf7
+2026-11-14T09:41:14.691Z INFO [profile-api] heartbeat ok seq=3443
+2026-11-14T09:41:17.580Z INFO [profile-api] background job finished: digest batch 6716
+2026-11-14T09:41:19.685Z INFO [profile-api] metrics flushed: 3342 series
+2026-11-14T09:41:19.792Z INFO [profile-api] background job finished: digest batch 9108
+2026-11-14T09:41:19.879Z INFO [auth-service] GET /healthz 200 in 27ms
+2026-11-14T09:41:23.777Z INFO [profile-api] background job finished: digest batch 5445
+2026-11-14T09:41:25.644Z WARN [profile-api] client 7570 is using deprecated API version v1
+2026-11-14T09:41:25.909Z INFO [auth-service] request completed status=200 route=/v1/items duration=10ms request_id=req-c2db5bb5
+2026-11-14T09:41:27.484Z INFO [profile-api] request completed status=200 route=/v1/items duration=51ms request_id=req-48428c5a
+2026-11-14T09:41:28.175Z DEBUG [profile-api] cache lookup key=item:5677 hit=true
+2026-11-14T09:41:31.322Z INFO [profile-api] heartbeat ok seq=3798
+2026-11-14T09:41:32.554Z DEBUG [auth-service] cache lookup key=item:4460 hit=true
+2026-11-14T09:41:34.354Z INFO [auth-service] background job finished: digest batch 4258
+2026-11-14T09:41:35.636Z INFO [profile-api] background job finished: digest batch 9397
+2026-11-14T09:41:36.412Z INFO [profile-api] heartbeat ok seq=2719
+2026-11-14T09:41:37.831Z INFO [auth-service] heartbeat ok seq=9287
+2026-11-14T09:41:38.698Z INFO [profile-api] GET /healthz 200 in 27ms
+2026-11-14T09:41:42.141Z INFO [profile-api] request completed status=200 route=/v1/items duration=44ms request_id=req-fe71e7ca
+2026-11-14T09:41:47.536Z DEBUG [profile-api] cache lookup key=item:6009 hit=true
+2026-11-14T09:41:48.002Z INFO [auth-service] GET /healthz 200 in 43ms
+2026-11-14T09:41:48.831Z INFO [auth-service] background job finished: digest batch 7761
+2026-11-14T09:41:50.674Z INFO [auth-service] metrics flushed: 3788 series
+2026-11-14T09:41:53.332Z DEBUG [auth-service] cache lookup key=item:7132 hit=true
+2026-11-14T09:41:58.909Z INFO [profile-api] request completed status=200 route=/v1/items duration=79ms request_id=req-4ad43976
+2026-11-14T09:42:05.728Z INFO [auth-service] heartbeat ok seq=3399
+2026-11-14T09:42:12.980Z DEBUG [profile-api] cache lookup key=item:5930 hit=true
+2026-11-14T09:42:14.359Z INFO [profile-api] GET /healthz 200 in 90ms
+2026-11-14T09:42:15.469Z INFO [profile-api] metrics flushed: 7074 series
+2026-11-14T09:42:15.794Z DEBUG [auth-service] cache lookup key=item:6642 hit=true
+2026-11-14T09:42:17.123Z INFO [profile-api] heartbeat ok seq=1937
+2026-11-14T09:42:18.427Z INFO [profile-api] background job finished: digest batch 2154
+2026-11-14T09:42:19.913Z INFO [profile-api] metrics flushed: 1440 series
+2026-11-14T09:42:21.654Z DEBUG [profile-api] cache lookup key=item:6740 hit=true
+2026-11-14T09:42:23.315Z INFO [profile-api] heartbeat ok seq=8963
+2026-11-14T09:42:25.772Z DEBUG [profile-api] cache lookup key=item:2864 hit=true
+2026-11-14T09:42:25.881Z INFO [auth-service] metrics flushed: 5119 series
+2026-11-14T09:42:29.568Z INFO [profile-api] heartbeat ok seq=586
+2026-11-14T09:42:32.630Z INFO [auth-service] request completed status=200 route=/v1/items duration=74ms request_id=req-f5c0e911
+2026-11-14T09:42:33.558Z INFO [auth-service] heartbeat ok seq=9927
+2026-11-14T09:42:34.829Z INFO [profile-api] request completed status=200 route=/v1/items duration=30ms request_id=req-82e04751
+2026-11-14T09:42:38.921Z INFO [profile-api] background job finished: digest batch 5174
+2026-11-14T09:42:40.148Z INFO [profile-api] heartbeat ok seq=8862
+2026-11-14T09:42:45.667Z INFO [auth-service] GET /healthz 200 in 6ms
+2026-11-14T09:42:47.993Z INFO [profile-api] background job finished: digest batch 7826
+2026-11-14T09:42:49.290Z INFO [auth-service] heartbeat ok seq=3701
+2026-11-14T09:42:49.494Z INFO [auth-service] request completed status=200 route=/v1/items duration=74ms request_id=req-ffab6e31
+2026-11-14T09:42:50.157Z INFO [profile-api] heartbeat ok seq=5965
+2026-11-14T09:42:53.962Z DEBUG [auth-service] cache lookup key=item:5369 hit=true
+2026-11-14T09:42:58.335Z INFO [auth-service] GET /healthz 200 in 18ms
+2026-11-14T09:43:00.580Z DEBUG [auth-service] cache lookup key=item:872 hit=true
+2026-11-14T09:43:04.904Z INFO [auth-service] request completed status=200 route=/v1/items duration=82ms request_id=req-9cc16034
+2026-11-14T09:43:10.440Z DEBUG [auth-service] cache lookup key=item:3418 hit=true
+2026-11-14T09:43:10.712Z DEBUG [profile-api] cache lookup key=item:479 hit=true
+2026-11-14T09:43:11.567Z INFO [auth-service] request completed status=200 route=/v1/items duration=25ms request_id=req-95b9b844
+2026-11-14T09:43:24.304Z INFO [auth-service] metrics flushed: 3411 series
+2026-11-14T09:43:26.018Z INFO [auth-service] GET /healthz 200 in 16ms
+2026-11-14T09:43:26.027Z INFO [profile-api] GET /healthz 200 in 26ms
+2026-11-14T09:43:26.984Z INFO [auth-service] heartbeat ok seq=4920
+2026-11-14T09:43:27.836Z DEBUG [profile-api] cache lookup key=item:3081 hit=true
+2026-11-14T09:43:30.000Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:43:33.324Z DEBUG [profile-api] cache lookup key=item:9147 hit=true
+2026-11-14T09:43:34.507Z INFO [profile-api] background job finished: digest batch 5679
+2026-11-14T09:43:39.995Z INFO [profile-api] heartbeat ok seq=2054
+2026-11-14T09:43:40.560Z INFO [auth-service] background job finished: digest batch 4916
+2026-11-14T09:43:40.922Z DEBUG [auth-service] cache lookup key=item:1131 hit=true
+2026-11-14T09:43:43.639Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:43:44.997Z INFO [profile-api] metrics flushed: 2483 series
+2026-11-14T09:43:45.467Z INFO [profile-api] background job finished: digest batch 8530
+2026-11-14T09:43:47.696Z DEBUG [auth-service] cache lookup key=item:2373 hit=true
+2026-11-14T09:43:48.000Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:43:49.048Z INFO [auth-service] metrics flushed: 2545 series
+2026-11-14T09:43:50.378Z INFO [profile-api] metrics flushed: 1100 series
+2026-11-14T09:43:51.092Z INFO [profile-api] background job finished: digest batch 5334
+2026-11-14T09:43:53.249Z INFO [auth-service] request completed status=200 route=/v1/items duration=32ms request_id=req-334f312f
+2026-11-14T09:43:56.599Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:43:57.894Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:43:58.861Z INFO [profile-api] background job finished: digest batch 7081
+2026-11-14T09:43:59.761Z INFO [auth-service] GET /healthz 200 in 85ms
+2026-11-14T09:44:00.293Z INFO [profile-api] metrics flushed: 851 series
+2026-11-14T09:44:01.478Z DEBUG [auth-service] cache lookup key=item:3213 hit=true
+2026-11-14T09:44:02.347Z INFO [profile-api] request completed status=200 route=/v1/items duration=7ms request_id=req-4ae23ce9
+2026-11-14T09:44:02.695Z INFO [auth-service] background job finished: digest batch 4805
+2026-11-14T09:44:03.307Z INFO [auth-service] background job finished: digest batch 5154
+2026-11-14T09:44:03.893Z INFO [profile-api] metrics flushed: 9272 series
+2026-11-14T09:44:04.440Z INFO [profile-api] metrics flushed: 8372 series
+2026-11-14T09:44:06.970Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:44:08.007Z INFO [auth-service] request completed status=200 route=/v1/items duration=63ms request_id=req-fb381a88
+2026-11-14T09:44:09.014Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:44:09.789Z INFO [profile-api] GET /healthz 200 in 9ms
+2026-11-14T09:44:09.907Z INFO [auth-service] background job finished: digest batch 409
+2026-11-14T09:44:10.781Z INFO [auth-service] background job finished: digest batch 7298
+2026-11-14T09:44:12.694Z DEBUG [auth-service] cache lookup key=item:4947 hit=true
+2026-11-14T09:44:15.448Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:44:21.474Z INFO [profile-api] request completed status=200 route=/v1/items duration=62ms request_id=req-7c00031a
+2026-11-14T09:44:22.081Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:44:22.927Z INFO [auth-service] background job finished: digest batch 6420
+2026-11-14T09:44:24.065Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:44:26.503Z INFO [auth-service] background job finished: digest batch 4836
+2026-11-14T09:44:27.315Z INFO [auth-service] heartbeat ok seq=743
+2026-11-14T09:44:28.104Z WARN [auth-service] client 2856 is using deprecated API version v1
+2026-11-14T09:44:29.831Z INFO [profile-api] metrics flushed: 1594 series
+2026-11-14T09:44:31.736Z INFO [profile-api] heartbeat ok seq=5088
+2026-11-14T09:44:32.144Z INFO [profile-api] background job finished: digest batch 1548
+2026-11-14T09:44:32.760Z INFO [auth-service] request completed status=200 route=/v1/items duration=72ms request_id=req-824048da
+2026-11-14T09:44:32.880Z INFO [profile-api] background job finished: digest batch 5943
+2026-11-14T09:44:33.212Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:44:33.369Z INFO [profile-api] heartbeat ok seq=9209
+2026-11-14T09:44:34.058Z INFO [auth-service] request completed status=200 route=/v1/items duration=12ms request_id=req-d2aae57e
+2026-11-14T09:44:35.073Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:44:36.576Z INFO [profile-api] GET /healthz 200 in 73ms
+2026-11-14T09:44:36.723Z INFO [auth-service] metrics flushed: 1163 series
+2026-11-14T09:44:37.016Z INFO [auth-service] GET /healthz 200 in 76ms
+2026-11-14T09:44:38.393Z INFO [profile-api] request completed status=200 route=/v1/items duration=86ms request_id=req-e696331e
+2026-11-14T09:44:40.961Z INFO [auth-service] request completed status=200 route=/v1/items duration=38ms request_id=req-495d3e43
+2026-11-14T09:44:42.189Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:44:48.276Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:44:48.389Z INFO [profile-api] heartbeat ok seq=7262
+2026-11-14T09:44:49.350Z INFO [auth-service] metrics flushed: 5924 series
+2026-11-14T09:44:50.501Z DEBUG [profile-api] cache lookup key=item:9706 hit=true
+2026-11-14T09:44:51.006Z INFO [profile-api] background job finished: digest batch 9164
+2026-11-14T09:44:51.076Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:44:54.102Z INFO [profile-api] request completed status=200 route=/v1/items duration=46ms request_id=req-2686d6e4
+2026-11-14T09:44:57.233Z INFO [profile-api] metrics flushed: 5056 series
+2026-11-14T09:45:00.021Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:45:01.762Z ERROR [auth-service] signing key expired: kid=key-2025 is past notAfter
+2026-11-14T09:45:01.874Z INFO [profile-api] metrics flushed: 2608 series
+2026-11-14T09:45:06.234Z DEBUG [auth-service] cache lookup key=item:8300 hit=true
+2026-11-14T09:45:09.385Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:45:09.856Z INFO [auth-service] metrics flushed: 3971 series
+2026-11-14T09:45:09.944Z INFO [profile-api] request completed status=200 route=/v1/items duration=86ms request_id=req-8d19ee5e
+2026-11-14T09:45:10.719Z INFO [auth-service] GET /healthz 200 in 82ms
+2026-11-14T09:45:10.793Z INFO [profile-api] background job finished: digest batch 6954
+2026-11-14T09:45:10.877Z INFO [profile-api] GET /healthz 200 in 28ms
+2026-11-14T09:45:16.572Z DEBUG [profile-api] cache lookup key=item:5361 hit=true
+2026-11-14T09:45:16.943Z DEBUG [profile-api] cache lookup key=item:3247 hit=true
+2026-11-14T09:45:17.345Z DEBUG [profile-api] cache lookup key=item:5730 hit=true
+2026-11-14T09:45:18.190Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:45:18.410Z WARN [auth-service] client 4100 is using deprecated API version v1
+2026-11-14T09:45:18.420Z INFO [profile-api] heartbeat ok seq=8924
+2026-11-14T09:45:23.266Z INFO [auth-service] request completed status=200 route=/v1/items duration=83ms request_id=req-717b9f22
+2026-11-14T09:45:24.824Z INFO [auth-service] metrics flushed: 1382 series
+2026-11-14T09:45:25.261Z INFO [auth-service] GET /healthz 200 in 17ms
+2026-11-14T09:45:26.517Z INFO [auth-service] metrics flushed: 6833 series
+2026-11-14T09:45:27.246Z WARN [profile-api] retrying request: auth-service rejected token
+2026-11-14T09:45:34.324Z INFO [profile-api] heartbeat ok seq=8111
+2026-11-14T09:45:39.486Z INFO [profile-api] metrics flushed: 826 series
+2026-11-14T09:45:40.292Z INFO [profile-api] background job finished: digest batch 5150
+2026-11-14T09:45:41.319Z INFO [auth-service] heartbeat ok seq=7382
+2026-11-14T09:45:42.194Z INFO [profile-api] request completed status=200 route=/v1/items duration=3ms request_id=req-a9adccfd
+2026-11-14T09:45:44.553Z INFO [auth-service] background job finished: digest batch 3336
+2026-11-14T09:45:45.346Z INFO [profile-api] request completed status=200 route=/v1/items duration=80ms request_id=req-b48a6d14
+2026-11-14T09:45:45.935Z INFO [auth-service] background job finished: digest batch 4963
+2026-11-14T09:45:49.221Z INFO [auth-service] request completed status=200 route=/v1/items duration=45ms request_id=req-9bedf0ed
+2026-11-14T09:45:49.399Z INFO [auth-service] heartbeat ok seq=6554
+2026-11-14T09:45:59.496Z INFO [profile-api] background job finished: digest batch 4105
+2026-11-14T09:46:02.356Z INFO [auth-service] request completed status=200 route=/v1/items duration=27ms request_id=req-11cfe314
+2026-11-14T09:46:02.787Z INFO [auth-service] GET /healthz 200 in 32ms
+2026-11-14T09:46:06.154Z INFO [auth-service] GET /healthz 200 in 53ms
+2026-11-14T09:46:10.974Z DEBUG [profile-api] cache lookup key=item:1395 hit=true
+2026-11-14T09:46:12.728Z INFO [profile-api] heartbeat ok seq=5330
+2026-11-14T09:46:16.886Z INFO [auth-service] request completed status=200 route=/v1/items duration=29ms request_id=req-2b899e2c
+2026-11-14T09:46:19.445Z INFO [profile-api] heartbeat ok seq=8820
+2026-11-14T09:46:19.641Z INFO [profile-api] heartbeat ok seq=5543
+2026-11-14T09:46:20.666Z INFO [profile-api] GET /healthz 200 in 23ms
+2026-11-14T09:46:23.038Z INFO [profile-api] GET /healthz 200 in 57ms
+2026-11-14T09:46:23.692Z INFO [auth-service] GET /healthz 200 in 69ms
+2026-11-14T09:46:24.050Z INFO [auth-service] heartbeat ok seq=2874
+2026-11-14T09:46:27.743Z INFO [profile-api] background job finished: digest batch 8915
+2026-11-14T09:46:30.948Z INFO [profile-api] heartbeat ok seq=8499
+2026-11-14T09:46:31.705Z INFO [profile-api] request completed status=200 route=/v1/items duration=54ms request_id=req-6532cc24
+2026-11-14T09:46:32.788Z INFO [auth-service] metrics flushed: 1809 series
+2026-11-14T09:46:33.846Z INFO [profile-api] background job finished: digest batch 7276
+2026-11-14T09:46:34.416Z INFO [auth-service] request completed status=200 route=/v1/items duration=33ms request_id=req-211eb602
+2026-11-14T09:46:38.447Z DEBUG [profile-api] cache lookup key=item:9172 hit=true
+2026-11-14T09:46:39.617Z INFO [auth-service] GET /healthz 200 in 74ms
+2026-11-14T09:46:40.596Z INFO [auth-service] heartbeat ok seq=6637
+2026-11-14T09:46:45.352Z DEBUG [auth-service] cache lookup key=item:9602 hit=true
+2026-11-14T09:46:47.084Z INFO [profile-api] GET /healthz 200 in 19ms
+2026-11-14T09:46:50.425Z INFO [profile-api] heartbeat ok seq=9253
+2026-11-14T09:46:54.112Z INFO [auth-service] request completed status=200 route=/v1/items duration=4ms request_id=req-66f655de
+2026-11-14T09:46:55.251Z INFO [auth-service] GET /healthz 200 in 85ms
+2026-11-14T09:46:55.817Z INFO [auth-service] metrics flushed: 4462 series
+2026-11-14T09:47:01.101Z INFO [profile-api] request completed status=200 route=/v1/items duration=78ms request_id=req-11086178
+2026-11-14T09:47:01.623Z INFO [auth-service] background job finished: digest batch 2549
+2026-11-14T09:47:03.194Z INFO [profile-api] metrics flushed: 1432 series
+2026-11-14T09:47:03.424Z DEBUG [profile-api] cache lookup key=item:5583 hit=true
+2026-11-14T09:47:03.802Z INFO [auth-service] metrics flushed: 6369 series
+2026-11-14T09:47:05.008Z INFO [profile-api] heartbeat ok seq=7721
+2026-11-14T09:47:05.987Z INFO [profile-api] GET /healthz 200 in 61ms
+2026-11-14T09:47:06.376Z INFO [profile-api] request completed status=200 route=/v1/items duration=30ms request_id=req-8e7cc9bc
+2026-11-14T09:47:07.989Z INFO [profile-api] metrics flushed: 9416 series
+2026-11-14T09:47:11.459Z INFO [profile-api] metrics flushed: 1261 series
+2026-11-14T09:47:14.077Z DEBUG [profile-api] cache lookup key=item:4665 hit=true
+2026-11-14T09:47:14.677Z INFO [profile-api] heartbeat ok seq=5148
+2026-11-14T09:47:15.912Z INFO [profile-api] GET /healthz 200 in 7ms
+2026-11-14T09:47:17.420Z INFO [profile-api] request completed status=200 route=/v1/items duration=56ms request_id=req-79d4cb6b
+2026-11-14T09:47:20.999Z INFO [profile-api] GET /healthz 200 in 5ms
+2026-11-14T09:47:22.355Z INFO [profile-api] metrics flushed: 873 series
+2026-11-14T09:47:23.384Z DEBUG [profile-api] cache lookup key=item:9426 hit=true
+2026-11-14T09:47:25.180Z INFO [profile-api] request completed status=200 route=/v1/items duration=76ms request_id=req-95fabf7b
+2026-11-14T09:47:28.250Z INFO [auth-service] background job finished: digest batch 1250
+2026-11-14T09:47:28.956Z INFO [auth-service] request completed status=200 route=/v1/items duration=61ms request_id=req-5c4fe027
+2026-11-14T09:47:30.591Z DEBUG [profile-api] cache lookup key=item:5277 hit=true
+2026-11-14T09:47:30.686Z INFO [profile-api] GET /healthz 200 in 21ms
+2026-11-14T09:47:32.501Z INFO [auth-service] GET /healthz 200 in 85ms
+2026-11-14T09:47:34.023Z INFO [profile-api] GET /healthz 200 in 81ms
+2026-11-14T09:47:34.331Z INFO [auth-service] metrics flushed: 5885 series
+2026-11-14T09:47:34.706Z INFO [profile-api] request completed status=200 route=/v1/items duration=51ms request_id=req-3ada5f0e
+2026-11-14T09:47:36.211Z INFO [auth-service] GET /healthz 200 in 18ms
+2026-11-14T09:47:43.024Z DEBUG [auth-service] cache lookup key=item:9153 hit=true
+2026-11-14T09:47:45.231Z INFO [auth-service] background job finished: digest batch 1556
+2026-11-14T09:47:46.678Z INFO [profile-api] heartbeat ok seq=4009
+2026-11-14T09:47:49.938Z INFO [auth-service] heartbeat ok seq=4738
+2026-11-14T09:47:50.309Z DEBUG [auth-service] cache lookup key=item:4764 hit=true
+2026-11-14T09:47:52.052Z INFO [auth-service] heartbeat ok seq=6963
+2026-11-14T09:47:52.396Z INFO [auth-service] metrics flushed: 8697 series
+2026-11-14T09:47:53.239Z DEBUG [profile-api] cache lookup key=item:6712 hit=true
+2026-11-14T09:47:54.054Z INFO [auth-service] heartbeat ok seq=7180
+2026-11-14T09:47:56.238Z INFO [profile-api] metrics flushed: 5304 series
+2026-11-14T09:47:59.186Z INFO [profile-api] metrics flushed: 5043 series
+2026-11-14T09:48:00.052Z INFO [auth-service] background job finished: digest batch 6800
+2026-11-14T09:48:00.065Z INFO [profile-api] heartbeat ok seq=7230
+2026-11-14T09:48:01.039Z INFO [auth-service] heartbeat ok seq=9449
+2026-11-14T09:48:06.427Z INFO [auth-service] GET /healthz 200 in 74ms
+2026-11-14T09:48:07.618Z INFO [auth-service] heartbeat ok seq=3290
+2026-11-14T09:48:08.111Z INFO [auth-service] metrics flushed: 6533 series
+2026-11-14T09:48:08.583Z INFO [profile-api] metrics flushed: 1685 series
+2026-11-14T09:48:11.255Z INFO [auth-service] background job finished: digest batch 7596
+2026-11-14T09:48:13.461Z DEBUG [auth-service] cache lookup key=item:3113 hit=true
+2026-11-14T09:48:14.493Z INFO [auth-service] request completed status=200 route=/v1/items duration=20ms request_id=req-4eeb8a16
+2026-11-14T09:48:16.821Z INFO [auth-service] metrics flushed: 5339 series
+2026-11-14T09:48:19.734Z INFO [profile-api] GET /healthz 200 in 13ms
+2026-11-14T09:48:20.318Z INFO [profile-api] heartbeat ok seq=455
+2026-11-14T09:48:25.170Z INFO [profile-api] GET /healthz 200 in 52ms
+2026-11-14T09:48:25.322Z WARN [profile-api] client 9992 is using deprecated API version v1
+2026-11-14T09:48:26.231Z DEBUG [profile-api] cache lookup key=item:1800 hit=true
+2026-11-14T09:48:26.775Z INFO [auth-service] background job finished: digest batch 5359
+2026-11-14T09:48:27.330Z INFO [profile-api] heartbeat ok seq=7885
+2026-11-14T09:48:29.151Z INFO [auth-service] background job finished: digest batch 7721
+2026-11-14T09:48:33.033Z DEBUG [auth-service] cache lookup key=item:9168 hit=true
+2026-11-14T09:48:33.085Z DEBUG [auth-service] cache lookup key=item:2288 hit=true
+2026-11-14T09:48:36.372Z INFO [profile-api] heartbeat ok seq=8640
+2026-11-14T09:48:36.718Z WARN [profile-api] client 6490 is using deprecated API version v1
+2026-11-14T09:48:38.861Z INFO [profile-api] metrics flushed: 2879 series
+2026-11-14T09:48:43.290Z INFO [profile-api] metrics flushed: 2841 series
+2026-11-14T09:48:47.251Z INFO [profile-api] request completed status=200 route=/v1/items duration=54ms request_id=req-f622e848
+2026-11-14T09:48:48.504Z INFO [profile-api] GET /healthz 200 in 52ms
+2026-11-14T09:48:48.713Z INFO [profile-api] GET /healthz 200 in 30ms
+2026-11-14T09:48:49.054Z INFO [profile-api] background job finished: digest batch 6760
+2026-11-14T09:48:54.159Z DEBUG [profile-api] cache lookup key=item:6879 hit=true
+2026-11-14T09:48:55.857Z INFO [profile-api] request completed status=200 route=/v1/items duration=15ms request_id=req-96be3c44
+2026-11-14T09:49:03.538Z INFO [profile-api] request completed status=200 route=/v1/items duration=51ms request_id=req-32285afc
+2026-11-14T09:49:04.279Z INFO [auth-service] heartbeat ok seq=3357
+2026-11-14T09:49:04.736Z INFO [auth-service] metrics flushed: 4614 series
+2026-11-14T09:49:05.391Z DEBUG [auth-service] cache lookup key=item:1139 hit=true
+2026-11-14T09:49:05.702Z INFO [profile-api] GET /healthz 200 in 87ms
+2026-11-14T09:49:08.779Z INFO [auth-service] background job finished: digest batch 6852
+2026-11-14T09:49:09.321Z INFO [profile-api] GET /healthz 200 in 83ms
+2026-11-14T09:49:10.282Z INFO [profile-api] metrics flushed: 6053 series
+2026-11-14T09:49:13.116Z DEBUG [auth-service] cache lookup key=item:4587 hit=true
+2026-11-14T09:49:15.190Z INFO [auth-service] GET /healthz 200 in 11ms
+2026-11-14T09:49:19.683Z DEBUG [auth-service] cache lookup key=item:4557 hit=true
+2026-11-14T09:49:20.083Z INFO [profile-api] GET /healthz 200 in 71ms
+2026-11-14T09:49:21.792Z INFO [profile-api] background job finished: digest batch 6283
+2026-11-14T09:49:22.036Z INFO [auth-service] heartbeat ok seq=9507
+2026-11-14T09:49:22.205Z INFO [profile-api] heartbeat ok seq=8292
+2026-11-14T09:49:24.595Z DEBUG [auth-service] cache lookup key=item:9428 hit=true
+2026-11-14T09:49:24.942Z INFO [auth-service] heartbeat ok seq=2708
+2026-11-14T09:49:30.307Z DEBUG [profile-api] cache lookup key=item:1175 hit=true
+2026-11-14T09:49:30.777Z INFO [profile-api] background job finished: digest batch 5740
+2026-11-14T09:49:31.154Z INFO [auth-service] request completed status=200 route=/v1/items duration=40ms request_id=req-b62d2385
+2026-11-14T09:49:31.815Z INFO [auth-service] heartbeat ok seq=6431
+2026-11-14T09:49:32.865Z INFO [auth-service] background job finished: digest batch 6389
+2026-11-14T09:49:46.627Z DEBUG [profile-api] cache lookup key=item:8627 hit=true
+2026-11-14T09:49:56.439Z INFO [profile-api] request completed status=200 route=/v1/items duration=52ms request_id=req-da90fa55
+2026-11-14T09:49:57.531Z INFO [auth-service] heartbeat ok seq=5180
+2026-11-14T09:49:59.127Z INFO [profile-api] background job finished: digest batch 8917

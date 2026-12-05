@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+venv/
+node_modules/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+data/
+models/
+*.log.tmp
+# synthetic benchmark logs are source fixtures
+!benchmarks/scenarios/**/*.log

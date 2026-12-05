@@ -1,0 +1,360 @@
+{"timestamp": "2026-11-14T09:40:00.028Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 84ms"}
+{"timestamp": "2026-11-14T09:40:03.279Z", "level": "warn", "service": "session-service", "message": "client 6551 is using deprecated API version v1"}
+{"timestamp": "2026-11-14T09:40:06.439Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 3347"}
+{"timestamp": "2026-11-14T09:40:10.750Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 7224 series"}
+{"timestamp": "2026-11-14T09:40:11.412Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=26ms request_id=req-3c505fab"}
+{"timestamp": "2026-11-14T09:40:18.659Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=380"}
+{"timestamp": "2026-11-14T09:40:27.683Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:1498 hit=true"}
+{"timestamp": "2026-11-14T09:40:36.807Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 6148"}
+{"timestamp": "2026-11-14T09:40:39.282Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 27ms"}
+{"timestamp": "2026-11-14T09:40:40.745Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 67ms"}
+{"timestamp": "2026-11-14T09:40:43.290Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 3225 series"}
+{"timestamp": "2026-11-14T09:40:43.563Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=5430"}
+{"timestamp": "2026-11-14T09:40:43.663Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:2268 hit=true"}
+{"timestamp": "2026-11-14T09:40:44.616Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 5755 series"}
+{"timestamp": "2026-11-14T09:40:47.382Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 83ms"}
+{"timestamp": "2026-11-14T09:40:49.287Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 9564"}
+{"timestamp": "2026-11-14T09:40:49.775Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 87ms"}
+{"timestamp": "2026-11-14T09:40:49.789Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:4039 hit=true"}
+{"timestamp": "2026-11-14T09:40:50.162Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 6562"}
+{"timestamp": "2026-11-14T09:40:50.293Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 9621"}
+{"timestamp": "2026-11-14T09:40:50.536Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:8839 hit=true"}
+{"timestamp": "2026-11-14T09:40:50.611Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:9229 hit=true"}
+{"timestamp": "2026-11-14T09:40:51.308Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=36ms request_id=req-89b4976f"}
+{"timestamp": "2026-11-14T09:40:51.750Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=4038"}
+{"timestamp": "2026-11-14T09:40:51.982Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 6204"}
+{"timestamp": "2026-11-14T09:40:54.349Z", "level": "warn", "service": "redis-cache", "message": "client 3817 is using deprecated API version v1"}
+{"timestamp": "2026-11-14T09:40:54.550Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 2218"}
+{"timestamp": "2026-11-14T09:40:58.612Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 7702"}
+{"timestamp": "2026-11-14T09:41:01.464Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 6516"}
+{"timestamp": "2026-11-14T09:41:01.470Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 4296 series"}
+{"timestamp": "2026-11-14T09:41:03.729Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=7ms request_id=req-ef8cd2c8"}
+{"timestamp": "2026-11-14T09:41:03.911Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=75ms request_id=req-1ae72258"}
+{"timestamp": "2026-11-14T09:41:05.210Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:1125 hit=true"}
+{"timestamp": "2026-11-14T09:41:07.010Z", "level": "info", "service": "session-service", "message": "metrics flushed: 1448 series"}
+{"timestamp": "2026-11-14T09:41:07.321Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:3266 hit=true"}
+{"timestamp": "2026-11-14T09:41:08.898Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 639"}
+{"timestamp": "2026-11-14T09:41:09.275Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 66ms"}
+{"timestamp": "2026-11-14T09:41:09.415Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=4573"}
+{"timestamp": "2026-11-14T09:41:09.443Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 7442 series"}
+{"timestamp": "2026-11-14T09:41:12.588Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:1115 hit=true"}
+{"timestamp": "2026-11-14T09:41:12.866Z", "level": "info", "service": "session-service", "message": "metrics flushed: 8902 series"}
+{"timestamp": "2026-11-14T09:41:15.872Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:4486 hit=true"}
+{"timestamp": "2026-11-14T09:41:26.517Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=40ms request_id=req-9df0adcd"}
+{"timestamp": "2026-11-14T09:41:27.809Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:2944 hit=true"}
+{"timestamp": "2026-11-14T09:41:28.701Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 1398"}
+{"timestamp": "2026-11-14T09:41:30.396Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=6066"}
+{"timestamp": "2026-11-14T09:41:30.666Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=7558"}
+{"timestamp": "2026-11-14T09:41:31.290Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:2464 hit=true"}
+{"timestamp": "2026-11-14T09:41:31.530Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 39ms"}
+{"timestamp": "2026-11-14T09:41:32.846Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=51ms request_id=req-41104a04"}
+{"timestamp": "2026-11-14T09:41:35.531Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=71ms request_id=req-157f8f4d"}
+{"timestamp": "2026-11-14T09:41:36.264Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=3776"}
+{"timestamp": "2026-11-14T09:41:39.908Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 3764 series"}
+{"timestamp": "2026-11-14T09:41:40.484Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=54ms request_id=req-36314c33"}
+{"timestamp": "2026-11-14T09:41:41.415Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=8ms request_id=req-4f4f6cdd"}
+{"timestamp": "2026-11-14T09:41:41.487Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 2643 series"}
+{"timestamp": "2026-11-14T09:41:43.682Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 87ms"}
+{"timestamp": "2026-11-14T09:41:45.071Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:7972 hit=true"}
+{"timestamp": "2026-11-14T09:41:49.968Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=25ms request_id=req-9c198082"}
+{"timestamp": "2026-11-14T09:41:53.951Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 890 series"}
+{"timestamp": "2026-11-14T09:41:55.300Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 2017"}
+{"timestamp": "2026-11-14T09:41:55.405Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 1204"}
+{"timestamp": "2026-11-14T09:41:58.021Z", "level": "info", "service": "session-service", "message": "metrics flushed: 5592 series"}
+{"timestamp": "2026-11-14T09:42:00.316Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:4129 hit=true"}
+{"timestamp": "2026-11-14T09:42:00.998Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 16ms"}
+{"timestamp": "2026-11-14T09:42:01.652Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=162"}
+{"timestamp": "2026-11-14T09:42:02.042Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=9621"}
+{"timestamp": "2026-11-14T09:42:07.684Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 8060"}
+{"timestamp": "2026-11-14T09:42:07.948Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=8193"}
+{"timestamp": "2026-11-14T09:42:08.071Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 35ms"}
+{"timestamp": "2026-11-14T09:42:10.067Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=6369"}
+{"timestamp": "2026-11-14T09:42:10.734Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=59ms request_id=req-a484b1de"}
+{"timestamp": "2026-11-14T09:42:11.687Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:1724 hit=true"}
+{"timestamp": "2026-11-14T09:42:13.244Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=9ms request_id=req-e6d368e4"}
+{"timestamp": "2026-11-14T09:42:15.667Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 7ms"}
+{"timestamp": "2026-11-14T09:42:15.892Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 2839"}
+{"timestamp": "2026-11-14T09:42:16.047Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 223"}
+{"timestamp": "2026-11-14T09:42:16.080Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=8ms request_id=req-d99e9619"}
+{"timestamp": "2026-11-14T09:42:16.323Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 6588"}
+{"timestamp": "2026-11-14T09:42:19.562Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 5656"}
+{"timestamp": "2026-11-14T09:42:24.398Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:6112 hit=true"}
+{"timestamp": "2026-11-14T09:42:25.224Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=19ms request_id=req-b96dde83"}
+{"timestamp": "2026-11-14T09:42:25.879Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=73ms request_id=req-12b0ca82"}
+{"timestamp": "2026-11-14T09:42:26.980Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 9626"}
+{"timestamp": "2026-11-14T09:42:27.089Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:3019 hit=true"}
+{"timestamp": "2026-11-14T09:42:30.049Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:6092 hit=true"}
+{"timestamp": "2026-11-14T09:42:30.794Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=7151"}
+{"timestamp": "2026-11-14T09:42:35.008Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 811 series"}
+{"timestamp": "2026-11-14T09:42:35.344Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 4429 series"}
+{"timestamp": "2026-11-14T09:42:35.471Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:594 hit=true"}
+{"timestamp": "2026-11-14T09:42:38.981Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=67ms request_id=req-a30e3ef4"}
+{"timestamp": "2026-11-14T09:42:39.789Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=9353"}
+{"timestamp": "2026-11-14T09:42:42.000Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 15ms"}
+{"timestamp": "2026-11-14T09:42:43.033Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=2386"}
+{"timestamp": "2026-11-14T09:42:43.340Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 1116"}
+{"timestamp": "2026-11-14T09:42:44.805Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=921"}
+{"timestamp": "2026-11-14T09:42:46.601Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:8584 hit=true"}
+{"timestamp": "2026-11-14T09:42:47.531Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=12ms request_id=req-61b393f3"}
+{"timestamp": "2026-11-14T09:42:50.496Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=80ms request_id=req-da9a2782"}
+{"timestamp": "2026-11-14T09:42:50.627Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 4735 series"}
+{"timestamp": "2026-11-14T09:42:50.708Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 699"}
+{"timestamp": "2026-11-14T09:42:53.802Z", "level": "warn", "service": "redis-cache", "message": "client 403 is using deprecated API version v1"}
+{"timestamp": "2026-11-14T09:42:53.846Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:4755 hit=true"}
+{"timestamp": "2026-11-14T09:42:54.955Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:5521 hit=true"}
+{"timestamp": "2026-11-14T09:42:59.741Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 2917 series"}
+{"timestamp": "2026-11-14T09:43:03.733Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 2759"}
+{"timestamp": "2026-11-14T09:43:11.200Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:2119 hit=true"}
+{"timestamp": "2026-11-14T09:43:11.463Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 65ms"}
+{"timestamp": "2026-11-14T09:43:19.142Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=8083"}
+{"timestamp": "2026-11-14T09:43:20.000Z", "level": "critical", "service": "redis-cache", "message": "redis node redis-cache-0 unreachable, CLUSTERDOWN hash slots uncovered"}
+{"timestamp": "2026-11-14T09:43:20.648Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:7095 hit=true"}
+{"timestamp": "2026-11-14T09:43:21.367Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 5ms"}
+{"timestamp": "2026-11-14T09:43:23.562Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 1289"}
+{"timestamp": "2026-11-14T09:43:24.000Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:24.018Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=6915"}
+{"timestamp": "2026-11-14T09:43:28.913Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=8090"}
+{"timestamp": "2026-11-14T09:43:29.403Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:30.335Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=50ms request_id=req-4163ff1c"}
+{"timestamp": "2026-11-14T09:43:31.418Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 39ms"}
+{"timestamp": "2026-11-14T09:43:32.000Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:43:32.150Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 32ms"}
+{"timestamp": "2026-11-14T09:43:32.192Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 7ms"}
+{"timestamp": "2026-11-14T09:43:34.615Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:38.103Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:43:38.311Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=1781"}
+{"timestamp": "2026-11-14T09:43:39.276Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:43.012Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 76ms"}
+{"timestamp": "2026-11-14T09:43:44.313Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:44.964Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:43:49.434Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:49.789Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:3705 hit=true"}
+{"timestamp": "2026-11-14T09:43:50.085Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:43:50.139Z", "level": "critical", "service": "redis-cache", "message": "redis node redis-cache-0 unreachable, CLUSTERDOWN hash slots uncovered"}
+{"timestamp": "2026-11-14T09:43:51.527Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=62ms request_id=req-3047a452"}
+{"timestamp": "2026-11-14T09:43:54.267Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:56.158Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:43:56.473Z", "level": "info", "service": "session-service", "message": "metrics flushed: 7082 series"}
+{"timestamp": "2026-11-14T09:43:57.446Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:3592 hit=true"}
+{"timestamp": "2026-11-14T09:43:58.582Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:4667 hit=true"}
+{"timestamp": "2026-11-14T09:43:58.665Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 3651"}
+{"timestamp": "2026-11-14T09:43:59.109Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:43:59.515Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 2081"}
+{"timestamp": "2026-11-14T09:44:00.014Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 1756 series"}
+{"timestamp": "2026-11-14T09:44:02.613Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:04.513Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:05.702Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=6667"}
+{"timestamp": "2026-11-14T09:44:08.186Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:09.405Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 7016 series"}
+{"timestamp": "2026-11-14T09:44:09.778Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:14.448Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:14.482Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:14.747Z", "level": "info", "service": "session-service", "message": "metrics flushed: 4572 series"}
+{"timestamp": "2026-11-14T09:44:15.591Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 566"}
+{"timestamp": "2026-11-14T09:44:19.412Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:20.676Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:20.778Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=9669"}
+{"timestamp": "2026-11-14T09:44:24.659Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:26.473Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:29.281Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=9894"}
+{"timestamp": "2026-11-14T09:44:29.302Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:30.975Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=6049"}
+{"timestamp": "2026-11-14T09:44:32.430Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:33.035Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=65ms request_id=req-e53a2586"}
+{"timestamp": "2026-11-14T09:44:34.092Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:36.310Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=9474"}
+{"timestamp": "2026-11-14T09:44:36.753Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 8752"}
+{"timestamp": "2026-11-14T09:44:38.966Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:39.394Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:40.017Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:9035 hit=true"}
+{"timestamp": "2026-11-14T09:44:40.035Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:3746 hit=true"}
+{"timestamp": "2026-11-14T09:44:44.285Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:4257 hit=true"}
+{"timestamp": "2026-11-14T09:44:44.511Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:44.908Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:45.392Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 7212"}
+{"timestamp": "2026-11-14T09:44:48.199Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 778 series"}
+{"timestamp": "2026-11-14T09:44:48.419Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=2034"}
+{"timestamp": "2026-11-14T09:44:49.162Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:50.606Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:51.048Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 48ms"}
+{"timestamp": "2026-11-14T09:44:52.362Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 7232"}
+{"timestamp": "2026-11-14T09:44:52.521Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:3587 hit=true"}
+{"timestamp": "2026-11-14T09:44:54.518Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:44:54.682Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=53ms request_id=req-8c0f135d"}
+{"timestamp": "2026-11-14T09:44:56.377Z", "level": "error", "service": "checkout-service", "message": "request failed: upstream session-service returned 503"}
+{"timestamp": "2026-11-14T09:44:59.536Z", "level": "error", "service": "session-service", "message": "failed to read session from redis-cache: CLUSTERDOWN"}
+{"timestamp": "2026-11-14T09:45:01.167Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=3452"}
+{"timestamp": "2026-11-14T09:45:02.313Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 3414"}
+{"timestamp": "2026-11-14T09:45:06.334Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=37ms request_id=req-684a41e2"}
+{"timestamp": "2026-11-14T09:45:11.493Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=67ms request_id=req-1b54dfad"}
+{"timestamp": "2026-11-14T09:45:14.322Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:2750 hit=true"}
+{"timestamp": "2026-11-14T09:45:14.506Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 6ms"}
+{"timestamp": "2026-11-14T09:45:14.665Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 11ms"}
+{"timestamp": "2026-11-14T09:45:17.304Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 3137 series"}
+{"timestamp": "2026-11-14T09:45:18.485Z", "level": "info", "service": "session-service", "message": "metrics flushed: 960 series"}
+{"timestamp": "2026-11-14T09:45:20.531Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=2449"}
+{"timestamp": "2026-11-14T09:45:22.523Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=788"}
+{"timestamp": "2026-11-14T09:45:23.674Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=14ms request_id=req-7a8519ee"}
+{"timestamp": "2026-11-14T09:45:24.901Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:3903 hit=true"}
+{"timestamp": "2026-11-14T09:45:25.851Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:9477 hit=true"}
+{"timestamp": "2026-11-14T09:45:25.921Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=3361"}
+{"timestamp": "2026-11-14T09:45:29.182Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 7007"}
+{"timestamp": "2026-11-14T09:45:30.305Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:2722 hit=true"}
+{"timestamp": "2026-11-14T09:45:31.167Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 85ms"}
+{"timestamp": "2026-11-14T09:45:31.434Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:8300 hit=true"}
+{"timestamp": "2026-11-14T09:45:41.005Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:4435 hit=true"}
+{"timestamp": "2026-11-14T09:45:41.760Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 5195"}
+{"timestamp": "2026-11-14T09:45:41.921Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 44ms"}
+{"timestamp": "2026-11-14T09:45:42.549Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=6ms request_id=req-483f0279"}
+{"timestamp": "2026-11-14T09:45:46.074Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 78ms"}
+{"timestamp": "2026-11-14T09:45:47.148Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=5ms request_id=req-b5056765"}
+{"timestamp": "2026-11-14T09:45:47.271Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=44ms request_id=req-63b578eb"}
+{"timestamp": "2026-11-14T09:45:47.769Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=5857"}
+{"timestamp": "2026-11-14T09:45:54.029Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:1571 hit=true"}
+{"timestamp": "2026-11-14T09:45:56.197Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 9358 series"}
+{"timestamp": "2026-11-14T09:45:59.689Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:8586 hit=true"}
+{"timestamp": "2026-11-14T09:46:03.737Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=2041"}
+{"timestamp": "2026-11-14T09:46:07.076Z", "level": "info", "service": "session-service", "message": "metrics flushed: 4536 series"}
+{"timestamp": "2026-11-14T09:46:07.145Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 6231 series"}
+{"timestamp": "2026-11-14T09:46:11.481Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 8ms"}
+{"timestamp": "2026-11-14T09:46:13.090Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 49ms"}
+{"timestamp": "2026-11-14T09:46:18.334Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:8020 hit=true"}
+{"timestamp": "2026-11-14T09:46:19.233Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 5780 series"}
+{"timestamp": "2026-11-14T09:46:21.882Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 8244"}
+{"timestamp": "2026-11-14T09:46:22.911Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=1465"}
+{"timestamp": "2026-11-14T09:46:22.956Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 53ms"}
+{"timestamp": "2026-11-14T09:46:26.499Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=33ms request_id=req-b21cf0cc"}
+{"timestamp": "2026-11-14T09:46:28.184Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 28ms"}
+{"timestamp": "2026-11-14T09:46:29.607Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 7411 series"}
+{"timestamp": "2026-11-14T09:46:36.407Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:5282 hit=true"}
+{"timestamp": "2026-11-14T09:46:36.957Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=5333"}
+{"timestamp": "2026-11-14T09:46:37.752Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=2925"}
+{"timestamp": "2026-11-14T09:46:39.472Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=8291"}
+{"timestamp": "2026-11-14T09:46:39.477Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 9760"}
+{"timestamp": "2026-11-14T09:46:39.883Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:6937 hit=true"}
+{"timestamp": "2026-11-14T09:46:39.930Z", "level": "warn", "service": "session-service", "message": "client 2885 is using deprecated API version v1"}
+{"timestamp": "2026-11-14T09:46:42.526Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 4948 series"}
+{"timestamp": "2026-11-14T09:46:43.117Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=78ms request_id=req-0b071406"}
+{"timestamp": "2026-11-14T09:46:43.428Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=89ms request_id=req-9686cb9e"}
+{"timestamp": "2026-11-14T09:46:47.523Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:9150 hit=true"}
+{"timestamp": "2026-11-14T09:46:48.253Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=6152"}
+{"timestamp": "2026-11-14T09:46:49.539Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=72ms request_id=req-06732381"}
+{"timestamp": "2026-11-14T09:46:50.008Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=941"}
+{"timestamp": "2026-11-14T09:46:50.253Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 814"}
+{"timestamp": "2026-11-14T09:46:52.680Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 32ms"}
+{"timestamp": "2026-11-14T09:46:52.941Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 4677 series"}
+{"timestamp": "2026-11-14T09:46:53.244Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=65ms request_id=req-7b025c66"}
+{"timestamp": "2026-11-14T09:46:54.356Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 14ms"}
+{"timestamp": "2026-11-14T09:46:54.688Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=463"}
+{"timestamp": "2026-11-14T09:46:56.067Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 9267"}
+{"timestamp": "2026-11-14T09:46:57.694Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 325"}
+{"timestamp": "2026-11-14T09:46:58.322Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=3179"}
+{"timestamp": "2026-11-14T09:46:58.904Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 4665 series"}
+{"timestamp": "2026-11-14T09:46:58.942Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 2839"}
+{"timestamp": "2026-11-14T09:46:59.701Z", "level": "warn", "service": "checkout-service", "message": "client 920 is using deprecated API version v1"}
+{"timestamp": "2026-11-14T09:47:01.176Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 4096 series"}
+{"timestamp": "2026-11-14T09:47:03.338Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:4191 hit=true"}
+{"timestamp": "2026-11-14T09:47:03.781Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 5028 series"}
+{"timestamp": "2026-11-14T09:47:08.003Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=8432"}
+{"timestamp": "2026-11-14T09:47:12.711Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:5247 hit=true"}
+{"timestamp": "2026-11-14T09:47:13.948Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:1106 hit=true"}
+{"timestamp": "2026-11-14T09:47:14.518Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 2131"}
+{"timestamp": "2026-11-14T09:47:14.955Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 2705 series"}
+{"timestamp": "2026-11-14T09:47:15.154Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 5035"}
+{"timestamp": "2026-11-14T09:47:15.378Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=7682"}
+{"timestamp": "2026-11-14T09:47:16.927Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=14ms request_id=req-abd239d9"}
+{"timestamp": "2026-11-14T09:47:19.523Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 6272 series"}
+{"timestamp": "2026-11-14T09:47:21.123Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=929"}
+{"timestamp": "2026-11-14T09:47:21.830Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=3672"}
+{"timestamp": "2026-11-14T09:47:23.223Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 55ms"}
+{"timestamp": "2026-11-14T09:47:25.277Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=17ms request_id=req-3ce92cdd"}
+{"timestamp": "2026-11-14T09:47:27.411Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=7751"}
+{"timestamp": "2026-11-14T09:47:30.624Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=1410"}
+{"timestamp": "2026-11-14T09:47:34.666Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:6631 hit=true"}
+{"timestamp": "2026-11-14T09:47:34.708Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 1111"}
+{"timestamp": "2026-11-14T09:47:34.867Z", "level": "info", "service": "session-service", "message": "metrics flushed: 253 series"}
+{"timestamp": "2026-11-14T09:47:36.428Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:2437 hit=true"}
+{"timestamp": "2026-11-14T09:47:37.755Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=79ms request_id=req-35056714"}
+{"timestamp": "2026-11-14T09:47:39.581Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 302"}
+{"timestamp": "2026-11-14T09:47:39.657Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:1305 hit=true"}
+{"timestamp": "2026-11-14T09:47:39.910Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 7542"}
+{"timestamp": "2026-11-14T09:47:40.500Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=72ms request_id=req-7cb49d0d"}
+{"timestamp": "2026-11-14T09:47:42.173Z", "level": "info", "service": "session-service", "message": "metrics flushed: 6749 series"}
+{"timestamp": "2026-11-14T09:47:44.668Z", "level": "info", "service": "session-service", "message": "metrics flushed: 6300 series"}
+{"timestamp": "2026-11-14T09:47:44.789Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 198"}
+{"timestamp": "2026-11-14T09:47:45.625Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:105 hit=true"}
+{"timestamp": "2026-11-14T09:47:45.627Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=979"}
+{"timestamp": "2026-11-14T09:47:46.662Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 68ms"}
+{"timestamp": "2026-11-14T09:47:46.841Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=901"}
+{"timestamp": "2026-11-14T09:47:49.987Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=47ms request_id=req-a979d911"}
+{"timestamp": "2026-11-14T09:47:52.850Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 4222"}
+{"timestamp": "2026-11-14T09:47:53.529Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 49ms"}
+{"timestamp": "2026-11-14T09:47:54.162Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=23ms request_id=req-9ec99261"}
+{"timestamp": "2026-11-14T09:47:55.231Z", "level": "info", "service": "session-service", "message": "metrics flushed: 6900 series"}
+{"timestamp": "2026-11-14T09:48:01.558Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 6421 series"}
+{"timestamp": "2026-11-14T09:48:02.279Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 46ms"}
+{"timestamp": "2026-11-14T09:48:04.152Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:3667 hit=true"}
+{"timestamp": "2026-11-14T09:48:05.737Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:8761 hit=true"}
+{"timestamp": "2026-11-14T09:48:07.105Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 2378"}
+{"timestamp": "2026-11-14T09:48:08.638Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:6418 hit=true"}
+{"timestamp": "2026-11-14T09:48:09.270Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=7ms request_id=req-34e8ddeb"}
+{"timestamp": "2026-11-14T09:48:14.893Z", "level": "info", "service": "session-service", "message": "metrics flushed: 648 series"}
+{"timestamp": "2026-11-14T09:48:15.767Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:4599 hit=true"}
+{"timestamp": "2026-11-14T09:48:16.457Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 73ms"}
+{"timestamp": "2026-11-14T09:48:21.720Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 9ms"}
+{"timestamp": "2026-11-14T09:48:22.888Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 150"}
+{"timestamp": "2026-11-14T09:48:26.735Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:9280 hit=true"}
+{"timestamp": "2026-11-14T09:48:27.087Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=47ms request_id=req-f53565b9"}
+{"timestamp": "2026-11-14T09:48:28.013Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:1856 hit=true"}
+{"timestamp": "2026-11-14T09:48:28.592Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 68ms"}
+{"timestamp": "2026-11-14T09:48:31.719Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 2671 series"}
+{"timestamp": "2026-11-14T09:48:32.981Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=9546"}
+{"timestamp": "2026-11-14T09:48:34.048Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=7923"}
+{"timestamp": "2026-11-14T09:48:37.607Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 9797 series"}
+{"timestamp": "2026-11-14T09:48:39.445Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 7871"}
+{"timestamp": "2026-11-14T09:48:40.590Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=34ms request_id=req-ee8d6a9a"}
+{"timestamp": "2026-11-14T09:48:46.689Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=43ms request_id=req-a24ac1e6"}
+{"timestamp": "2026-11-14T09:48:48.918Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=1946"}
+{"timestamp": "2026-11-14T09:48:50.188Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=8636"}
+{"timestamp": "2026-11-14T09:48:53.557Z", "level": "info", "service": "checkout-service", "message": "request completed status=200 route=/v1/items duration=22ms request_id=req-40513bcd"}
+{"timestamp": "2026-11-14T09:48:55.514Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 41ms"}
+{"timestamp": "2026-11-14T09:48:55.681Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 2485"}
+{"timestamp": "2026-11-14T09:48:56.666Z", "level": "info", "service": "session-service", "message": "metrics flushed: 6151 series"}
+{"timestamp": "2026-11-14T09:48:59.266Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 2521"}
+{"timestamp": "2026-11-14T09:49:00.222Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=4004"}
+{"timestamp": "2026-11-14T09:49:02.589Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=4920"}
+{"timestamp": "2026-11-14T09:49:03.911Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=2559"}
+{"timestamp": "2026-11-14T09:49:04.298Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:9338 hit=true"}
+{"timestamp": "2026-11-14T09:49:04.418Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:2936 hit=true"}
+{"timestamp": "2026-11-14T09:49:05.352Z", "level": "debug", "service": "session-service", "message": "cache lookup key=item:1496 hit=true"}
+{"timestamp": "2026-11-14T09:49:05.842Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 5048"}
+{"timestamp": "2026-11-14T09:49:10.344Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 3265"}
+{"timestamp": "2026-11-14T09:49:13.428Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 6575"}
+{"timestamp": "2026-11-14T09:49:14.003Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 1191"}
+{"timestamp": "2026-11-14T09:49:14.400Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 8241 series"}
+{"timestamp": "2026-11-14T09:49:16.129Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=25ms request_id=req-4949e4c0"}
+{"timestamp": "2026-11-14T09:49:16.200Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:8830 hit=true"}
+{"timestamp": "2026-11-14T09:49:18.286Z", "level": "info", "service": "session-service", "message": "metrics flushed: 8770 series"}
+{"timestamp": "2026-11-14T09:49:21.172Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 4860"}
+{"timestamp": "2026-11-14T09:49:21.201Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=64ms request_id=req-e1228cd7"}
+{"timestamp": "2026-11-14T09:49:28.549Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:2893 hit=true"}
+{"timestamp": "2026-11-14T09:49:29.984Z", "level": "info", "service": "checkout-service", "message": "metrics flushed: 5336 series"}
+{"timestamp": "2026-11-14T09:49:33.813Z", "level": "debug", "service": "redis-cache", "message": "cache lookup key=item:1062 hit=true"}
+{"timestamp": "2026-11-14T09:49:37.581Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=3715"}
+{"timestamp": "2026-11-14T09:49:38.700Z", "level": "info", "service": "redis-cache", "message": "request completed status=200 route=/v1/items duration=47ms request_id=req-f9d8021a"}
+{"timestamp": "2026-11-14T09:49:38.937Z", "level": "info", "service": "redis-cache", "message": "background job finished: digest batch 6199"}
+{"timestamp": "2026-11-14T09:49:39.236Z", "level": "info", "service": "session-service", "message": "background job finished: digest batch 2694"}
+{"timestamp": "2026-11-14T09:49:41.973Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 56ms"}
+{"timestamp": "2026-11-14T09:49:44.148Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=71ms request_id=req-10befe33"}
+{"timestamp": "2026-11-14T09:49:44.738Z", "level": "info", "service": "session-service", "message": "heartbeat ok seq=2005"}
+{"timestamp": "2026-11-14T09:49:46.710Z", "level": "info", "service": "session-service", "message": "request completed status=200 route=/v1/items duration=4ms request_id=req-cbb1bfd7"}
+{"timestamp": "2026-11-14T09:49:48.080Z", "level": "info", "service": "checkout-service", "message": "heartbeat ok seq=2740"}
+{"timestamp": "2026-11-14T09:49:49.991Z", "level": "info", "service": "redis-cache", "message": "GET /healthz 200 in 58ms"}
+{"timestamp": "2026-11-14T09:49:50.802Z", "level": "debug", "service": "checkout-service", "message": "cache lookup key=item:1623 hit=true"}
+{"timestamp": "2026-11-14T09:49:52.480Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 41ms"}
+{"timestamp": "2026-11-14T09:49:53.388Z", "level": "info", "service": "checkout-service", "message": "background job finished: digest batch 4932"}
+{"timestamp": "2026-11-14T09:49:54.202Z", "level": "info", "service": "redis-cache", "message": "metrics flushed: 1594 series"}
+{"timestamp": "2026-11-14T09:49:55.303Z", "level": "info", "service": "checkout-service", "message": "GET /healthz 200 in 7ms"}
+{"timestamp": "2026-11-14T09:49:55.411Z", "level": "info", "service": "redis-cache", "message": "heartbeat ok seq=3414"}
+{"timestamp": "2026-11-14T09:49:56.446Z", "level": "info", "service": "session-service", "message": "metrics flushed: 2074 series"}
+{"timestamp": "2026-11-14T09:49:57.470Z", "level": "info", "service": "session-service", "message": "GET /healthz 200 in 41ms"}

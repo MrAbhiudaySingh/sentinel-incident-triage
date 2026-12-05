@@ -1,0 +1,64 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import App from "./App";
+import type { Report } from "./api";
+import { SignalTrace } from "./charts";
+import { Highlight } from "./pages/LogExplorer";
+import { headings } from "./pages/Runbooks";
+import { Badge } from "./ui";
+
+const analytics = { investigations: 0, active: 0, runbooks: 0, median_duration_ms: 0, severity: {}, outcome: {}, verification: {},
+  root_categories: {}, workflow: {}, services: [], activity_by_day: [], records: { total_records: 0, noise_records: 0, signal_records: 0 }, recent_activity: [] };
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("/analytics") ? analytics : []), { status: 200 })));
+  window.scrollTo = () => {};
+});
+afterEach(cleanup);
+
+const mount = (path = "/") => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+
+test("empty overview offers a way to start, with no invented numbers", async () => {
+  mount();
+  expect(await screen.findByText("Start with a sample incident")).toBeTruthy();
+  expect(screen.queryByText("Records processed")).toBeNull();
+});
+
+test("Ctrl+K opens the command palette", async () => {
+  mount();
+  fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+  const input = screen.getByRole("combobox", { hidden: true });
+  fireEvent.change(input, { target: { value: "analytics" } });
+  expect(screen.getAllByRole("option", { hidden: true })).toHaveLength(1);
+});
+
+test("server errors are shown in plain words", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ detail: "Investigation was not found." }), { status: 404 })));
+  mount("/incidents/run_missing");
+  expect((await screen.findByRole("alert")).textContent).toContain("Investigation was not found.");
+});
+
+test("badges carry text, not only colour", () => {
+  render(<Badge value="partially_verified" />);
+  expect(screen.getByText("Partially verified")).toBeTruthy();
+});
+
+test("log highlighting treats the search as literal text", () => {
+  const { container } = render(<Highlight text="a (b) <img src=x>" term="(b)" />);
+  expect(container.querySelector("mark")?.textContent).toBe("(b)");
+  expect(container.querySelector("img")).toBeNull();
+});
+
+test("headings inside code fences are ignored", () => {
+  expect(headings("# A\n```\n# no\n```\n## B").map((h) => h.title)).toEqual(["A", "B"]);
+});
+
+test("timeline events are keyboard operable", () => {
+  const open = vi.fn();
+  const entry = { timestamp: "2026-01-01T00:00:00.000Z", service: "db", level: "error", title: "boom", role: "initiating", group_id: "g", occurrences: 2, record_ids: ["a:1"] };
+  render(<SignalTrace report={{ timeline: [entry] } as unknown as Report} onOpen={open} />);
+  fireEvent.keyDown(screen.getByRole("button"), { key: "Enter" });
+  expect(open).toHaveBeenCalledWith(entry);
+});

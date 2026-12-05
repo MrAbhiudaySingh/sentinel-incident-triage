@@ -1,0 +1,321 @@
+2026-11-14T09:40:03.111Z INFO [image-worker] request completed status=200 route=/v1/items duration=68ms request_id=req-10603c88
+2026-11-14T09:40:03.195Z INFO [image-worker] request completed status=200 route=/v1/items duration=68ms request_id=req-c79bc8fa
+2026-11-14T09:40:03.638Z INFO [thumbnail-cdn] metrics flushed: 9951 series
+2026-11-14T09:40:03.823Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=86ms request_id=req-8e179149
+2026-11-14T09:40:07.519Z INFO [image-worker] metrics flushed: 1004 series
+2026-11-14T09:40:12.727Z INFO [image-worker] background job finished: digest batch 341
+2026-11-14T09:40:14.469Z INFO [image-worker] heartbeat ok seq=8335
+2026-11-14T09:40:16.390Z INFO [thumbnail-cdn] background job finished: digest batch 3442
+2026-11-14T09:40:17.193Z INFO [thumbnail-cdn] heartbeat ok seq=7803
+2026-11-14T09:40:18.687Z INFO [thumbnail-cdn] metrics flushed: 1122 series
+2026-11-14T09:40:32.332Z INFO [image-worker] GET /healthz 200 in 46ms
+2026-11-14T09:40:35.104Z DEBUG [thumbnail-cdn] cache lookup key=item:8865 hit=true
+2026-11-14T09:40:35.817Z INFO [image-worker] request completed status=200 route=/v1/items duration=43ms request_id=req-d0b65703
+2026-11-14T09:40:38.133Z INFO [image-worker] GET /healthz 200 in 21ms
+2026-11-14T09:40:42.842Z INFO [image-worker] request completed status=200 route=/v1/items duration=69ms request_id=req-b6d3c541
+2026-11-14T09:40:43.663Z INFO [image-worker] heartbeat ok seq=6442
+2026-11-14T09:40:44.059Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=79ms request_id=req-3cf28218
+2026-11-14T09:40:51.097Z INFO [thumbnail-cdn] metrics flushed: 7656 series
+2026-11-14T09:40:51.245Z INFO [image-worker] GET /healthz 200 in 35ms
+2026-11-14T09:40:51.509Z WARN [image-worker] client 5912 is using deprecated API version v1
+2026-11-14T09:40:53.728Z INFO [image-worker] background job finished: digest batch 1391
+2026-11-14T09:40:55.865Z INFO [thumbnail-cdn] metrics flushed: 3996 series
+2026-11-14T09:40:58.725Z INFO [image-worker] request completed status=200 route=/v1/items duration=65ms request_id=req-456bbdd7
+2026-11-14T09:40:59.659Z INFO [image-worker] request completed status=200 route=/v1/items duration=56ms request_id=req-99107179
+2026-11-14T09:41:00.197Z INFO [image-worker] background job finished: digest batch 1622
+2026-11-14T09:41:05.602Z INFO [image-worker] metrics flushed: 8886 series
+2026-11-14T09:41:08.243Z INFO [image-worker] heartbeat ok seq=2873
+2026-11-14T09:41:08.398Z WARN [image-worker] client 3662 is using deprecated API version v1
+2026-11-14T09:41:11.451Z INFO [image-worker] GET /healthz 200 in 75ms
+2026-11-14T09:41:11.791Z INFO [image-worker] GET /healthz 200 in 2ms
+2026-11-14T09:41:12.779Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=63ms request_id=req-e28597ca
+2026-11-14T09:41:13.909Z INFO [image-worker] request completed status=200 route=/v1/items duration=33ms request_id=req-45d00e57
+2026-11-14T09:41:14.959Z INFO [thumbnail-cdn] GET /healthz 200 in 59ms
+2026-11-14T09:41:17.353Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=38ms request_id=req-0153cfa2
+2026-11-14T09:41:19.462Z INFO [image-worker] background job finished: digest batch 2730
+2026-11-14T09:41:24.120Z INFO [thumbnail-cdn] metrics flushed: 3793 series
+2026-11-14T09:41:28.486Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=65ms request_id=req-4264f897
+2026-11-14T09:41:30.831Z INFO [image-worker] background job finished: digest batch 336
+2026-11-14T09:41:30.913Z INFO [thumbnail-cdn] GET /healthz 200 in 45ms
+2026-11-14T09:41:31.695Z INFO [thumbnail-cdn] GET /healthz 200 in 60ms
+2026-11-14T09:41:31.832Z INFO [image-worker] request completed status=200 route=/v1/items duration=50ms request_id=req-ea9ccaa5
+2026-11-14T09:41:31.832Z DEBUG [image-worker] cache lookup key=item:6771 hit=true
+2026-11-14T09:41:36.039Z INFO [image-worker] background job finished: digest batch 6982
+2026-11-14T09:41:40.024Z INFO [thumbnail-cdn] GET /healthz 200 in 52ms
+2026-11-14T09:41:43.490Z INFO [thumbnail-cdn] heartbeat ok seq=7113
+2026-11-14T09:41:43.921Z INFO [image-worker] request completed status=200 route=/v1/items duration=7ms request_id=req-27bcb49a
+2026-11-14T09:41:44.104Z INFO [thumbnail-cdn] GET /healthz 200 in 18ms
+2026-11-14T09:41:44.217Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=12ms request_id=req-8f55c5f9
+2026-11-14T09:41:46.627Z INFO [image-worker] background job finished: digest batch 8320
+2026-11-14T09:41:47.965Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=57ms request_id=req-98a3a66c
+2026-11-14T09:41:49.545Z INFO [thumbnail-cdn] heartbeat ok seq=2042
+2026-11-14T09:41:59.290Z INFO [thumbnail-cdn] metrics flushed: 1137 series
+2026-11-14T09:42:00.308Z INFO [thumbnail-cdn] heartbeat ok seq=6161
+2026-11-14T09:42:00.935Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=44ms request_id=req-f62d9c9a
+2026-11-14T09:42:01.576Z INFO [thumbnail-cdn] metrics flushed: 395 series
+2026-11-14T09:42:03.094Z INFO [image-worker] heartbeat ok seq=1481
+2026-11-14T09:42:07.670Z INFO [image-worker] GET /healthz 200 in 82ms
+2026-11-14T09:42:14.209Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=79ms request_id=req-d4e71fc8
+2026-11-14T09:42:19.399Z INFO [image-worker] GET /healthz 200 in 65ms
+2026-11-14T09:42:20.386Z INFO [image-worker] metrics flushed: 3194 series
+2026-11-14T09:42:22.240Z DEBUG [thumbnail-cdn] cache lookup key=item:949 hit=true
+2026-11-14T09:42:25.049Z INFO [image-worker] request completed status=200 route=/v1/items duration=42ms request_id=req-c51fa50c
+2026-11-14T09:42:27.407Z INFO [image-worker] GET /healthz 200 in 46ms
+2026-11-14T09:42:31.553Z INFO [image-worker] background job finished: digest batch 241
+2026-11-14T09:42:31.639Z INFO [image-worker] request completed status=200 route=/v1/items duration=28ms request_id=req-7d457687
+2026-11-14T09:42:31.822Z INFO [image-worker] metrics flushed: 9226 series
+2026-11-14T09:42:33.604Z INFO [image-worker] request completed status=200 route=/v1/items duration=50ms request_id=req-38fea77b
+2026-11-14T09:42:33.896Z DEBUG [image-worker] cache lookup key=item:345 hit=true
+2026-11-14T09:42:37.219Z DEBUG [image-worker] cache lookup key=item:6955 hit=true
+2026-11-14T09:42:40.771Z INFO [image-worker] request completed status=200 route=/v1/items duration=44ms request_id=req-2eabb7b2
+2026-11-14T09:42:42.104Z INFO [thumbnail-cdn] heartbeat ok seq=246
+2026-11-14T09:42:42.247Z DEBUG [image-worker] cache lookup key=item:5329 hit=true
+2026-11-14T09:42:43.548Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=61ms request_id=req-0e261e6b
+2026-11-14T09:42:44.348Z INFO [thumbnail-cdn] metrics flushed: 4044 series
+2026-11-14T09:42:44.756Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=21ms request_id=req-f3ff757f
+2026-11-14T09:42:46.030Z INFO [image-worker] metrics flushed: 2472 series
+2026-11-14T09:42:46.863Z DEBUG [image-worker] cache lookup key=item:891 hit=true
+2026-11-14T09:42:47.206Z INFO [thumbnail-cdn] background job finished: digest batch 2905
+2026-11-14T09:42:49.034Z INFO [image-worker] background job finished: digest batch 8405
+2026-11-14T09:42:49.667Z INFO [thumbnail-cdn] background job finished: digest batch 7225
+2026-11-14T09:42:50.026Z INFO [image-worker] background job finished: digest batch 6065
+2026-11-14T09:42:50.062Z DEBUG [thumbnail-cdn] cache lookup key=item:8846 hit=true
+2026-11-14T09:42:50.086Z INFO [image-worker] metrics flushed: 4053 series
+2026-11-14T09:42:51.329Z INFO [image-worker] background job finished: digest batch 6478
+2026-11-14T09:42:51.564Z INFO [image-worker] GET /healthz 200 in 5ms
+2026-11-14T09:42:51.574Z INFO [thumbnail-cdn] heartbeat ok seq=3991
+2026-11-14T09:42:53.182Z INFO [image-worker] GET /healthz 200 in 77ms
+2026-11-14T09:42:54.645Z INFO [image-worker] GET /healthz 200 in 45ms
+2026-11-14T09:42:56.377Z DEBUG [image-worker] cache lookup key=item:2903 hit=true
+2026-11-14T09:42:58.865Z INFO [thumbnail-cdn] background job finished: digest batch 7695
+2026-11-14T09:43:00.000Z WARN [image-worker] GC overhead limit approaching, heap 9377 MB
+2026-11-14T09:43:01.483Z INFO [thumbnail-cdn] metrics flushed: 1620 series
+2026-11-14T09:43:02.760Z INFO [image-worker] GET /healthz 200 in 40ms
+2026-11-14T09:43:05.555Z DEBUG [image-worker] cache lookup key=item:7081 hit=true
+2026-11-14T09:43:10.574Z DEBUG [image-worker] cache lookup key=item:1829 hit=true
+2026-11-14T09:43:11.181Z DEBUG [thumbnail-cdn] cache lookup key=item:6624 hit=true
+2026-11-14T09:43:11.587Z INFO [image-worker] GET /healthz 200 in 29ms
+2026-11-14T09:43:12.999Z WARN [image-worker] GC overhead limit approaching, heap 5406 MB
+2026-11-14T09:43:13.713Z INFO [image-worker] request completed status=200 route=/v1/items duration=86ms request_id=req-fd42e188
+2026-11-14T09:43:15.292Z INFO [thumbnail-cdn] heartbeat ok seq=5875
+2026-11-14T09:43:16.038Z INFO [thumbnail-cdn] heartbeat ok seq=6671
+2026-11-14T09:43:17.281Z INFO [image-worker] GET /healthz 200 in 4ms
+2026-11-14T09:43:17.731Z INFO [image-worker] request completed status=200 route=/v1/items duration=59ms request_id=req-b96c31d3
+2026-11-14T09:43:18.014Z INFO [thumbnail-cdn] metrics flushed: 1608 series
+2026-11-14T09:43:18.141Z INFO [image-worker] background job finished: digest batch 6088
+2026-11-14T09:43:19.059Z INFO [image-worker] background job finished: digest batch 5527
+2026-11-14T09:43:19.627Z DEBUG [image-worker] cache lookup key=item:7815 hit=true
+2026-11-14T09:43:20.236Z DEBUG [image-worker] cache lookup key=item:3259 hit=true
+2026-11-14T09:43:24.299Z INFO [image-worker] request completed status=200 route=/v1/items duration=59ms request_id=req-bce1b25b
+2026-11-14T09:43:24.455Z WARN [image-worker] GC overhead limit approaching, heap 9885 MB
+2026-11-14T09:43:30.233Z INFO [image-worker] heartbeat ok seq=4107
+2026-11-14T09:43:30.602Z INFO [image-worker] request completed status=200 route=/v1/items duration=38ms request_id=req-aaa362e6
+2026-11-14T09:43:31.195Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=41ms request_id=req-1007a571
+2026-11-14T09:43:35.739Z INFO [image-worker] heartbeat ok seq=8633
+2026-11-14T09:43:36.420Z WARN [image-worker] GC overhead limit approaching, heap 7463 MB
+2026-11-14T09:43:36.424Z INFO [image-worker] background job finished: digest batch 6102
+2026-11-14T09:43:39.110Z DEBUG [image-worker] cache lookup key=item:1763 hit=true
+2026-11-14T09:43:44.900Z DEBUG [thumbnail-cdn] cache lookup key=item:7826 hit=true
+2026-11-14T09:43:45.207Z INFO [image-worker] heartbeat ok seq=1697
+2026-11-14T09:43:46.752Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=40ms request_id=req-4f588a24
+2026-11-14T09:43:48.989Z WARN [image-worker] GC overhead limit approaching, heap 905 MB
+2026-11-14T09:43:50.804Z INFO [image-worker] background job finished: digest batch 7226
+2026-11-14T09:43:53.425Z DEBUG [thumbnail-cdn] cache lookup key=item:639 hit=true
+2026-11-14T09:43:53.985Z DEBUG [thumbnail-cdn] cache lookup key=item:1872 hit=true
+2026-11-14T09:43:55.874Z DEBUG [image-worker] cache lookup key=item:2139 hit=true
+2026-11-14T09:43:57.525Z INFO [thumbnail-cdn] GET /healthz 200 in 30ms
+2026-11-14T09:43:58.569Z DEBUG [image-worker] cache lookup key=item:3326 hit=true
+2026-11-14T09:43:59.902Z INFO [image-worker] background job finished: digest batch 6857
+2026-11-14T09:44:01.956Z INFO [image-worker] background job finished: digest batch 334
+2026-11-14T09:44:05.000Z CRITICAL [image-worker] unhandled error in resize job
+java.lang.OutOfMemoryError: Java heap space
+	at com.acme.image.Resizer.decode(Resizer.java:142)
+	at com.acme.image.Worker.run(Worker.java:57)
+2026-11-14T09:44:05.754Z INFO [image-worker] request completed status=200 route=/v1/items duration=67ms request_id=req-81c479a6
+2026-11-14T09:44:07.555Z INFO [thumbnail-cdn] GET /healthz 200 in 48ms
+2026-11-14T09:44:10.000Z ERROR [image-worker] container terminated: OOMKilled
+2026-11-14T09:44:19.005Z INFO [image-worker] background job finished: digest batch 9961
+2026-11-14T09:44:20.521Z INFO [thumbnail-cdn] GET /healthz 200 in 53ms
+2026-11-14T09:44:22.822Z DEBUG [thumbnail-cdn] cache lookup key=item:9805 hit=true
+2026-11-14T09:44:25.597Z INFO [image-worker] request completed status=200 route=/v1/items duration=36ms request_id=req-044d0b68
+2026-11-14T09:44:28.365Z DEBUG [image-worker] cache lookup key=item:7258 hit=true
+2026-11-14T09:44:29.804Z INFO [image-worker] background job finished: digest batch 2862
+2026-11-14T09:44:32.691Z INFO [thumbnail-cdn] background job finished: digest batch 1747
+2026-11-14T09:44:33.397Z INFO [thumbnail-cdn] GET /healthz 200 in 8ms
+2026-11-14T09:44:33.771Z INFO [thumbnail-cdn] heartbeat ok seq=348
+2026-11-14T09:44:37.766Z INFO [image-worker] GET /healthz 200 in 41ms
+2026-11-14T09:44:39.189Z INFO [image-worker] heartbeat ok seq=9356
+2026-11-14T09:44:43.210Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=44ms request_id=req-4081b06b
+2026-11-14T09:44:43.515Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=63ms request_id=req-05419d07
+2026-11-14T09:44:44.088Z INFO [image-worker] heartbeat ok seq=8931
+2026-11-14T09:44:45.476Z CRITICAL [image-worker] unhandled error in resize job
+java.lang.OutOfMemoryError: Java heap space
+	at com.acme.image.Resizer.decode(Resizer.java:142)
+	at com.acme.image.Worker.run(Worker.java:57)
+2026-11-14T09:44:48.762Z INFO [image-worker] request completed status=200 route=/v1/items duration=31ms request_id=req-e69969ad
+2026-11-14T09:44:50.038Z INFO [thumbnail-cdn] heartbeat ok seq=9958
+2026-11-14T09:44:50.079Z ERROR [image-worker] container terminated: OOMKilled
+2026-11-14T09:44:58.798Z INFO [image-worker] request completed status=200 route=/v1/items duration=46ms request_id=req-ef7e2641
+2026-11-14T09:44:58.917Z INFO [image-worker] metrics flushed: 5349 series
+2026-11-14T09:45:00.000Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:45:09.239Z INFO [image-worker] metrics flushed: 6858 series
+2026-11-14T09:45:09.806Z INFO [thumbnail-cdn] background job finished: digest batch 4914
+2026-11-14T09:45:10.363Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=41ms request_id=req-9e8afdb5
+2026-11-14T09:45:10.784Z DEBUG [image-worker] cache lookup key=item:7193 hit=true
+2026-11-14T09:45:11.306Z INFO [thumbnail-cdn] heartbeat ok seq=6161
+2026-11-14T09:45:12.409Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:45:14.978Z INFO [image-worker] GET /healthz 200 in 83ms
+2026-11-14T09:45:16.959Z INFO [image-worker] background job finished: digest batch 1259
+2026-11-14T09:45:21.636Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=28ms request_id=req-200a379a
+2026-11-14T09:45:21.647Z INFO [image-worker] background job finished: digest batch 554
+2026-11-14T09:45:22.569Z DEBUG [thumbnail-cdn] cache lookup key=item:5939 hit=true
+2026-11-14T09:45:24.776Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:45:25.501Z CRITICAL [image-worker] unhandled error in resize job
+java.lang.OutOfMemoryError: Java heap space
+	at com.acme.image.Resizer.decode(Resizer.java:142)
+	at com.acme.image.Worker.run(Worker.java:57)
+2026-11-14T09:45:26.854Z DEBUG [image-worker] cache lookup key=item:3948 hit=true
+2026-11-14T09:45:27.024Z INFO [image-worker] request completed status=200 route=/v1/items duration=5ms request_id=req-5c030778
+2026-11-14T09:45:27.147Z DEBUG [image-worker] cache lookup key=item:3095 hit=true
+2026-11-14T09:45:28.068Z INFO [image-worker] metrics flushed: 1356 series
+2026-11-14T09:45:30.101Z ERROR [image-worker] container terminated: OOMKilled
+2026-11-14T09:45:30.848Z INFO [image-worker] background job finished: digest batch 7160
+2026-11-14T09:45:36.908Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:45:37.956Z INFO [thumbnail-cdn] heartbeat ok seq=9205
+2026-11-14T09:45:43.787Z DEBUG [image-worker] cache lookup key=item:6524 hit=true
+2026-11-14T09:45:43.842Z INFO [thumbnail-cdn] metrics flushed: 2921 series
+2026-11-14T09:45:45.585Z INFO [thumbnail-cdn] GET /healthz 200 in 54ms
+2026-11-14T09:45:45.890Z INFO [thumbnail-cdn] GET /healthz 200 in 64ms
+2026-11-14T09:45:48.390Z INFO [image-worker] heartbeat ok seq=3648
+2026-11-14T09:45:48.716Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:45:50.016Z INFO [image-worker] GET /healthz 200 in 18ms
+2026-11-14T09:45:51.384Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=62ms request_id=req-93c5c176
+2026-11-14T09:45:52.160Z INFO [image-worker] GET /healthz 200 in 65ms
+2026-11-14T09:45:52.472Z INFO [thumbnail-cdn] GET /healthz 200 in 38ms
+2026-11-14T09:45:57.452Z INFO [thumbnail-cdn] GET /healthz 200 in 72ms
+2026-11-14T09:45:59.509Z DEBUG [thumbnail-cdn] cache lookup key=item:4510 hit=true
+2026-11-14T09:45:59.560Z DEBUG [thumbnail-cdn] cache lookup key=item:125 hit=true
+2026-11-14T09:46:00.488Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:46:04.310Z DEBUG [thumbnail-cdn] cache lookup key=item:2162 hit=true
+2026-11-14T09:46:05.345Z DEBUG [thumbnail-cdn] cache lookup key=item:6451 hit=true
+2026-11-14T09:46:09.286Z INFO [thumbnail-cdn] background job finished: digest batch 4304
+2026-11-14T09:46:09.635Z INFO [image-worker] metrics flushed: 5914 series
+2026-11-14T09:46:11.226Z INFO [image-worker] request completed status=200 route=/v1/items duration=69ms request_id=req-b810ab78
+2026-11-14T09:46:12.919Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:46:15.039Z INFO [thumbnail-cdn] background job finished: digest batch 3834
+2026-11-14T09:46:18.678Z INFO [image-worker] GET /healthz 200 in 23ms
+2026-11-14T09:46:24.029Z WARN [thumbnail-cdn] fallback image served: image-worker did not respond
+2026-11-14T09:46:24.521Z INFO [image-worker] request completed status=200 route=/v1/items duration=20ms request_id=req-44928cc7
+2026-11-14T09:46:27.811Z WARN [thumbnail-cdn] client 7612 is using deprecated API version v1
+2026-11-14T09:46:30.662Z INFO [image-worker] background job finished: digest batch 2100
+2026-11-14T09:46:31.503Z INFO [image-worker] background job finished: digest batch 7753
+2026-11-14T09:46:34.277Z DEBUG [image-worker] cache lookup key=item:2818 hit=true
+2026-11-14T09:46:38.597Z WARN [image-worker] client 4589 is using deprecated API version v1
+2026-11-14T09:46:38.924Z INFO [image-worker] heartbeat ok seq=4086
+2026-11-14T09:46:40.956Z INFO [image-worker] heartbeat ok seq=7373
+2026-11-14T09:46:42.301Z INFO [thumbnail-cdn] metrics flushed: 5654 series
+2026-11-14T09:46:42.863Z INFO [thumbnail-cdn] GET /healthz 200 in 9ms
+2026-11-14T09:46:43.718Z INFO [thumbnail-cdn] heartbeat ok seq=6503
+2026-11-14T09:46:43.939Z INFO [image-worker] request completed status=200 route=/v1/items duration=53ms request_id=req-189ba222
+2026-11-14T09:46:46.231Z WARN [image-worker] client 3812 is using deprecated API version v1
+2026-11-14T09:46:46.419Z INFO [image-worker] metrics flushed: 291 series
+2026-11-14T09:46:47.923Z INFO [image-worker] metrics flushed: 7521 series
+2026-11-14T09:46:51.010Z INFO [image-worker] background job finished: digest batch 4723
+2026-11-14T09:46:54.173Z INFO [thumbnail-cdn] heartbeat ok seq=174
+2026-11-14T09:46:55.889Z INFO [thumbnail-cdn] GET /healthz 200 in 77ms
+2026-11-14T09:46:55.972Z DEBUG [image-worker] cache lookup key=item:2982 hit=true
+2026-11-14T09:46:56.217Z INFO [thumbnail-cdn] GET /healthz 200 in 62ms
+2026-11-14T09:46:58.551Z INFO [image-worker] request completed status=200 route=/v1/items duration=11ms request_id=req-c31062e9
+2026-11-14T09:47:01.084Z INFO [image-worker] GET /healthz 200 in 72ms
+2026-11-14T09:47:01.702Z INFO [image-worker] heartbeat ok seq=9305
+2026-11-14T09:47:04.163Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=40ms request_id=req-8280525c
+2026-11-14T09:47:04.166Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=10ms request_id=req-675ecf48
+2026-11-14T09:47:08.432Z INFO [thumbnail-cdn] metrics flushed: 9810 series
+2026-11-14T09:47:09.832Z INFO [thumbnail-cdn] heartbeat ok seq=1416
+2026-11-14T09:47:11.165Z INFO [image-worker] request completed status=200 route=/v1/items duration=81ms request_id=req-991b7c31
+2026-11-14T09:47:13.816Z DEBUG [thumbnail-cdn] cache lookup key=item:8209 hit=true
+2026-11-14T09:47:17.214Z INFO [thumbnail-cdn] GET /healthz 200 in 34ms
+2026-11-14T09:47:19.203Z INFO [image-worker] heartbeat ok seq=2558
+2026-11-14T09:47:19.930Z INFO [thumbnail-cdn] metrics flushed: 3630 series
+2026-11-14T09:47:22.281Z INFO [thumbnail-cdn] background job finished: digest batch 2249
+2026-11-14T09:47:23.451Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=84ms request_id=req-34bf59ea
+2026-11-14T09:47:24.206Z INFO [image-worker] heartbeat ok seq=9055
+2026-11-14T09:47:25.920Z INFO [image-worker] metrics flushed: 3075 series
+2026-11-14T09:47:27.288Z INFO [thumbnail-cdn] metrics flushed: 430 series
+2026-11-14T09:47:27.334Z INFO [image-worker] heartbeat ok seq=2057
+2026-11-14T09:47:28.421Z INFO [thumbnail-cdn] background job finished: digest batch 1137
+2026-11-14T09:47:28.849Z INFO [thumbnail-cdn] background job finished: digest batch 4399
+2026-11-14T09:47:29.370Z DEBUG [image-worker] cache lookup key=item:5838 hit=true
+2026-11-14T09:47:29.617Z INFO [thumbnail-cdn] metrics flushed: 2701 series
+2026-11-14T09:47:31.386Z INFO [image-worker] heartbeat ok seq=2083
+2026-11-14T09:47:38.643Z INFO [thumbnail-cdn] GET /healthz 200 in 47ms
+2026-11-14T09:47:40.317Z INFO [thumbnail-cdn] metrics flushed: 8821 series
+2026-11-14T09:47:41.379Z DEBUG [image-worker] cache lookup key=item:6683 hit=true
+2026-11-14T09:47:43.218Z INFO [thumbnail-cdn] background job finished: digest batch 8752
+2026-11-14T09:47:43.732Z INFO [thumbnail-cdn] background job finished: digest batch 2881
+2026-11-14T09:47:44.645Z INFO [thumbnail-cdn] GET /healthz 200 in 70ms
+2026-11-14T09:47:46.674Z INFO [thumbnail-cdn] heartbeat ok seq=7141
+2026-11-14T09:47:49.824Z INFO [thumbnail-cdn] metrics flushed: 9254 series
+2026-11-14T09:47:51.219Z INFO [thumbnail-cdn] background job finished: digest batch 6618
+2026-11-14T09:47:51.368Z INFO [image-worker] GET /healthz 200 in 18ms
+2026-11-14T09:47:53.644Z INFO [image-worker] metrics flushed: 1371 series
+2026-11-14T09:47:54.015Z DEBUG [image-worker] cache lookup key=item:327 hit=true
+2026-11-14T09:47:54.577Z INFO [image-worker] metrics flushed: 7641 series
+2026-11-14T09:47:58.199Z INFO [thumbnail-cdn] GET /healthz 200 in 12ms
+2026-11-14T09:47:59.572Z INFO [thumbnail-cdn] heartbeat ok seq=8968
+2026-11-14T09:48:02.455Z DEBUG [image-worker] cache lookup key=item:4915 hit=true
+2026-11-14T09:48:05.426Z INFO [image-worker] heartbeat ok seq=3145
+2026-11-14T09:48:10.476Z DEBUG [image-worker] cache lookup key=item:430 hit=true
+2026-11-14T09:48:15.615Z INFO [thumbnail-cdn] metrics flushed: 5735 series
+2026-11-14T09:48:16.496Z INFO [thumbnail-cdn] metrics flushed: 8295 series
+2026-11-14T09:48:20.274Z INFO [image-worker] GET /healthz 200 in 33ms
+2026-11-14T09:48:22.117Z DEBUG [thumbnail-cdn] cache lookup key=item:4458 hit=true
+2026-11-14T09:48:26.735Z INFO [thumbnail-cdn] GET /healthz 200 in 79ms
+2026-11-14T09:48:29.147Z INFO [thumbnail-cdn] heartbeat ok seq=7277
+2026-11-14T09:48:29.516Z DEBUG [thumbnail-cdn] cache lookup key=item:1081 hit=true
+2026-11-14T09:48:29.636Z INFO [image-worker] heartbeat ok seq=8546
+2026-11-14T09:48:31.068Z INFO [image-worker] request completed status=200 route=/v1/items duration=25ms request_id=req-04a6f5a8
+2026-11-14T09:48:31.564Z DEBUG [image-worker] cache lookup key=item:667 hit=true
+2026-11-14T09:48:33.698Z DEBUG [image-worker] cache lookup key=item:1510 hit=true
+2026-11-14T09:48:38.315Z INFO [thumbnail-cdn] GET /healthz 200 in 10ms
+2026-11-14T09:48:39.837Z DEBUG [image-worker] cache lookup key=item:9311 hit=true
+2026-11-14T09:48:40.580Z INFO [thumbnail-cdn] metrics flushed: 2201 series
+2026-11-14T09:48:40.772Z INFO [thumbnail-cdn] background job finished: digest batch 7141
+2026-11-14T09:48:40.827Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=5ms request_id=req-260729a5
+2026-11-14T09:48:41.510Z INFO [thumbnail-cdn] heartbeat ok seq=4829
+2026-11-14T09:48:43.239Z INFO [image-worker] request completed status=200 route=/v1/items duration=22ms request_id=req-333b3bb8
+2026-11-14T09:48:44.091Z DEBUG [thumbnail-cdn] cache lookup key=item:6311 hit=true
+2026-11-14T09:48:45.429Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=26ms request_id=req-734d0c06
+2026-11-14T09:48:53.013Z INFO [image-worker] request completed status=200 route=/v1/items duration=73ms request_id=req-fa955d05
+2026-11-14T09:48:54.118Z INFO [thumbnail-cdn] GET /healthz 200 in 43ms
+2026-11-14T09:48:54.457Z DEBUG [image-worker] cache lookup key=item:218 hit=true
+2026-11-14T09:48:57.933Z INFO [image-worker] heartbeat ok seq=7829
+2026-11-14T09:49:04.241Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=68ms request_id=req-79619acb
+2026-11-14T09:49:08.990Z INFO [image-worker] metrics flushed: 4788 series
+2026-11-14T09:49:09.771Z INFO [image-worker] GET /healthz 200 in 7ms
+2026-11-14T09:49:10.615Z INFO [thumbnail-cdn] metrics flushed: 1601 series
+2026-11-14T09:49:11.742Z DEBUG [thumbnail-cdn] cache lookup key=item:6888 hit=true
+2026-11-14T09:49:14.325Z INFO [image-worker] GET /healthz 200 in 58ms
+2026-11-14T09:49:15.246Z INFO [image-worker] request completed status=200 route=/v1/items duration=77ms request_id=req-08eb1fbc
+2026-11-14T09:49:16.790Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=89ms request_id=req-1e04932b
+2026-11-14T09:49:16.931Z DEBUG [thumbnail-cdn] cache lookup key=item:6043 hit=true
+2026-11-14T09:49:16.995Z INFO [thumbnail-cdn] background job finished: digest batch 3995
+2026-11-14T09:49:20.129Z INFO [image-worker] heartbeat ok seq=2053
+2026-11-14T09:49:20.785Z INFO [image-worker] request completed status=200 route=/v1/items duration=89ms request_id=req-76a8ac29
+2026-11-14T09:49:24.878Z INFO [image-worker] metrics flushed: 6307 series
+2026-11-14T09:49:27.068Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=15ms request_id=req-70bce623
+2026-11-14T09:49:37.410Z DEBUG [thumbnail-cdn] cache lookup key=item:6142 hit=true
+2026-11-14T09:49:38.711Z DEBUG [image-worker] cache lookup key=item:2692 hit=true
+2026-11-14T09:49:39.181Z INFO [image-worker] request completed status=200 route=/v1/items duration=62ms request_id=req-2bfb150a
+2026-11-14T09:49:39.474Z INFO [thumbnail-cdn] heartbeat ok seq=4371
+2026-11-14T09:49:39.694Z INFO [thumbnail-cdn] metrics flushed: 410 series
+2026-11-14T09:49:43.912Z INFO [image-worker] heartbeat ok seq=5322
+2026-11-14T09:49:51.036Z DEBUG [image-worker] cache lookup key=item:8713 hit=true
+2026-11-14T09:49:51.665Z INFO [thumbnail-cdn] GET /healthz 200 in 33ms
+2026-11-14T09:49:52.129Z INFO [thumbnail-cdn] request completed status=200 route=/v1/items duration=47ms request_id=req-4910e019
+2026-11-14T09:49:53.836Z INFO [image-worker] request completed status=200 route=/v1/items duration=30ms request_id=req-9cb30cc5
+2026-11-14T09:49:54.367Z INFO [thumbnail-cdn] heartbeat ok seq=7851
+2026-11-14T09:49:54.656Z INFO [image-worker] metrics flushed: 8574 series
+2026-11-14T09:49:55.625Z DEBUG [thumbnail-cdn] cache lookup key=item:7345 hit=true
+2026-11-14T09:49:56.258Z INFO [image-worker] GET /healthz 200 in 53ms
+2026-11-14T09:49:56.433Z INFO [image-worker] background job finished: digest batch 6976

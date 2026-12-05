@@ -1,0 +1,376 @@
+2026-11-14T09:40:02.007Z INFO [orders-api] GET /healthz 200 in 69ms
+2026-11-14T09:40:02.098Z DEBUG [checkout-web] cache lookup key=item:9080 hit=true
+2026-11-14T09:40:05.664Z INFO [checkout-web] GET /healthz 200 in 8ms
+2026-11-14T09:40:06.617Z INFO [checkout-web] request completed status=200 route=/v1/items duration=35ms request_id=req-cad37952
+2026-11-14T09:40:07.099Z INFO [orders-api] metrics flushed: 5922 series
+2026-11-14T09:40:09.480Z WARN [orders-api] client 1884 is using deprecated API version v1
+2026-11-14T09:40:10.302Z DEBUG [orders-api] cache lookup key=item:5220 hit=true
+2026-11-14T09:40:13.950Z DEBUG [checkout-web] cache lookup key=item:8772 hit=true
+2026-11-14T09:40:14.096Z INFO [checkout-web] heartbeat ok seq=3822
+2026-11-14T09:40:14.582Z INFO [checkout-web] GET /healthz 200 in 80ms
+2026-11-14T09:40:17.873Z INFO [checkout-web] heartbeat ok seq=7979
+2026-11-14T09:40:22.280Z INFO [orders-api] GET /healthz 200 in 72ms
+2026-11-14T09:40:24.893Z INFO [checkout-web] heartbeat ok seq=9448
+2026-11-14T09:40:30.239Z INFO [orders-api] GET /healthz 200 in 60ms
+2026-11-14T09:40:31.764Z INFO [checkout-web] heartbeat ok seq=122
+2026-11-14T09:40:34.347Z INFO [checkout-web] request completed status=200 route=/v1/items duration=48ms request_id=req-c4041892
+2026-11-14T09:40:36.685Z DEBUG [orders-api] cache lookup key=item:6070 hit=true
+2026-11-14T09:40:38.433Z DEBUG [checkout-web] cache lookup key=item:9036 hit=true
+2026-11-14T09:40:43.130Z DEBUG [checkout-web] cache lookup key=item:8820 hit=true
+2026-11-14T09:40:43.669Z DEBUG [checkout-web] cache lookup key=item:6044 hit=true
+2026-11-14T09:40:44.794Z INFO [orders-api] background job finished: digest batch 9204
+2026-11-14T09:40:48.121Z INFO [checkout-web] GET /healthz 200 in 16ms
+2026-11-14T09:40:49.003Z INFO [checkout-web] request completed status=200 route=/v1/items duration=15ms request_id=req-15aee4ad
+2026-11-14T09:40:50.993Z INFO [checkout-web] background job finished: digest batch 6764
+2026-11-14T09:40:53.031Z INFO [orders-api] metrics flushed: 6235 series
+2026-11-14T09:40:58.209Z DEBUG [orders-api] cache lookup key=item:2164 hit=true
+2026-11-14T09:41:02.615Z INFO [checkout-web] heartbeat ok seq=7524
+2026-11-14T09:41:03.451Z INFO [orders-api] metrics flushed: 7665 series
+2026-11-14T09:41:05.428Z INFO [checkout-web] GET /healthz 200 in 34ms
+2026-11-14T09:41:07.266Z INFO [orders-api] metrics flushed: 7316 series
+2026-11-14T09:41:07.697Z INFO [orders-api] metrics flushed: 3607 series
+2026-11-14T09:41:08.775Z INFO [checkout-web] heartbeat ok seq=8701
+2026-11-14T09:41:11.885Z DEBUG [orders-api] cache lookup key=item:8126 hit=true
+2026-11-14T09:41:15.131Z INFO [orders-api] metrics flushed: 4883 series
+2026-11-14T09:41:16.180Z DEBUG [orders-api] cache lookup key=item:8701 hit=true
+2026-11-14T09:41:20.670Z INFO [checkout-web] GET /healthz 200 in 61ms
+2026-11-14T09:41:26.843Z INFO [checkout-web] request completed status=200 route=/v1/items duration=18ms request_id=req-84146a53
+2026-11-14T09:41:31.279Z INFO [checkout-web] heartbeat ok seq=8943
+2026-11-14T09:41:33.367Z INFO [orders-api] GET /healthz 200 in 46ms
+2026-11-14T09:41:35.085Z INFO [checkout-web] metrics flushed: 3320 series
+2026-11-14T09:41:35.129Z INFO [orders-api] GET /healthz 200 in 61ms
+2026-11-14T09:41:41.120Z INFO [checkout-web] request completed status=200 route=/v1/items duration=44ms request_id=req-25489de7
+2026-11-14T09:41:43.737Z INFO [orders-api] GET /healthz 200 in 89ms
+2026-11-14T09:41:45.260Z INFO [checkout-web] heartbeat ok seq=2170
+2026-11-14T09:41:48.761Z INFO [orders-api] metrics flushed: 6165 series
+2026-11-14T09:41:49.022Z DEBUG [orders-api] cache lookup key=item:7729 hit=true
+2026-11-14T09:41:52.636Z INFO [checkout-web] GET /healthz 200 in 78ms
+2026-11-14T09:41:53.255Z INFO [orders-api] request completed status=200 route=/v1/items duration=85ms request_id=req-1b35069c
+2026-11-14T09:41:53.941Z INFO [checkout-web] heartbeat ok seq=3150
+2026-11-14T09:41:53.951Z DEBUG [orders-api] cache lookup key=item:2408 hit=true
+2026-11-14T09:41:54.568Z INFO [checkout-web] heartbeat ok seq=4331
+2026-11-14T09:41:54.871Z INFO [checkout-web] GET /healthz 200 in 5ms
+2026-11-14T09:41:59.966Z INFO [checkout-web] metrics flushed: 5496 series
+2026-11-14T09:42:01.504Z INFO [checkout-web] GET /healthz 200 in 8ms
+2026-11-14T09:42:01.616Z INFO [checkout-web] metrics flushed: 3303 series
+2026-11-14T09:42:06.051Z DEBUG [orders-api] cache lookup key=item:769 hit=true
+2026-11-14T09:42:09.235Z INFO [orders-api] GET /healthz 200 in 33ms
+2026-11-14T09:42:09.955Z INFO [orders-api] background job finished: digest batch 7345
+2026-11-14T09:42:11.251Z INFO [checkout-web] metrics flushed: 6103 series
+2026-11-14T09:42:12.033Z INFO [checkout-web] background job finished: digest batch 9009
+2026-11-14T09:42:12.269Z INFO [checkout-web] background job finished: digest batch 7621
+2026-11-14T09:42:12.728Z INFO [checkout-web] request completed status=200 route=/v1/items duration=68ms request_id=req-1593d724
+2026-11-14T09:42:12.741Z INFO [checkout-web] heartbeat ok seq=8274
+2026-11-14T09:42:15.626Z INFO [orders-api] request completed status=200 route=/v1/items duration=49ms request_id=req-9c7eb0fd
+2026-11-14T09:42:17.397Z INFO [orders-api] heartbeat ok seq=3801
+2026-11-14T09:42:18.476Z INFO [orders-api] heartbeat ok seq=7552
+2026-11-14T09:42:20.760Z INFO [checkout-web] request completed status=200 route=/v1/items duration=35ms request_id=req-ccaf68bc
+2026-11-14T09:42:25.408Z DEBUG [orders-api] cache lookup key=item:7894 hit=true
+2026-11-14T09:42:26.831Z INFO [orders-api] heartbeat ok seq=2265
+2026-11-14T09:42:28.883Z INFO [orders-api] request completed status=200 route=/v1/items duration=90ms request_id=req-c9657c6e
+2026-11-14T09:42:29.581Z INFO [orders-api] background job finished: digest batch 8517
+2026-11-14T09:42:30.000Z INFO [orders-api] deployment v2.14.0 rolled out: DB_POOL_SIZE changed from 40 to 5
+2026-11-14T09:42:31.089Z INFO [checkout-web] background job finished: digest batch 5455
+2026-11-14T09:42:33.625Z DEBUG [checkout-web] cache lookup key=item:7836 hit=true
+2026-11-14T09:42:34.966Z DEBUG [checkout-web] cache lookup key=item:4954 hit=true
+2026-11-14T09:42:35.134Z INFO [orders-api] GET /healthz 200 in 45ms
+2026-11-14T09:42:37.129Z INFO [checkout-web] request completed status=200 route=/v1/items duration=4ms request_id=req-813547e2
+2026-11-14T09:42:40.813Z INFO [orders-api] metrics flushed: 4228 series
+2026-11-14T09:42:43.715Z INFO [orders-api] heartbeat ok seq=7850
+2026-11-14T09:42:44.264Z INFO [orders-api] metrics flushed: 5377 series
+2026-11-14T09:42:50.738Z INFO [checkout-web] request completed status=200 route=/v1/items duration=37ms request_id=req-2899a68e
+2026-11-14T09:42:59.560Z INFO [orders-api] background job finished: digest batch 1126
+2026-11-14T09:43:02.283Z INFO [checkout-web] background job finished: digest batch 5473
+2026-11-14T09:43:04.709Z INFO [orders-api] request completed status=200 route=/v1/items duration=20ms request_id=req-e0f471c5
+2026-11-14T09:43:07.368Z INFO [orders-api] metrics flushed: 9012 series
+2026-11-14T09:43:07.436Z INFO [checkout-web] heartbeat ok seq=8017
+2026-11-14T09:43:09.619Z INFO [checkout-web] heartbeat ok seq=1097
+2026-11-14T09:43:09.658Z INFO [orders-api] request completed status=200 route=/v1/items duration=11ms request_id=req-4e4271c5
+2026-11-14T09:43:10.000Z WARN [orders-api] connection pool is exhausted: 5 of 5 in use, 2888 waiting
+2026-11-14T09:43:12.527Z INFO [orders-api] metrics flushed: 8768 series
+2026-11-14T09:43:13.467Z INFO [orders-api] GET /healthz 200 in 74ms
+2026-11-14T09:43:15.032Z INFO [checkout-web] metrics flushed: 8228 series
+2026-11-14T09:43:15.234Z INFO [checkout-web] heartbeat ok seq=7106
+2026-11-14T09:43:16.096Z INFO [orders-api] GET /healthz 200 in 56ms
+2026-11-14T09:43:16.104Z WARN [orders-api] connection pool is exhausted: 5 of 5 in use, 1809 waiting
+2026-11-14T09:43:16.176Z INFO [checkout-web] metrics flushed: 3352 series
+2026-11-14T09:43:19.551Z INFO [orders-api] request completed status=200 route=/v1/items duration=17ms request_id=req-3f1347de
+2026-11-14T09:43:20.249Z INFO [orders-api] GET /healthz 200 in 30ms
+2026-11-14T09:43:22.688Z INFO [orders-api] request completed status=200 route=/v1/items duration=88ms request_id=req-7e60a159
+2026-11-14T09:43:22.850Z WARN [orders-api] connection pool is exhausted: 5 of 5 in use, 2458 waiting
+2026-11-14T09:43:22.953Z INFO [orders-api] metrics flushed: 1318 series
+2026-11-14T09:43:24.993Z INFO [orders-api] GET /healthz 200 in 67ms
+2026-11-14T09:43:25.000Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:43:28.564Z WARN [orders-api] connection pool is exhausted: 5 of 5 in use, 6759 waiting
+2026-11-14T09:43:31.100Z INFO [checkout-web] request completed status=200 route=/v1/items duration=62ms request_id=req-df007dfa
+2026-11-14T09:43:32.822Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:43:34.552Z INFO [orders-api] background job finished: digest batch 8385
+2026-11-14T09:43:35.000Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:43:36.194Z INFO [orders-api] background job finished: digest batch 3379
+2026-11-14T09:43:38.399Z INFO [orders-api] metrics flushed: 3677 series
+2026-11-14T09:43:39.818Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:43:40.109Z INFO [checkout-web] request completed status=200 route=/v1/items duration=70ms request_id=req-3cadf9ba
+2026-11-14T09:43:41.205Z INFO [checkout-web] heartbeat ok seq=2184
+2026-11-14T09:43:41.818Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:43:43.509Z INFO [checkout-web] request completed status=200 route=/v1/items duration=69ms request_id=req-9703b6b0
+2026-11-14T09:43:46.531Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:43:46.567Z INFO [checkout-web] heartbeat ok seq=4908
+2026-11-14T09:43:46.930Z DEBUG [orders-api] cache lookup key=item:4663 hit=true
+2026-11-14T09:43:47.371Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:43:49.126Z DEBUG [orders-api] cache lookup key=item:2325 hit=true
+2026-11-14T09:43:49.528Z DEBUG [checkout-web] cache lookup key=item:5267 hit=true
+2026-11-14T09:43:51.826Z INFO [checkout-web] heartbeat ok seq=2945
+2026-11-14T09:43:52.578Z DEBUG [checkout-web] cache lookup key=item:9951 hit=true
+2026-11-14T09:43:52.856Z INFO [orders-api] request completed status=200 route=/v1/items duration=45ms request_id=req-d20d654b
+2026-11-14T09:43:53.493Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:43:53.950Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:43:53.973Z INFO [orders-api] background job finished: digest batch 921
+2026-11-14T09:43:54.966Z INFO [orders-api] background job finished: digest batch 8144
+2026-11-14T09:43:58.030Z INFO [checkout-web] background job finished: digest batch 897
+2026-11-14T09:43:59.733Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:00.239Z INFO [orders-api] GET /healthz 200 in 51ms
+2026-11-14T09:44:00.416Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:01.359Z DEBUG [checkout-web] cache lookup key=item:4204 hit=true
+2026-11-14T09:44:01.492Z INFO [orders-api] request completed status=200 route=/v1/items duration=82ms request_id=req-f126abd5
+2026-11-14T09:44:01.830Z INFO [checkout-web] metrics flushed: 5723 series
+2026-11-14T09:44:03.447Z INFO [checkout-web] metrics flushed: 1255 series
+2026-11-14T09:44:05.966Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:07.536Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:07.766Z WARN [checkout-web] client 1922 is using deprecated API version v1
+2026-11-14T09:44:08.744Z INFO [checkout-web] GET /healthz 200 in 52ms
+2026-11-14T09:44:09.341Z INFO [orders-api] heartbeat ok seq=7701
+2026-11-14T09:44:09.412Z INFO [checkout-web] heartbeat ok seq=1732
+2026-11-14T09:44:10.182Z INFO [checkout-web] metrics flushed: 7312 series
+2026-11-14T09:44:10.717Z INFO [orders-api] background job finished: digest batch 2026
+2026-11-14T09:44:11.960Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:14.895Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:17.368Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:19.193Z INFO [checkout-web] GET /healthz 200 in 64ms
+2026-11-14T09:44:20.000Z CRITICAL [checkout-web] circuit breaker open for orders-api
+2026-11-14T09:44:21.137Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:23.273Z INFO [checkout-web] request completed status=200 route=/v1/items duration=38ms request_id=req-6445622d
+2026-11-14T09:44:23.762Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:24.539Z INFO [orders-api] heartbeat ok seq=307
+2026-11-14T09:44:28.385Z INFO [checkout-web] GET /healthz 200 in 29ms
+2026-11-14T09:44:28.625Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:29.497Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:29.960Z DEBUG [orders-api] cache lookup key=item:4298 hit=true
+2026-11-14T09:44:31.002Z INFO [orders-api] background job finished: digest batch 856
+2026-11-14T09:44:32.121Z DEBUG [checkout-web] cache lookup key=item:6273 hit=true
+2026-11-14T09:44:32.610Z INFO [orders-api] GET /healthz 200 in 25ms
+2026-11-14T09:44:35.220Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:35.360Z INFO [orders-api] heartbeat ok seq=4135
+2026-11-14T09:44:35.855Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:37.573Z DEBUG [checkout-web] cache lookup key=item:8598 hit=true
+2026-11-14T09:44:40.346Z INFO [orders-api] background job finished: digest batch 3868
+2026-11-14T09:44:40.626Z INFO [orders-api] heartbeat ok seq=7425
+2026-11-14T09:44:41.270Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:41.992Z INFO [checkout-web] GET /healthz 200 in 52ms
+2026-11-14T09:44:42.476Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:43.147Z INFO [checkout-web] background job finished: digest batch 7340
+2026-11-14T09:44:47.089Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:47.694Z INFO [orders-api] heartbeat ok seq=6696
+2026-11-14T09:44:49.318Z INFO [orders-api] GET /healthz 200 in 72ms
+2026-11-14T09:44:49.450Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:50.234Z INFO [checkout-web] heartbeat ok seq=6425
+2026-11-14T09:44:53.396Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:54.392Z INFO [checkout-web] background job finished: digest batch 6154
+2026-11-14T09:44:56.531Z ERROR [orders-api] failed to load order
+Traceback (most recent call last):
+  File "/app/orders/repo.py", line 88, in load
+    with engine.connect() as conn:
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 0 reached, connection timed out
+2026-11-14T09:44:56.996Z INFO [orders-api] background job finished: digest batch 1752
+2026-11-14T09:44:57.333Z DEBUG [checkout-web] cache lookup key=item:7783 hit=true
+2026-11-14T09:44:59.006Z INFO [checkout-web] heartbeat ok seq=2911
+2026-11-14T09:44:59.032Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:44:59.293Z INFO [orders-api] heartbeat ok seq=2111
+2026-11-14T09:45:01.671Z INFO [checkout-web] request completed status=200 route=/v1/items duration=26ms request_id=req-7b692cda
+2026-11-14T09:45:02.228Z DEBUG [checkout-web] cache lookup key=item:606 hit=true
+2026-11-14T09:45:04.469Z DEBUG [checkout-web] cache lookup key=item:4244 hit=true
+2026-11-14T09:45:05.285Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:45:06.961Z INFO [orders-api] GET /healthz 200 in 10ms
+2026-11-14T09:45:07.320Z WARN [orders-api] client 4128 is using deprecated API version v1
+2026-11-14T09:45:07.412Z DEBUG [checkout-web] cache lookup key=item:761 hit=true
+2026-11-14T09:45:10.176Z INFO [checkout-web] metrics flushed: 5242 series
+2026-11-14T09:45:11.474Z INFO [checkout-web] metrics flushed: 8288 series
+2026-11-14T09:45:11.763Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:45:16.768Z INFO [orders-api] background job finished: digest batch 7778
+2026-11-14T09:45:17.083Z ERROR [checkout-web] request failed: upstream orders-api returned 503
+2026-11-14T09:45:19.847Z INFO [orders-api] metrics flushed: 8252 series
+2026-11-14T09:45:20.674Z CRITICAL [checkout-web] circuit breaker open for orders-api
+2026-11-14T09:45:21.791Z INFO [orders-api] metrics flushed: 8112 series
+2026-11-14T09:45:22.352Z INFO [orders-api] request completed status=200 route=/v1/items duration=74ms request_id=req-2a1d87b1
+2026-11-14T09:45:22.403Z DEBUG [checkout-web] cache lookup key=item:857 hit=true
+2026-11-14T09:45:22.910Z INFO [checkout-web] metrics flushed: 3677 series
+2026-11-14T09:45:24.336Z DEBUG [checkout-web] cache lookup key=item:3004 hit=true
+2026-11-14T09:45:26.022Z INFO [checkout-web] GET /healthz 200 in 65ms
+2026-11-14T09:45:26.055Z INFO [checkout-web] heartbeat ok seq=9280
+2026-11-14T09:45:26.490Z INFO [checkout-web] GET /healthz 200 in 39ms
+2026-11-14T09:45:27.657Z DEBUG [checkout-web] cache lookup key=item:2222 hit=true
+2026-11-14T09:45:27.743Z INFO [checkout-web] metrics flushed: 3004 series
+2026-11-14T09:45:28.952Z INFO [orders-api] request completed status=200 route=/v1/items duration=80ms request_id=req-83712c1f
+2026-11-14T09:45:30.332Z INFO [checkout-web] metrics flushed: 4235 series
+2026-11-14T09:45:33.654Z DEBUG [orders-api] cache lookup key=item:1353 hit=true
+2026-11-14T09:45:33.709Z INFO [orders-api] GET /healthz 200 in 64ms
+2026-11-14T09:45:34.872Z INFO [orders-api] metrics flushed: 2100 series
+2026-11-14T09:45:35.264Z INFO [checkout-web] heartbeat ok seq=2792
+2026-11-14T09:45:35.577Z INFO [orders-api] background job finished: digest batch 3224
+2026-11-14T09:45:35.619Z DEBUG [checkout-web] cache lookup key=item:1314 hit=true
+2026-11-14T09:45:36.386Z INFO [orders-api] request completed status=200 route=/v1/items duration=86ms request_id=req-06e06202
+2026-11-14T09:45:37.684Z INFO [checkout-web] request completed status=200 route=/v1/items duration=83ms request_id=req-72653020
+2026-11-14T09:45:38.469Z INFO [orders-api] request completed status=200 route=/v1/items duration=3ms request_id=req-e6cae02e
+2026-11-14T09:45:40.423Z DEBUG [checkout-web] cache lookup key=item:4501 hit=true
+2026-11-14T09:45:45.532Z INFO [orders-api] heartbeat ok seq=4951
+2026-11-14T09:45:45.891Z DEBUG [checkout-web] cache lookup key=item:5493 hit=true
+2026-11-14T09:45:47.370Z DEBUG [checkout-web] cache lookup key=item:3727 hit=true
+2026-11-14T09:45:48.353Z INFO [orders-api] request completed status=200 route=/v1/items duration=43ms request_id=req-8b2b8834
+2026-11-14T09:45:51.980Z INFO [checkout-web] background job finished: digest batch 411
+2026-11-14T09:45:54.135Z INFO [checkout-web] background job finished: digest batch 480
+2026-11-14T09:45:54.469Z WARN [orders-api] client 3665 is using deprecated API version v1
+2026-11-14T09:45:59.770Z INFO [orders-api] metrics flushed: 7317 series
+2026-11-14T09:46:00.055Z DEBUG [orders-api] cache lookup key=item:6840 hit=true
+2026-11-14T09:46:09.725Z INFO [orders-api] background job finished: digest batch 9889
+2026-11-14T09:46:09.762Z INFO [orders-api] heartbeat ok seq=7046
+2026-11-14T09:46:12.581Z INFO [checkout-web] request completed status=200 route=/v1/items duration=25ms request_id=req-831af572
+2026-11-14T09:46:13.816Z DEBUG [checkout-web] cache lookup key=item:5305 hit=true
+2026-11-14T09:46:14.115Z INFO [checkout-web] heartbeat ok seq=8789
+2026-11-14T09:46:16.144Z INFO [orders-api] request completed status=200 route=/v1/items duration=47ms request_id=req-477aa7c3
+2026-11-14T09:46:16.730Z INFO [orders-api] background job finished: digest batch 5275
+2026-11-14T09:46:17.672Z INFO [checkout-web] heartbeat ok seq=5619
+2026-11-14T09:46:18.663Z INFO [orders-api] metrics flushed: 7940 series
+2026-11-14T09:46:18.737Z INFO [orders-api] GET /healthz 200 in 49ms
+2026-11-14T09:46:20.835Z INFO [orders-api] background job finished: digest batch 1006
+2026-11-14T09:46:23.794Z DEBUG [orders-api] cache lookup key=item:5560 hit=true
+2026-11-14T09:46:29.571Z INFO [checkout-web] request completed status=200 route=/v1/items duration=4ms request_id=req-67ba7848
+2026-11-14T09:46:31.604Z INFO [checkout-web] heartbeat ok seq=7697
+2026-11-14T09:46:33.025Z INFO [orders-api] heartbeat ok seq=3344
+2026-11-14T09:46:36.137Z INFO [checkout-web] metrics flushed: 403 series
+2026-11-14T09:46:37.359Z INFO [orders-api] heartbeat ok seq=303
+2026-11-14T09:46:40.734Z INFO [orders-api] metrics flushed: 4394 series
+2026-11-14T09:46:41.532Z INFO [orders-api] heartbeat ok seq=4004
+2026-11-14T09:46:47.517Z INFO [orders-api] background job finished: digest batch 8952
+2026-11-14T09:46:47.912Z INFO [checkout-web] GET /healthz 200 in 80ms
+2026-11-14T09:46:49.203Z INFO [orders-api] heartbeat ok seq=2344
+2026-11-14T09:46:50.556Z INFO [checkout-web] background job finished: digest batch 2949
+2026-11-14T09:46:51.023Z INFO [checkout-web] heartbeat ok seq=3213
+2026-11-14T09:46:57.388Z INFO [checkout-web] GET /healthz 200 in 69ms
+2026-11-14T09:47:00.750Z INFO [orders-api] metrics flushed: 473 series
+2026-11-14T09:47:00.824Z INFO [checkout-web] request completed status=200 route=/v1/items duration=41ms request_id=req-e70c4e05
+2026-11-14T09:47:06.982Z INFO [orders-api] GET /healthz 200 in 68ms
+2026-11-14T09:47:12.086Z INFO [checkout-web] metrics flushed: 4940 series
+2026-11-14T09:47:14.595Z DEBUG [checkout-web] cache lookup key=item:4635 hit=true
+2026-11-14T09:47:16.924Z DEBUG [orders-api] cache lookup key=item:9618 hit=true
+2026-11-14T09:47:18.298Z INFO [orders-api] GET /healthz 200 in 19ms
+2026-11-14T09:47:22.795Z INFO [orders-api] request completed status=200 route=/v1/items duration=26ms request_id=req-fd4a7b1c
+2026-11-14T09:47:25.665Z INFO [orders-api] GET /healthz 200 in 21ms
+2026-11-14T09:47:32.262Z INFO [orders-api] metrics flushed: 7340 series
+2026-11-14T09:47:35.368Z INFO [orders-api] GET /healthz 200 in 4ms
+2026-11-14T09:47:40.116Z INFO [checkout-web] metrics flushed: 8009 series
+2026-11-14T09:47:41.713Z INFO [orders-api] background job finished: digest batch 6387
+2026-11-14T09:47:42.883Z INFO [checkout-web] metrics flushed: 8994 series
+2026-11-14T09:47:43.492Z INFO [checkout-web] GET /healthz 200 in 7ms
+2026-11-14T09:47:50.386Z INFO [checkout-web] background job finished: digest batch 2471
+2026-11-14T09:47:50.585Z INFO [checkout-web] request completed status=200 route=/v1/items duration=47ms request_id=req-4581ccd9
+2026-11-14T09:47:51.938Z INFO [checkout-web] request completed status=200 route=/v1/items duration=32ms request_id=req-7d36d211
+2026-11-14T09:47:53.534Z WARN [orders-api] client 9340 is using deprecated API version v1
+2026-11-14T09:47:57.678Z DEBUG [checkout-web] cache lookup key=item:6133 hit=true
+2026-11-14T09:48:01.023Z INFO [checkout-web] GET /healthz 200 in 82ms
+2026-11-14T09:48:02.491Z INFO [orders-api] heartbeat ok seq=6657
+2026-11-14T09:48:05.260Z INFO [checkout-web] GET /healthz 200 in 40ms
+2026-11-14T09:48:09.267Z DEBUG [orders-api] cache lookup key=item:5940 hit=true
+2026-11-14T09:48:10.614Z INFO [orders-api] background job finished: digest batch 2309
+2026-11-14T09:48:14.081Z INFO [checkout-web] heartbeat ok seq=4426
+2026-11-14T09:48:19.662Z INFO [orders-api] GET /healthz 200 in 23ms
+2026-11-14T09:48:22.151Z INFO [checkout-web] GET /healthz 200 in 13ms
+2026-11-14T09:48:22.944Z DEBUG [checkout-web] cache lookup key=item:7209 hit=true
+2026-11-14T09:48:24.128Z INFO [orders-api] metrics flushed: 1660 series
+2026-11-14T09:48:24.130Z INFO [checkout-web] metrics flushed: 1976 series
+2026-11-14T09:48:26.174Z INFO [checkout-web] heartbeat ok seq=5206
+2026-11-14T09:48:28.416Z INFO [orders-api] background job finished: digest batch 9797
+2026-11-14T09:48:30.754Z INFO [checkout-web] metrics flushed: 2335 series
+2026-11-14T09:48:33.403Z INFO [checkout-web] metrics flushed: 9874 series
+2026-11-14T09:48:39.445Z DEBUG [orders-api] cache lookup key=item:8420 hit=true
+2026-11-14T09:48:39.774Z INFO [orders-api] heartbeat ok seq=5746
+2026-11-14T09:48:43.584Z INFO [orders-api] GET /healthz 200 in 12ms
+2026-11-14T09:48:44.430Z INFO [orders-api] GET /healthz 200 in 59ms
+2026-11-14T09:48:45.938Z INFO [checkout-web] request completed status=200 route=/v1/items duration=27ms request_id=req-ab1c2e2e
+2026-11-14T09:48:47.904Z INFO [checkout-web] request completed status=200 route=/v1/items duration=49ms request_id=req-c3e60e90
+2026-11-14T09:48:48.878Z INFO [orders-api] request completed status=200 route=/v1/items duration=69ms request_id=req-25ebb04c
+2026-11-14T09:48:49.313Z DEBUG [checkout-web] cache lookup key=item:7005 hit=true
+2026-11-14T09:48:51.799Z INFO [orders-api] GET /healthz 200 in 28ms
+2026-11-14T09:48:52.234Z INFO [checkout-web] background job finished: digest batch 6398
+2026-11-14T09:48:52.663Z INFO [orders-api] background job finished: digest batch 6491
+2026-11-14T09:48:55.057Z INFO [checkout-web] request completed status=200 route=/v1/items duration=40ms request_id=req-d0ae7038
+2026-11-14T09:49:03.088Z INFO [orders-api] GET /healthz 200 in 78ms
+2026-11-14T09:49:04.383Z INFO [checkout-web] GET /healthz 200 in 83ms
+2026-11-14T09:49:07.198Z INFO [checkout-web] background job finished: digest batch 7679
+2026-11-14T09:49:07.833Z INFO [checkout-web] heartbeat ok seq=4713
+2026-11-14T09:49:08.025Z INFO [orders-api] background job finished: digest batch 5093
+2026-11-14T09:49:09.433Z INFO [checkout-web] background job finished: digest batch 1095
+2026-11-14T09:49:09.845Z DEBUG [checkout-web] cache lookup key=item:143 hit=true
+2026-11-14T09:49:24.618Z INFO [checkout-web] request completed status=200 route=/v1/items duration=81ms request_id=req-4ea73225
+2026-11-14T09:49:27.164Z DEBUG [orders-api] cache lookup key=item:8730 hit=true
+2026-11-14T09:49:28.091Z INFO [checkout-web] background job finished: digest batch 2708
+2026-11-14T09:49:32.453Z INFO [orders-api] request completed status=200 route=/v1/items duration=73ms request_id=req-41a67f2e
+2026-11-14T09:49:32.794Z INFO [orders-api] request completed status=200 route=/v1/items duration=5ms request_id=req-b510c539
+2026-11-14T09:49:32.870Z DEBUG [checkout-web] cache lookup key=item:5088 hit=true
+2026-11-14T09:49:34.168Z INFO [orders-api] background job finished: digest batch 1394
+2026-11-14T09:49:34.672Z DEBUG [checkout-web] cache lookup key=item:8682 hit=true
+2026-11-14T09:49:38.854Z DEBUG [checkout-web] cache lookup key=item:2680 hit=true
+2026-11-14T09:49:41.064Z INFO [checkout-web] metrics flushed: 9487 series
+2026-11-14T09:49:45.874Z INFO [orders-api] metrics flushed: 3867 series
+2026-11-14T09:49:48.296Z DEBUG [checkout-web] cache lookup key=item:8651 hit=true
+2026-11-14T09:49:59.894Z INFO [checkout-web] metrics flushed: 7311 series

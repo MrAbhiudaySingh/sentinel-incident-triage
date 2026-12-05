@@ -1,0 +1,156 @@
+2026-11-14T09:40:08.525Z INFO [api-gateway] metrics flushed: 5348 series
+2026-11-14T09:40:08.738Z INFO [api-gateway] metrics flushed: 1095 series
+2026-11-14T09:40:17.150Z INFO [api-gateway] GET /healthz 200 in 19ms
+2026-11-14T09:40:19.199Z WARN [api-gateway] client 6803 is using deprecated API version v1
+2026-11-14T09:40:30.312Z INFO [api-gateway] GET /healthz 200 in 87ms
+2026-11-14T09:40:42.450Z DEBUG [api-gateway] cache lookup key=item:244 hit=true
+2026-11-14T09:40:46.126Z INFO [api-gateway] heartbeat ok seq=6042
+2026-11-14T09:40:52.677Z INFO [api-gateway] background job finished: digest batch 6459
+2026-11-14T09:40:55.631Z INFO [api-gateway] heartbeat ok seq=7431
+2026-11-14T09:41:08.496Z INFO [api-gateway] metrics flushed: 4439 series
+2026-11-14T09:41:11.368Z INFO [api-gateway] request completed status=200 route=/v1/items duration=63ms request_id=req-e1d089c2
+2026-11-14T09:41:11.450Z INFO [api-gateway] background job finished: digest batch 9049
+2026-11-14T09:41:12.758Z DEBUG [api-gateway] cache lookup key=item:376 hit=true
+2026-11-14T09:41:14.259Z DEBUG [api-gateway] cache lookup key=item:9343 hit=true
+2026-11-14T09:41:14.861Z INFO [api-gateway] GET /healthz 200 in 69ms
+2026-11-14T09:41:20.182Z INFO [api-gateway] request completed status=200 route=/v1/items duration=9ms request_id=req-112ef466
+2026-11-14T09:41:22.749Z INFO [api-gateway] background job finished: digest batch 1136
+2026-11-14T09:41:26.702Z DEBUG [api-gateway] cache lookup key=item:224 hit=true
+2026-11-14T09:41:34.880Z DEBUG [api-gateway] cache lookup key=item:2329 hit=true
+2026-11-14T09:41:43.044Z INFO [api-gateway] request completed status=200 route=/v1/items duration=89ms request_id=req-da1cae1c
+2026-11-14T09:41:43.607Z DEBUG [api-gateway] cache lookup key=item:6466 hit=true
+2026-11-14T09:41:48.282Z INFO [api-gateway] metrics flushed: 4080 series
+2026-11-14T09:41:56.727Z INFO [api-gateway] request completed status=200 route=/v1/items duration=51ms request_id=req-a455c1d8
+2026-11-14T09:41:59.704Z INFO [api-gateway] GET /healthz 200 in 6ms
+2026-11-14T09:42:01.943Z INFO [api-gateway] request completed status=200 route=/v1/items duration=15ms request_id=req-2e300d14
+2026-11-14T09:42:02.985Z DEBUG [api-gateway] cache lookup key=item:1426 hit=true
+2026-11-14T09:42:03.879Z INFO [api-gateway] metrics flushed: 6367 series
+2026-11-14T09:42:13.189Z INFO [api-gateway] request completed status=200 route=/v1/items duration=6ms request_id=req-a6953e44
+2026-11-14T09:42:15.100Z DEBUG [api-gateway] cache lookup key=item:7728 hit=true
+2026-11-14T09:42:16.668Z INFO [api-gateway] heartbeat ok seq=7951
+2026-11-14T09:42:18.591Z INFO [api-gateway] GET /healthz 200 in 69ms
+2026-11-14T09:42:21.519Z INFO [api-gateway] background job finished: digest batch 194
+2026-11-14T09:42:32.461Z INFO [api-gateway] background job finished: digest batch 9195
+2026-11-14T09:42:34.540Z INFO [api-gateway] heartbeat ok seq=4514
+2026-11-14T09:42:36.533Z INFO [api-gateway] heartbeat ok seq=173
+2026-11-14T09:42:36.589Z INFO [api-gateway] request completed status=200 route=/v1/items duration=4ms request_id=req-b357ab54
+2026-11-14T09:42:40.683Z INFO [api-gateway] heartbeat ok seq=6899
+2026-11-14T09:42:43.508Z INFO [api-gateway] metrics flushed: 3460 series
+2026-11-14T09:42:48.020Z INFO [api-gateway] GET /healthz 200 in 71ms
+2026-11-14T09:42:50.110Z INFO [api-gateway] request completed status=200 route=/v1/items duration=69ms request_id=req-50a4b220
+2026-11-14T09:42:50.722Z INFO [api-gateway] heartbeat ok seq=1038
+2026-11-14T09:42:54.044Z INFO [api-gateway] background job finished: digest batch 4674
+2026-11-14T09:42:57.686Z INFO [api-gateway] heartbeat ok seq=2185
+2026-11-14T09:43:10.300Z DEBUG [api-gateway] cache lookup key=item:7128 hit=true
+2026-11-14T09:43:12.889Z INFO [api-gateway] request completed status=200 route=/v1/items duration=72ms request_id=req-88b224f0
+2026-11-14T09:43:15.543Z INFO [api-gateway] request completed status=200 route=/v1/items duration=26ms request_id=req-4ad5cfbc
+2026-11-14T09:43:17.247Z INFO [api-gateway] GET /healthz 200 in 6ms
+2026-11-14T09:43:18.651Z INFO [api-gateway] metrics flushed: 8132 series
+2026-11-14T09:43:20.000Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:43:22.704Z INFO [api-gateway] background job finished: digest batch 2224
+2026-11-14T09:43:23.663Z DEBUG [api-gateway] cache lookup key=item:545 hit=true
+2026-11-14T09:43:30.123Z INFO [api-gateway] GET /healthz 200 in 17ms
+2026-11-14T09:43:32.861Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:43:42.638Z INFO [api-gateway] metrics flushed: 9114 series
+2026-11-14T09:43:44.137Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:43:44.389Z INFO [api-gateway] request completed status=200 route=/v1/items duration=17ms request_id=req-8cb47566
+2026-11-14T09:43:45.525Z INFO [api-gateway] GET /healthz 200 in 6ms
+2026-11-14T09:43:52.841Z INFO [api-gateway] heartbeat ok seq=4893
+2026-11-14T09:43:56.816Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:43:58.458Z INFO [api-gateway] background job finished: digest batch 3525
+2026-11-14T09:44:08.431Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:44:13.205Z INFO [api-gateway] request completed status=200 route=/v1/items duration=59ms request_id=req-5a3d97eb
+2026-11-14T09:44:13.870Z INFO [api-gateway] GET /healthz 200 in 28ms
+2026-11-14T09:44:14.780Z DEBUG [api-gateway] cache lookup key=item:8769 hit=true
+2026-11-14T09:44:15.851Z INFO [api-gateway] request completed status=200 route=/v1/items duration=62ms request_id=req-19d0519a
+2026-11-14T09:44:16.478Z INFO [api-gateway] background job finished: digest batch 3392
+2026-11-14T09:44:20.088Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:44:24.004Z INFO [api-gateway] GET /healthz 200 in 28ms
+2026-11-14T09:44:24.747Z INFO [api-gateway] background job finished: digest batch 6354
+2026-11-14T09:44:31.347Z INFO [api-gateway] GET /healthz 200 in 63ms
+2026-11-14T09:44:32.444Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:44:34.114Z INFO [api-gateway] heartbeat ok seq=1339
+2026-11-14T09:44:35.081Z INFO [api-gateway] GET /healthz 200 in 5ms
+2026-11-14T09:44:36.944Z INFO [api-gateway] request completed status=200 route=/v1/items duration=15ms request_id=req-efa60e64
+2026-11-14T09:44:39.022Z WARN [api-gateway] client 5583 is using deprecated API version v1
+2026-11-14T09:44:39.103Z INFO [api-gateway] heartbeat ok seq=4557
+2026-11-14T09:44:40.387Z INFO [api-gateway] request completed status=200 route=/v1/items duration=57ms request_id=req-bc8c174d
+2026-11-14T09:44:44.378Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:44:47.062Z INFO [api-gateway] metrics flushed: 5029 series
+2026-11-14T09:44:52.100Z INFO [api-gateway] heartbeat ok seq=5521
+2026-11-14T09:44:54.802Z INFO [api-gateway] request completed status=200 route=/v1/items duration=7ms request_id=req-a1109d2e
+2026-11-14T09:44:56.725Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:45:02.666Z INFO [api-gateway] metrics flushed: 2104 series
+2026-11-14T09:45:08.307Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:45:18.705Z INFO [api-gateway] request completed status=200 route=/v1/items duration=64ms request_id=req-ec7530d8
+2026-11-14T09:45:20.191Z ERROR [api-gateway] 502 from upstream billing-api on GET /invoices
+2026-11-14T09:45:27.350Z INFO [api-gateway] metrics flushed: 9942 series
+2026-11-14T09:45:28.285Z INFO [api-gateway] metrics flushed: 5001 series
+2026-11-14T09:45:28.695Z DEBUG [api-gateway] cache lookup key=item:2239 hit=true
+2026-11-14T09:45:32.141Z INFO [api-gateway] heartbeat ok seq=2407
+2026-11-14T09:45:36.004Z INFO [api-gateway] background job finished: digest batch 722
+2026-11-14T09:45:39.004Z DEBUG [api-gateway] cache lookup key=item:1309 hit=true
+2026-11-14T09:45:45.350Z DEBUG [api-gateway] cache lookup key=item:2499 hit=true
+2026-11-14T09:45:50.218Z INFO [api-gateway] background job finished: digest batch 4486
+2026-11-14T09:45:52.203Z INFO [api-gateway] heartbeat ok seq=4091
+2026-11-14T09:45:52.981Z INFO [api-gateway] metrics flushed: 2076 series
+2026-11-14T09:45:54.407Z DEBUG [api-gateway] cache lookup key=item:2852 hit=true
+2026-11-14T09:45:55.545Z DEBUG [api-gateway] cache lookup key=item:4110 hit=true
+2026-11-14T09:46:00.494Z WARN [api-gateway] client 6964 is using deprecated API version v1
+2026-11-14T09:46:01.183Z INFO [api-gateway] request completed status=200 route=/v1/items duration=81ms request_id=req-fdae8bcb
+2026-11-14T09:46:10.454Z INFO [api-gateway] GET /healthz 200 in 18ms
+2026-11-14T09:46:13.380Z INFO [api-gateway] request completed status=200 route=/v1/items duration=89ms request_id=req-26a90c26
+2026-11-14T09:46:16.764Z INFO [api-gateway] GET /healthz 200 in 90ms
+2026-11-14T09:46:19.831Z INFO [api-gateway] heartbeat ok seq=9704
+2026-11-14T09:46:24.429Z INFO [api-gateway] GET /healthz 200 in 44ms
+2026-11-14T09:46:25.615Z INFO [api-gateway] GET /healthz 200 in 82ms
+2026-11-14T09:46:35.235Z INFO [api-gateway] background job finished: digest batch 1789
+2026-11-14T09:46:36.672Z INFO [api-gateway] background job finished: digest batch 564
+2026-11-14T09:46:45.632Z INFO [api-gateway] GET /healthz 200 in 67ms
+2026-11-14T09:46:48.384Z DEBUG [api-gateway] cache lookup key=item:1353 hit=true
+2026-11-14T09:46:54.753Z DEBUG [api-gateway] cache lookup key=item:7314 hit=true
+2026-11-14T09:46:57.180Z INFO [api-gateway] GET /healthz 200 in 20ms
+2026-11-14T09:46:59.817Z INFO [api-gateway] request completed status=200 route=/v1/items duration=3ms request_id=req-8f7f93a6
+2026-11-14T09:47:00.289Z INFO [api-gateway] background job finished: digest batch 503
+2026-11-14T09:47:00.599Z INFO [api-gateway] GET /healthz 200 in 13ms
+2026-11-14T09:47:02.401Z INFO [api-gateway] metrics flushed: 9099 series
+2026-11-14T09:47:06.039Z INFO [api-gateway] background job finished: digest batch 6116
+2026-11-14T09:47:11.578Z INFO [api-gateway] background job finished: digest batch 3589
+2026-11-14T09:47:12.868Z DEBUG [api-gateway] cache lookup key=item:4575 hit=true
+2026-11-14T09:47:14.373Z INFO [api-gateway] request completed status=200 route=/v1/items duration=34ms request_id=req-fd099ef1
+2026-11-14T09:47:21.532Z DEBUG [api-gateway] cache lookup key=item:1846 hit=true
+2026-11-14T09:47:23.398Z INFO [api-gateway] GET /healthz 200 in 63ms
+2026-11-14T09:47:27.194Z INFO [api-gateway] GET /healthz 200 in 23ms
+2026-11-14T09:47:29.093Z DEBUG [api-gateway] cache lookup key=item:6730 hit=true
+2026-11-14T09:47:29.211Z INFO [api-gateway] heartbeat ok seq=5046
+2026-11-14T09:47:31.420Z INFO [api-gateway] background job finished: digest batch 6961
+2026-11-14T09:47:35.339Z INFO [api-gateway] request completed status=200 route=/v1/items duration=50ms request_id=req-cba0f4ac
+2026-11-14T09:47:43.157Z INFO [api-gateway] metrics flushed: 2791 series
+2026-11-14T09:47:51.820Z INFO [api-gateway] background job finished: digest batch 9824
+2026-11-14T09:47:54.796Z INFO [api-gateway] request completed status=200 route=/v1/items duration=15ms request_id=req-204484a3
+2026-11-14T09:48:09.827Z INFO [api-gateway] GET /healthz 200 in 23ms
+2026-11-14T09:48:12.165Z INFO [api-gateway] request completed status=200 route=/v1/items duration=58ms request_id=req-37c20a28
+2026-11-14T09:48:23.833Z DEBUG [api-gateway] cache lookup key=item:9730 hit=true
+2026-11-14T09:48:27.175Z INFO [api-gateway] metrics flushed: 9565 series
+2026-11-14T09:48:30.291Z INFO [api-gateway] heartbeat ok seq=175
+2026-11-14T09:48:42.769Z INFO [api-gateway] background job finished: digest batch 1679
+2026-11-14T09:48:45.394Z INFO [api-gateway] heartbeat ok seq=8091
+2026-11-14T09:48:46.462Z WARN [api-gateway] client 9595 is using deprecated API version v1
+2026-11-14T09:48:49.873Z INFO [api-gateway] background job finished: digest batch 4218
+2026-11-14T09:48:55.420Z INFO [api-gateway] request completed status=200 route=/v1/items duration=64ms request_id=req-86425efd
+2026-11-14T09:48:57.698Z INFO [api-gateway] GET /healthz 200 in 8ms
+2026-11-14T09:49:03.761Z INFO [api-gateway] GET /healthz 200 in 18ms
+2026-11-14T09:49:04.114Z INFO [api-gateway] request completed status=200 route=/v1/items duration=52ms request_id=req-75d42672
+2026-11-14T09:49:11.096Z INFO [api-gateway] GET /healthz 200 in 6ms
+2026-11-14T09:49:24.615Z INFO [api-gateway] metrics flushed: 3784 series
+2026-11-14T09:49:28.846Z INFO [api-gateway] request completed status=200 route=/v1/items duration=71ms request_id=req-16245dac
+2026-11-14T09:49:30.303Z INFO [api-gateway] heartbeat ok seq=5728
+2026-11-14T09:49:32.684Z INFO [api-gateway] metrics flushed: 4119 series
+2026-11-14T09:49:40.899Z DEBUG [api-gateway] cache lookup key=item:835 hit=true
+2026-11-14T09:49:40.934Z INFO [api-gateway] request completed status=200 route=/v1/items duration=89ms request_id=req-914041db
+2026-11-14T09:49:42.455Z INFO [api-gateway] heartbeat ok seq=409
+2026-11-14T09:49:44.675Z DEBUG [api-gateway] cache lookup key=item:4021 hit=true
+2026-11-14T09:49:48.744Z DEBUG [api-gateway] cache lookup key=item:3289 hit=true
+2026-11-14T09:49:51.617Z INFO [api-gateway] metrics flushed: 4035 series
+2026-11-14T09:49:51.643Z INFO [api-gateway] metrics flushed: 8111 series
+2026-11-14T09:49:56.342Z DEBUG [api-gateway] cache lookup key=item:867 hit=true

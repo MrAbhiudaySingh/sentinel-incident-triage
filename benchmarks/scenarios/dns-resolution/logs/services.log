@@ -1,0 +1,338 @@
+2026-11-14T09:40:00.961Z INFO [notification-service] request completed status=200 route=/v1/items duration=68ms request_id=req-abc1a9d6
+2026-11-14T09:40:01.357Z DEBUG [notification-service] cache lookup key=item:8896 hit=true
+2026-11-14T09:40:04.540Z INFO [notification-service] heartbeat ok seq=1866
+2026-11-14T09:40:04.637Z INFO [coredns] request completed status=200 route=/v1/items duration=68ms request_id=req-fe52dae9
+2026-11-14T09:40:05.745Z INFO [coredns] metrics flushed: 8169 series
+2026-11-14T09:40:08.728Z INFO [coredns] background job finished: digest batch 959
+2026-11-14T09:40:11.430Z INFO [coredns] GET /healthz 200 in 26ms
+2026-11-14T09:40:13.461Z INFO [notification-service] metrics flushed: 9637 series
+2026-11-14T09:40:15.670Z INFO [coredns] metrics flushed: 3795 series
+2026-11-14T09:40:15.706Z INFO [notification-service] request completed status=200 route=/v1/items duration=77ms request_id=req-8208ad34
+2026-11-14T09:40:16.391Z INFO [notification-service] GET /healthz 200 in 12ms
+2026-11-14T09:40:21.524Z INFO [notification-service] heartbeat ok seq=2599
+2026-11-14T09:40:22.296Z INFO [coredns] GET /healthz 200 in 89ms
+2026-11-14T09:40:24.340Z INFO [coredns] background job finished: digest batch 3878
+2026-11-14T09:40:25.796Z INFO [coredns] metrics flushed: 8306 series
+2026-11-14T09:40:27.689Z INFO [notification-service] metrics flushed: 7518 series
+2026-11-14T09:40:30.337Z INFO [notification-service] request completed status=200 route=/v1/items duration=37ms request_id=req-2221ba8d
+2026-11-14T09:40:31.631Z INFO [coredns] GET /healthz 200 in 25ms
+2026-11-14T09:40:40.164Z INFO [notification-service] heartbeat ok seq=3563
+2026-11-14T09:40:46.677Z INFO [coredns] background job finished: digest batch 3678
+2026-11-14T09:40:47.711Z INFO [notification-service] GET /healthz 200 in 50ms
+2026-11-14T09:40:47.899Z INFO [notification-service] GET /healthz 200 in 80ms
+2026-11-14T09:40:49.331Z INFO [notification-service] background job finished: digest batch 6641
+2026-11-14T09:40:53.129Z INFO [coredns] heartbeat ok seq=7518
+2026-11-14T09:40:53.149Z INFO [notification-service] metrics flushed: 3296 series
+2026-11-14T09:40:55.375Z INFO [notification-service] background job finished: digest batch 4336
+2026-11-14T09:40:58.099Z INFO [coredns] GET /healthz 200 in 46ms
+2026-11-14T09:40:59.396Z INFO [coredns] GET /healthz 200 in 18ms
+2026-11-14T09:41:00.124Z INFO [coredns] metrics flushed: 7937 series
+2026-11-14T09:41:15.095Z INFO [notification-service] background job finished: digest batch 4780
+2026-11-14T09:41:20.030Z INFO [coredns] background job finished: digest batch 4954
+2026-11-14T09:41:24.570Z INFO [coredns] metrics flushed: 5801 series
+2026-11-14T09:41:25.589Z INFO [coredns] heartbeat ok seq=657
+2026-11-14T09:41:25.869Z INFO [notification-service] metrics flushed: 8181 series
+2026-11-14T09:41:32.833Z INFO [coredns] metrics flushed: 3139 series
+2026-11-14T09:41:32.862Z DEBUG [notification-service] cache lookup key=item:1906 hit=true
+2026-11-14T09:41:41.926Z INFO [coredns] request completed status=200 route=/v1/items duration=58ms request_id=req-9a0766ef
+2026-11-14T09:41:45.396Z INFO [notification-service] GET /healthz 200 in 60ms
+2026-11-14T09:41:51.095Z INFO [notification-service] background job finished: digest batch 2679
+2026-11-14T09:41:51.805Z DEBUG [notification-service] cache lookup key=item:9535 hit=true
+2026-11-14T09:41:53.518Z INFO [notification-service] GET /healthz 200 in 86ms
+2026-11-14T09:41:53.864Z INFO [coredns] request completed status=200 route=/v1/items duration=41ms request_id=req-5a53d802
+2026-11-14T09:41:56.770Z INFO [coredns] request completed status=200 route=/v1/items duration=2ms request_id=req-951fb3a4
+2026-11-14T09:41:58.059Z DEBUG [coredns] cache lookup key=item:9252 hit=true
+2026-11-14T09:41:58.624Z INFO [notification-service] metrics flushed: 632 series
+2026-11-14T09:41:58.803Z DEBUG [notification-service] cache lookup key=item:5091 hit=true
+2026-11-14T09:42:03.797Z INFO [coredns] metrics flushed: 6785 series
+2026-11-14T09:42:04.346Z INFO [coredns] background job finished: digest batch 5165
+2026-11-14T09:42:06.488Z INFO [notification-service] request completed status=200 route=/v1/items duration=65ms request_id=req-eb315a2a
+2026-11-14T09:42:06.632Z INFO [notification-service] request completed status=200 route=/v1/items duration=60ms request_id=req-d614e54f
+2026-11-14T09:42:07.182Z INFO [coredns] heartbeat ok seq=9943
+2026-11-14T09:42:09.263Z INFO [notification-service] heartbeat ok seq=3091
+2026-11-14T09:42:09.852Z INFO [notification-service] heartbeat ok seq=1704
+2026-11-14T09:42:10.049Z INFO [coredns] heartbeat ok seq=7581
+2026-11-14T09:42:10.336Z INFO [notification-service] request completed status=200 route=/v1/items duration=84ms request_id=req-666c2f6f
+2026-11-14T09:42:10.535Z INFO [notification-service] request completed status=200 route=/v1/items duration=49ms request_id=req-c45d450e
+2026-11-14T09:42:11.163Z INFO [coredns] heartbeat ok seq=2438
+2026-11-14T09:42:13.420Z DEBUG [notification-service] cache lookup key=item:7186 hit=true
+2026-11-14T09:42:15.039Z INFO [notification-service] heartbeat ok seq=8630
+2026-11-14T09:42:16.724Z INFO [coredns] background job finished: digest batch 9754
+2026-11-14T09:42:17.639Z INFO [notification-service] background job finished: digest batch 4313
+2026-11-14T09:42:17.996Z DEBUG [coredns] cache lookup key=item:4379 hit=true
+2026-11-14T09:42:19.449Z INFO [coredns] heartbeat ok seq=1705
+2026-11-14T09:42:22.504Z INFO [notification-service] metrics flushed: 292 series
+2026-11-14T09:42:26.135Z INFO [notification-service] background job finished: digest batch 1937
+2026-11-14T09:42:26.528Z DEBUG [notification-service] cache lookup key=item:6398 hit=true
+2026-11-14T09:42:29.621Z INFO [notification-service] request completed status=200 route=/v1/items duration=83ms request_id=req-48e0c3f3
+2026-11-14T09:42:30.461Z INFO [notification-service] metrics flushed: 5397 series
+2026-11-14T09:42:32.232Z INFO [coredns] GET /healthz 200 in 78ms
+2026-11-14T09:42:32.469Z INFO [coredns] background job finished: digest batch 6966
+2026-11-14T09:42:32.629Z INFO [coredns] heartbeat ok seq=6857
+2026-11-14T09:42:33.468Z INFO [coredns] request completed status=200 route=/v1/items duration=79ms request_id=req-c4c82211
+2026-11-14T09:42:37.302Z DEBUG [coredns] cache lookup key=item:4707 hit=true
+2026-11-14T09:42:38.135Z INFO [notification-service] heartbeat ok seq=6098
+2026-11-14T09:42:38.925Z INFO [notification-service] metrics flushed: 7282 series
+2026-11-14T09:42:39.539Z INFO [coredns] metrics flushed: 5107 series
+2026-11-14T09:42:40.000Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:42:41.856Z DEBUG [notification-service] cache lookup key=item:6068 hit=true
+2026-11-14T09:42:43.187Z INFO [notification-service] request completed status=200 route=/v1/items duration=3ms request_id=req-2facb55d
+2026-11-14T09:42:43.516Z INFO [notification-service] background job finished: digest batch 6994
+2026-11-14T09:42:46.141Z INFO [notification-service] request completed status=200 route=/v1/items duration=52ms request_id=req-f4a34157
+2026-11-14T09:42:46.192Z INFO [notification-service] heartbeat ok seq=363
+2026-11-14T09:42:51.857Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:42:52.000Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:42:53.738Z INFO [notification-service] heartbeat ok seq=1338
+2026-11-14T09:42:54.869Z INFO [notification-service] heartbeat ok seq=4486
+2026-11-14T09:42:55.073Z INFO [notification-service] background job finished: digest batch 550
+2026-11-14T09:42:56.004Z DEBUG [coredns] cache lookup key=item:7182 hit=true
+2026-11-14T09:42:57.785Z INFO [notification-service] heartbeat ok seq=1079
+2026-11-14T09:42:59.065Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:00.635Z INFO [coredns] request completed status=200 route=/v1/items duration=81ms request_id=req-6412ff83
+2026-11-14T09:43:01.386Z INFO [coredns] GET /healthz 200 in 55ms
+2026-11-14T09:43:01.496Z INFO [notification-service] GET /healthz 200 in 68ms
+2026-11-14T09:43:02.333Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:43:03.265Z DEBUG [coredns] cache lookup key=item:5336 hit=true
+2026-11-14T09:43:06.314Z DEBUG [coredns] cache lookup key=item:3427 hit=true
+2026-11-14T09:43:06.691Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:07.256Z DEBUG [coredns] cache lookup key=item:9660 hit=true
+2026-11-14T09:43:07.433Z INFO [coredns] background job finished: digest batch 6658
+2026-11-14T09:43:08.862Z INFO [notification-service] request completed status=200 route=/v1/items duration=11ms request_id=req-1d131745
+2026-11-14T09:43:10.037Z INFO [coredns] heartbeat ok seq=7746
+2026-11-14T09:43:13.506Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:43:13.773Z DEBUG [coredns] cache lookup key=item:163 hit=true
+2026-11-14T09:43:13.861Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:14.615Z INFO [notification-service] background job finished: digest batch 2726
+2026-11-14T09:43:16.578Z INFO [coredns] metrics flushed: 9992 series
+2026-11-14T09:43:19.879Z INFO [notification-service] background job finished: digest batch 877
+2026-11-14T09:43:20.583Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:20.631Z INFO [notification-service] background job finished: digest batch 5007
+2026-11-14T09:43:21.809Z INFO [notification-service] background job finished: digest batch 4372
+2026-11-14T09:43:21.849Z INFO [notification-service] heartbeat ok seq=7168
+2026-11-14T09:43:22.955Z INFO [coredns] heartbeat ok seq=8668
+2026-11-14T09:43:23.150Z INFO [notification-service] metrics flushed: 935 series
+2026-11-14T09:43:24.297Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:43:27.918Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:28.412Z DEBUG [coredns] cache lookup key=item:231 hit=true
+2026-11-14T09:43:34.115Z INFO [notification-service] request completed status=200 route=/v1/items duration=80ms request_id=req-71db625c
+2026-11-14T09:43:34.521Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:35.301Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:43:38.273Z INFO [notification-service] background job finished: digest batch 9180
+2026-11-14T09:43:41.606Z INFO [coredns] background job finished: digest batch 5281
+2026-11-14T09:43:41.767Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:46.262Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:43:46.910Z DEBUG [notification-service] cache lookup key=item:3481 hit=true
+2026-11-14T09:43:48.667Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:52.066Z DEBUG [coredns] cache lookup key=item:2575 hit=true
+2026-11-14T09:43:52.132Z INFO [notification-service] metrics flushed: 6045 series
+2026-11-14T09:43:52.910Z INFO [notification-service] background job finished: digest batch 9221
+2026-11-14T09:43:53.988Z INFO [notification-service] heartbeat ok seq=1437
+2026-11-14T09:43:55.449Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:43:57.228Z INFO [notification-service] request completed status=200 route=/v1/items duration=57ms request_id=req-5ca17af5
+2026-11-14T09:43:57.800Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:43:58.415Z INFO [notification-service] GET /healthz 200 in 4ms
+2026-11-14T09:43:59.636Z INFO [notification-service] GET /healthz 200 in 12ms
+2026-11-14T09:44:00.538Z INFO [coredns] background job finished: digest batch 5616
+2026-11-14T09:44:02.949Z INFO [notification-service] GET /healthz 200 in 76ms
+2026-11-14T09:44:02.978Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:44:05.671Z INFO [coredns] GET /healthz 200 in 29ms
+2026-11-14T09:44:06.240Z INFO [coredns] metrics flushed: 236 series
+2026-11-14T09:44:06.478Z INFO [coredns] metrics flushed: 643 series
+2026-11-14T09:44:07.840Z INFO [coredns] metrics flushed: 6719 series
+2026-11-14T09:44:07.887Z INFO [notification-service] metrics flushed: 8941 series
+2026-11-14T09:44:08.982Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:44:09.934Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:44:11.010Z INFO [coredns] request completed status=200 route=/v1/items duration=67ms request_id=req-b4a5fa77
+2026-11-14T09:44:13.602Z INFO [coredns] GET /healthz 200 in 28ms
+2026-11-14T09:44:13.620Z INFO [notification-service] GET /healthz 200 in 16ms
+2026-11-14T09:44:13.698Z INFO [notification-service] background job finished: digest batch 1567
+2026-11-14T09:44:15.742Z INFO [coredns] GET /healthz 200 in 72ms
+2026-11-14T09:44:16.337Z INFO [coredns] metrics flushed: 5474 series
+2026-11-14T09:44:16.850Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:44:19.745Z ERROR [coredns] SERVFAIL for smtp.mail.internal: upstream forwarder i/o timeout
+2026-11-14T09:44:22.117Z INFO [notification-service] heartbeat ok seq=2092
+2026-11-14T09:44:23.271Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:44:24.134Z INFO [coredns] metrics flushed: 2232 series
+2026-11-14T09:44:25.032Z DEBUG [coredns] cache lookup key=item:840 hit=true
+2026-11-14T09:44:27.490Z INFO [notification-service] heartbeat ok seq=9357
+2026-11-14T09:44:30.394Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:44:31.773Z INFO [coredns] request completed status=200 route=/v1/items duration=77ms request_id=req-0cd5e456
+2026-11-14T09:44:34.193Z INFO [notification-service] heartbeat ok seq=7390
+2026-11-14T09:44:37.483Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:44:38.701Z INFO [coredns] request completed status=200 route=/v1/items duration=26ms request_id=req-0fad7a31
+2026-11-14T09:44:39.215Z INFO [notification-service] GET /healthz 200 in 34ms
+2026-11-14T09:44:39.364Z INFO [coredns] request completed status=200 route=/v1/items duration=51ms request_id=req-f1681695
+2026-11-14T09:44:44.083Z ERROR [notification-service] send failed
+Error: getaddrinfo ENOTFOUND smtp.mail.internal (resolver coredns)
+    at GetAddrInfoReqWrap.onlookup (node:dns:108:26)
+2026-11-14T09:44:47.204Z INFO [coredns] GET /healthz 200 in 7ms
+2026-11-14T09:44:48.710Z DEBUG [notification-service] cache lookup key=item:7281 hit=true
+2026-11-14T09:44:48.839Z INFO [coredns] GET /healthz 200 in 57ms
+2026-11-14T09:44:49.945Z INFO [notification-service] background job finished: digest batch 3022
+2026-11-14T09:45:01.510Z DEBUG [notification-service] cache lookup key=item:4366 hit=true
+2026-11-14T09:45:02.101Z DEBUG [coredns] cache lookup key=item:8852 hit=true
+2026-11-14T09:45:05.841Z INFO [coredns] metrics flushed: 8084 series
+2026-11-14T09:45:09.235Z DEBUG [coredns] cache lookup key=item:1650 hit=true
+2026-11-14T09:45:10.233Z INFO [notification-service] GET /healthz 200 in 15ms
+2026-11-14T09:45:12.349Z INFO [notification-service] request completed status=200 route=/v1/items duration=39ms request_id=req-7c15b088
+2026-11-14T09:45:14.096Z INFO [coredns] GET /healthz 200 in 55ms
+2026-11-14T09:45:14.468Z INFO [notification-service] background job finished: digest batch 5827
+2026-11-14T09:45:14.524Z INFO [notification-service] heartbeat ok seq=8047
+2026-11-14T09:45:18.707Z INFO [notification-service] request completed status=200 route=/v1/items duration=4ms request_id=req-81578f88
+2026-11-14T09:45:21.080Z INFO [notification-service] background job finished: digest batch 8559
+2026-11-14T09:45:22.450Z INFO [coredns] heartbeat ok seq=8996
+2026-11-14T09:45:23.016Z INFO [notification-service] metrics flushed: 498 series
+2026-11-14T09:45:28.727Z WARN [notification-service] client 7068 is using deprecated API version v1
+2026-11-14T09:45:30.933Z INFO [coredns] metrics flushed: 9787 series
+2026-11-14T09:45:34.074Z INFO [notification-service] background job finished: digest batch 3088
+2026-11-14T09:45:34.847Z INFO [notification-service] metrics flushed: 7128 series
+2026-11-14T09:45:35.152Z INFO [notification-service] background job finished: digest batch 1306
+2026-11-14T09:45:35.487Z DEBUG [coredns] cache lookup key=item:2957 hit=true
+2026-11-14T09:45:40.620Z INFO [notification-service] heartbeat ok seq=7755
+2026-11-14T09:45:40.776Z DEBUG [coredns] cache lookup key=item:9939 hit=true
+2026-11-14T09:45:40.929Z INFO [coredns] request completed status=200 route=/v1/items duration=51ms request_id=req-bd71e07b
+2026-11-14T09:45:41.720Z INFO [notification-service] request completed status=200 route=/v1/items duration=46ms request_id=req-5fd0e13c
+2026-11-14T09:45:41.871Z INFO [coredns] background job finished: digest batch 7605
+2026-11-14T09:45:44.427Z INFO [coredns] request completed status=200 route=/v1/items duration=28ms request_id=req-a5a4370d
+2026-11-14T09:45:46.416Z DEBUG [coredns] cache lookup key=item:8722 hit=true
+2026-11-14T09:45:47.475Z DEBUG [notification-service] cache lookup key=item:3490 hit=true
+2026-11-14T09:45:48.384Z DEBUG [notification-service] cache lookup key=item:7344 hit=true
+2026-11-14T09:45:49.087Z INFO [notification-service] GET /healthz 200 in 6ms
+2026-11-14T09:45:51.030Z INFO [notification-service] heartbeat ok seq=2380
+2026-11-14T09:45:53.766Z DEBUG [coredns] cache lookup key=item:5480 hit=true
+2026-11-14T09:45:54.891Z INFO [coredns] background job finished: digest batch 3354
+2026-11-14T09:45:59.667Z DEBUG [notification-service] cache lookup key=item:3378 hit=true
+2026-11-14T09:45:59.847Z INFO [coredns] GET /healthz 200 in 65ms
+2026-11-14T09:46:03.376Z INFO [notification-service] request completed status=200 route=/v1/items duration=89ms request_id=req-44e5c024
+2026-11-14T09:46:05.017Z INFO [coredns] background job finished: digest batch 2245
+2026-11-14T09:46:07.372Z INFO [notification-service] GET /healthz 200 in 16ms
+2026-11-14T09:46:11.974Z INFO [notification-service] GET /healthz 200 in 67ms
+2026-11-14T09:46:14.675Z WARN [notification-service] client 4084 is using deprecated API version v1
+2026-11-14T09:46:15.146Z INFO [coredns] background job finished: digest batch 7896
+2026-11-14T09:46:16.436Z DEBUG [coredns] cache lookup key=item:4403 hit=true
+2026-11-14T09:46:21.564Z DEBUG [notification-service] cache lookup key=item:1184 hit=true
+2026-11-14T09:46:23.380Z INFO [coredns] metrics flushed: 6368 series
+2026-11-14T09:46:24.319Z INFO [coredns] heartbeat ok seq=6328
+2026-11-14T09:46:25.027Z DEBUG [coredns] cache lookup key=item:2303 hit=true
+2026-11-14T09:46:27.381Z INFO [notification-service] request completed status=200 route=/v1/items duration=72ms request_id=req-e8116226
+2026-11-14T09:46:28.767Z INFO [notification-service] GET /healthz 200 in 12ms
+2026-11-14T09:46:29.647Z INFO [notification-service] background job finished: digest batch 2673
+2026-11-14T09:46:31.993Z DEBUG [coredns] cache lookup key=item:218 hit=true
+2026-11-14T09:46:37.143Z INFO [coredns] metrics flushed: 5989 series
+2026-11-14T09:46:37.607Z INFO [coredns] background job finished: digest batch 7608
+2026-11-14T09:46:48.995Z INFO [notification-service] request completed status=200 route=/v1/items duration=23ms request_id=req-2768cea3
+2026-11-14T09:46:49.425Z INFO [coredns] background job finished: digest batch 4940
+2026-11-14T09:46:49.515Z INFO [notification-service] request completed status=200 route=/v1/items duration=86ms request_id=req-ba38a4c3
+2026-11-14T09:46:51.659Z INFO [notification-service] GET /healthz 200 in 59ms
+2026-11-14T09:46:53.034Z INFO [coredns] GET /healthz 200 in 69ms
+2026-11-14T09:46:58.673Z INFO [notification-service] background job finished: digest batch 8139
+2026-11-14T09:46:59.304Z INFO [coredns] background job finished: digest batch 4521
+2026-11-14T09:47:08.998Z INFO [coredns] heartbeat ok seq=7268
+2026-11-14T09:47:09.991Z INFO [notification-service] background job finished: digest batch 199
+2026-11-14T09:47:10.455Z INFO [coredns] metrics flushed: 6738 series
+2026-11-14T09:47:11.061Z INFO [coredns] background job finished: digest batch 9974
+2026-11-14T09:47:14.573Z DEBUG [coredns] cache lookup key=item:6528 hit=true
+2026-11-14T09:47:17.372Z INFO [coredns] metrics flushed: 8039 series
+2026-11-14T09:47:21.855Z DEBUG [notification-service] cache lookup key=item:860 hit=true
+2026-11-14T09:47:28.282Z INFO [coredns] GET /healthz 200 in 13ms
+2026-11-14T09:47:31.822Z DEBUG [notification-service] cache lookup key=item:3898 hit=true
+2026-11-14T09:47:32.780Z INFO [notification-service] GET /healthz 200 in 9ms
+2026-11-14T09:47:34.514Z WARN [notification-service] client 1929 is using deprecated API version v1
+2026-11-14T09:47:38.058Z INFO [notification-service] metrics flushed: 8643 series
+2026-11-14T09:47:40.181Z DEBUG [coredns] cache lookup key=item:4260 hit=true
+2026-11-14T09:47:41.603Z INFO [coredns] GET /healthz 200 in 62ms
+2026-11-14T09:47:41.978Z INFO [notification-service] background job finished: digest batch 5721
+2026-11-14T09:47:45.468Z INFO [notification-service] heartbeat ok seq=9139
+2026-11-14T09:47:45.635Z INFO [notification-service] GET /healthz 200 in 22ms
+2026-11-14T09:47:46.122Z INFO [coredns] request completed status=200 route=/v1/items duration=32ms request_id=req-9d40a68e
+2026-11-14T09:47:47.454Z INFO [coredns] GET /healthz 200 in 48ms
+2026-11-14T09:47:47.827Z INFO [coredns] heartbeat ok seq=7349
+2026-11-14T09:47:51.707Z INFO [notification-service] GET /healthz 200 in 76ms
+2026-11-14T09:47:51.970Z INFO [notification-service] GET /healthz 200 in 43ms
+2026-11-14T09:47:52.603Z INFO [notification-service] metrics flushed: 4479 series
+2026-11-14T09:47:56.823Z INFO [notification-service] request completed status=200 route=/v1/items duration=44ms request_id=req-3f5a274c
+2026-11-14T09:47:57.326Z DEBUG [notification-service] cache lookup key=item:2027 hit=true
+2026-11-14T09:47:59.405Z INFO [coredns] GET /healthz 200 in 70ms
+2026-11-14T09:48:09.192Z INFO [coredns] background job finished: digest batch 1691
+2026-11-14T09:48:10.724Z INFO [notification-service] GET /healthz 200 in 78ms
+2026-11-14T09:48:11.141Z INFO [notification-service] heartbeat ok seq=7844
+2026-11-14T09:48:11.958Z INFO [coredns] GET /healthz 200 in 46ms
+2026-11-14T09:48:12.849Z INFO [notification-service] background job finished: digest batch 1278
+2026-11-14T09:48:13.127Z INFO [notification-service] background job finished: digest batch 2850
+2026-11-14T09:48:13.339Z INFO [notification-service] heartbeat ok seq=8162
+2026-11-14T09:48:18.878Z DEBUG [coredns] cache lookup key=item:9111 hit=true
+2026-11-14T09:48:21.769Z INFO [coredns] background job finished: digest batch 967
+2026-11-14T09:48:22.084Z INFO [coredns] metrics flushed: 1781 series
+2026-11-14T09:48:26.058Z DEBUG [coredns] cache lookup key=item:3154 hit=true
+2026-11-14T09:48:26.133Z INFO [coredns] background job finished: digest batch 1857
+2026-11-14T09:48:26.728Z INFO [notification-service] request completed status=200 route=/v1/items duration=28ms request_id=req-3c04a77a
+2026-11-14T09:48:29.853Z INFO [notification-service] metrics flushed: 8936 series
+2026-11-14T09:48:30.524Z INFO [coredns] GET /healthz 200 in 17ms
+2026-11-14T09:48:31.336Z INFO [coredns] request completed status=200 route=/v1/items duration=65ms request_id=req-ce5b8336
+2026-11-14T09:48:31.478Z INFO [coredns] heartbeat ok seq=7770
+2026-11-14T09:48:31.736Z INFO [notification-service] heartbeat ok seq=5027
+2026-11-14T09:48:32.678Z DEBUG [notification-service] cache lookup key=item:8694 hit=true
+2026-11-14T09:48:32.945Z INFO [notification-service] GET /healthz 200 in 40ms
+2026-11-14T09:48:33.295Z INFO [notification-service] heartbeat ok seq=7592
+2026-11-14T09:48:33.502Z INFO [coredns] background job finished: digest batch 905
+2026-11-14T09:48:37.099Z INFO [coredns] background job finished: digest batch 5062
+2026-11-14T09:48:50.163Z INFO [notification-service] GET /healthz 200 in 58ms
+2026-11-14T09:48:52.110Z INFO [coredns] heartbeat ok seq=5818
+2026-11-14T09:48:52.241Z INFO [coredns] metrics flushed: 2563 series
+2026-11-14T09:48:54.982Z INFO [notification-service] heartbeat ok seq=3408
+2026-11-14T09:48:56.566Z INFO [coredns] heartbeat ok seq=7062
+2026-11-14T09:48:58.395Z INFO [coredns] GET /healthz 200 in 73ms
+2026-11-14T09:48:58.994Z DEBUG [coredns] cache lookup key=item:8211 hit=true
+2026-11-14T09:49:05.156Z INFO [notification-service] GET /healthz 200 in 70ms
+2026-11-14T09:49:08.147Z INFO [notification-service] heartbeat ok seq=798
+2026-11-14T09:49:11.721Z INFO [coredns] request completed status=200 route=/v1/items duration=76ms request_id=req-2b00e4e3
+2026-11-14T09:49:12.287Z INFO [notification-service] metrics flushed: 3496 series
+2026-11-14T09:49:13.399Z INFO [notification-service] background job finished: digest batch 8956
+2026-11-14T09:49:15.304Z INFO [notification-service] metrics flushed: 1283 series
+2026-11-14T09:49:21.099Z INFO [notification-service] request completed status=200 route=/v1/items duration=55ms request_id=req-36716845
+2026-11-14T09:49:23.455Z DEBUG [notification-service] cache lookup key=item:3581 hit=true
+2026-11-14T09:49:24.027Z INFO [coredns] GET /healthz 200 in 71ms
+2026-11-14T09:49:34.786Z DEBUG [notification-service] cache lookup key=item:5052 hit=true
+2026-11-14T09:49:35.395Z INFO [notification-service] request completed status=200 route=/v1/items duration=45ms request_id=req-3ae5e2f9
+2026-11-14T09:49:39.257Z INFO [notification-service] background job finished: digest batch 4178
+2026-11-14T09:49:40.107Z INFO [coredns] request completed status=200 route=/v1/items duration=15ms request_id=req-7fe2cbff
+2026-11-14T09:49:41.074Z INFO [coredns] heartbeat ok seq=3701
+2026-11-14T09:49:41.979Z INFO [coredns] GET /healthz 200 in 32ms
+2026-11-14T09:49:46.995Z DEBUG [notification-service] cache lookup key=item:3086 hit=true
+2026-11-14T09:49:49.288Z INFO [notification-service] background job finished: digest batch 8922
+2026-11-14T09:49:50.496Z INFO [notification-service] heartbeat ok seq=1737
+2026-11-14T09:49:51.889Z INFO [notification-service] heartbeat ok seq=4343
+2026-11-14T09:49:55.019Z INFO [coredns] background job finished: digest batch 9617
+2026-11-14T09:49:55.057Z INFO [notification-service] background job finished: digest batch 8986

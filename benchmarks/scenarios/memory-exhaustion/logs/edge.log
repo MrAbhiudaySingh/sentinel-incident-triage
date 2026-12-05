@@ -1,0 +1,149 @@
+2026-11-14T09:40:00.675Z INFO [upload-api] heartbeat ok seq=1138
+2026-11-14T09:40:04.068Z INFO [upload-api] request completed status=200 route=/v1/items duration=54ms request_id=req-eaa6f345
+2026-11-14T09:40:06.988Z INFO [upload-api] heartbeat ok seq=5657
+2026-11-14T09:40:07.709Z INFO [upload-api] metrics flushed: 9539 series
+2026-11-14T09:40:07.777Z INFO [upload-api] request completed status=200 route=/v1/items duration=64ms request_id=req-e68ebe4f
+2026-11-14T09:40:09.038Z INFO [upload-api] GET /healthz 200 in 28ms
+2026-11-14T09:40:14.146Z INFO [upload-api] GET /healthz 200 in 45ms
+2026-11-14T09:40:18.680Z INFO [upload-api] background job finished: digest batch 7140
+2026-11-14T09:40:25.997Z INFO [upload-api] metrics flushed: 4530 series
+2026-11-14T09:40:39.401Z DEBUG [upload-api] cache lookup key=item:3286 hit=true
+2026-11-14T09:40:48.229Z DEBUG [upload-api] cache lookup key=item:9850 hit=true
+2026-11-14T09:40:58.156Z INFO [upload-api] metrics flushed: 6886 series
+2026-11-14T09:41:04.719Z INFO [upload-api] metrics flushed: 6115 series
+2026-11-14T09:41:05.110Z INFO [upload-api] GET /healthz 200 in 82ms
+2026-11-14T09:41:06.595Z INFO [upload-api] request completed status=200 route=/v1/items duration=3ms request_id=req-a27b61b0
+2026-11-14T09:41:23.428Z INFO [upload-api] heartbeat ok seq=9141
+2026-11-14T09:41:25.877Z INFO [upload-api] background job finished: digest batch 5430
+2026-11-14T09:41:31.092Z INFO [upload-api] heartbeat ok seq=4496
+2026-11-14T09:41:36.156Z INFO [upload-api] metrics flushed: 4428 series
+2026-11-14T09:41:37.548Z INFO [upload-api] background job finished: digest batch 1678
+2026-11-14T09:41:39.394Z INFO [upload-api] heartbeat ok seq=1646
+2026-11-14T09:41:40.352Z INFO [upload-api] heartbeat ok seq=7947
+2026-11-14T09:41:55.142Z INFO [upload-api] heartbeat ok seq=9485
+2026-11-14T09:41:56.612Z INFO [upload-api] heartbeat ok seq=6328
+2026-11-14T09:42:03.360Z INFO [upload-api] background job finished: digest batch 1227
+2026-11-14T09:42:03.596Z INFO [upload-api] request completed status=200 route=/v1/items duration=58ms request_id=req-51b53895
+2026-11-14T09:42:08.877Z INFO [upload-api] background job finished: digest batch 6110
+2026-11-14T09:42:17.125Z INFO [upload-api] metrics flushed: 9522 series
+2026-11-14T09:42:26.197Z INFO [upload-api] request completed status=200 route=/v1/items duration=57ms request_id=req-e7846f6f
+2026-11-14T09:42:39.511Z INFO [upload-api] background job finished: digest batch 8659
+2026-11-14T09:42:44.682Z INFO [upload-api] request completed status=200 route=/v1/items duration=27ms request_id=req-6a4d4360
+2026-11-14T09:42:52.677Z INFO [upload-api] metrics flushed: 1085 series
+2026-11-14T09:42:53.544Z INFO [upload-api] GET /healthz 200 in 25ms
+2026-11-14T09:42:54.635Z INFO [upload-api] heartbeat ok seq=8712
+2026-11-14T09:43:03.970Z DEBUG [upload-api] cache lookup key=item:7851 hit=true
+2026-11-14T09:43:20.735Z INFO [upload-api] GET /healthz 200 in 65ms
+2026-11-14T09:43:20.771Z INFO [upload-api] heartbeat ok seq=6258
+2026-11-14T09:43:27.041Z INFO [upload-api] heartbeat ok seq=6271
+2026-11-14T09:43:28.900Z INFO [upload-api] request completed status=200 route=/v1/items duration=88ms request_id=req-753258cd
+2026-11-14T09:43:31.205Z DEBUG [upload-api] cache lookup key=item:2455 hit=true
+2026-11-14T09:43:37.930Z INFO [upload-api] request completed status=200 route=/v1/items duration=25ms request_id=req-97acf23e
+2026-11-14T09:43:41.843Z INFO [upload-api] metrics flushed: 6568 series
+2026-11-14T09:43:44.259Z INFO [upload-api] GET /healthz 200 in 51ms
+2026-11-14T09:43:44.705Z INFO [upload-api] heartbeat ok seq=4184
+2026-11-14T09:43:48.355Z INFO [upload-api] heartbeat ok seq=8081
+2026-11-14T09:43:55.655Z INFO [upload-api] background job finished: digest batch 3670
+2026-11-14T09:43:57.256Z INFO [upload-api] request completed status=200 route=/v1/items duration=37ms request_id=req-b8cd7dbd
+2026-11-14T09:44:02.157Z INFO [upload-api] GET /healthz 200 in 77ms
+2026-11-14T09:44:06.463Z INFO [upload-api] background job finished: digest batch 2522
+2026-11-14T09:44:15.000Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:44:18.906Z INFO [upload-api] GET /healthz 200 in 72ms
+2026-11-14T09:44:21.247Z DEBUG [upload-api] cache lookup key=item:3765 hit=true
+2026-11-14T09:44:23.304Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:44:27.836Z WARN [upload-api] client 6262 is using deprecated API version v1
+2026-11-14T09:44:31.461Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:44:38.298Z INFO [upload-api] request completed status=200 route=/v1/items duration=54ms request_id=req-66496f61
+2026-11-14T09:44:39.300Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:44:41.378Z DEBUG [upload-api] cache lookup key=item:8465 hit=true
+2026-11-14T09:44:45.982Z INFO [upload-api] request completed status=200 route=/v1/items duration=56ms request_id=req-c2110823
+2026-11-14T09:44:47.096Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:44:47.214Z INFO [upload-api] heartbeat ok seq=9373
+2026-11-14T09:44:47.651Z INFO [upload-api] GET /healthz 200 in 28ms
+2026-11-14T09:44:51.663Z INFO [upload-api] request completed status=200 route=/v1/items duration=63ms request_id=req-6111376f
+2026-11-14T09:44:55.262Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:44:58.716Z INFO [upload-api] heartbeat ok seq=4752
+2026-11-14T09:44:59.999Z DEBUG [upload-api] cache lookup key=item:8322 hit=true
+2026-11-14T09:45:03.417Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:45:06.058Z INFO [upload-api] GET /healthz 200 in 32ms
+2026-11-14T09:45:10.319Z INFO [upload-api] background job finished: digest batch 2792
+2026-11-14T09:45:11.044Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:45:18.746Z INFO [upload-api] background job finished: digest batch 8018
+2026-11-14T09:45:19.392Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:45:19.418Z INFO [upload-api] metrics flushed: 7755 series
+2026-11-14T09:45:20.721Z INFO [upload-api] metrics flushed: 7543 series
+2026-11-14T09:45:22.291Z DEBUG [upload-api] cache lookup key=item:2332 hit=true
+2026-11-14T09:45:24.062Z DEBUG [upload-api] cache lookup key=item:7813 hit=true
+2026-11-14T09:45:27.759Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:45:34.403Z INFO [upload-api] GET /healthz 200 in 88ms
+2026-11-14T09:45:35.776Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:45:43.712Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:45:51.217Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:45:52.880Z INFO [upload-api] GET /healthz 200 in 73ms
+2026-11-14T09:45:59.157Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:46:01.692Z DEBUG [upload-api] cache lookup key=item:3695 hit=true
+2026-11-14T09:46:05.885Z INFO [upload-api] background job finished: digest batch 9099
+2026-11-14T09:46:07.992Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:46:15.860Z INFO [upload-api] GET /healthz 200 in 47ms
+2026-11-14T09:46:15.925Z ERROR [upload-api] failed to reach image-worker, retrying job
+2026-11-14T09:46:16.884Z INFO [upload-api] heartbeat ok seq=2703
+2026-11-14T09:46:19.748Z INFO [upload-api] heartbeat ok seq=8746
+2026-11-14T09:46:24.699Z INFO [upload-api] GET /healthz 200 in 22ms
+2026-11-14T09:46:35.531Z INFO [upload-api] metrics flushed: 9751 series
+2026-11-14T09:46:38.998Z INFO [upload-api] request completed status=200 route=/v1/items duration=85ms request_id=req-26544e17
+2026-11-14T09:46:43.211Z INFO [upload-api] metrics flushed: 6563 series
+2026-11-14T09:46:58.443Z INFO [upload-api] request completed status=200 route=/v1/items duration=64ms request_id=req-d1624981
+2026-11-14T09:47:01.512Z INFO [upload-api] metrics flushed: 8861 series
+2026-11-14T09:47:02.225Z INFO [upload-api] metrics flushed: 6866 series
+2026-11-14T09:47:03.343Z INFO [upload-api] background job finished: digest batch 7400
+2026-11-14T09:47:08.593Z INFO [upload-api] heartbeat ok seq=9081
+2026-11-14T09:47:09.095Z INFO [upload-api] metrics flushed: 7749 series
+2026-11-14T09:47:16.337Z DEBUG [upload-api] cache lookup key=item:9267 hit=true
+2026-11-14T09:47:25.868Z INFO [upload-api] GET /healthz 200 in 20ms
+2026-11-14T09:47:26.411Z INFO [upload-api] GET /healthz 200 in 59ms
+2026-11-14T09:47:28.516Z INFO [upload-api] metrics flushed: 349 series
+2026-11-14T09:47:30.774Z INFO [upload-api] metrics flushed: 1612 series
+2026-11-14T09:47:32.818Z INFO [upload-api] GET /healthz 200 in 2ms
+2026-11-14T09:47:33.066Z DEBUG [upload-api] cache lookup key=item:4043 hit=true
+2026-11-14T09:47:34.873Z INFO [upload-api] request completed status=200 route=/v1/items duration=13ms request_id=req-558fa399
+2026-11-14T09:47:45.966Z INFO [upload-api] GET /healthz 200 in 2ms
+2026-11-14T09:47:47.924Z INFO [upload-api] GET /healthz 200 in 89ms
+2026-11-14T09:47:49.249Z INFO [upload-api] GET /healthz 200 in 5ms
+2026-11-14T09:47:49.738Z INFO [upload-api] metrics flushed: 8140 series
+2026-11-14T09:47:55.710Z DEBUG [upload-api] cache lookup key=item:5620 hit=true
+2026-11-14T09:47:56.304Z INFO [upload-api] heartbeat ok seq=641
+2026-11-14T09:47:56.814Z DEBUG [upload-api] cache lookup key=item:3708 hit=true
+2026-11-14T09:47:59.855Z INFO [upload-api] background job finished: digest batch 5189
+2026-11-14T09:48:05.981Z INFO [upload-api] metrics flushed: 2215 series
+2026-11-14T09:48:06.010Z INFO [upload-api] background job finished: digest batch 3774
+2026-11-14T09:48:07.208Z INFO [upload-api] GET /healthz 200 in 82ms
+2026-11-14T09:48:07.623Z INFO [upload-api] heartbeat ok seq=903
+2026-11-14T09:48:08.297Z INFO [upload-api] GET /healthz 200 in 60ms
+2026-11-14T09:48:08.561Z INFO [upload-api] heartbeat ok seq=3033
+2026-11-14T09:48:09.360Z DEBUG [upload-api] cache lookup key=item:4607 hit=true
+2026-11-14T09:48:09.684Z INFO [upload-api] heartbeat ok seq=6551
+2026-11-14T09:48:12.739Z INFO [upload-api] GET /healthz 200 in 84ms
+2026-11-14T09:48:13.475Z DEBUG [upload-api] cache lookup key=item:5977 hit=true
+2026-11-14T09:48:13.926Z INFO [upload-api] GET /healthz 200 in 34ms
+2026-11-14T09:48:15.105Z INFO [upload-api] metrics flushed: 3158 series
+2026-11-14T09:48:16.350Z INFO [upload-api] GET /healthz 200 in 21ms
+2026-11-14T09:48:17.193Z INFO [upload-api] GET /healthz 200 in 26ms
+2026-11-14T09:48:32.165Z INFO [upload-api] GET /healthz 200 in 64ms
+2026-11-14T09:48:34.927Z DEBUG [upload-api] cache lookup key=item:379 hit=true
+2026-11-14T09:48:37.316Z INFO [upload-api] metrics flushed: 1271 series
+2026-11-14T09:48:43.025Z INFO [upload-api] metrics flushed: 7665 series
+2026-11-14T09:48:45.796Z INFO [upload-api] heartbeat ok seq=3766
+2026-11-14T09:49:02.442Z INFO [upload-api] request completed status=200 route=/v1/items duration=34ms request_id=req-ca79cbaf
+2026-11-14T09:49:03.766Z INFO [upload-api] metrics flushed: 1646 series
+2026-11-14T09:49:05.297Z INFO [upload-api] heartbeat ok seq=8347
+2026-11-14T09:49:09.659Z INFO [upload-api] request completed status=200 route=/v1/items duration=23ms request_id=req-c61b9463
+2026-11-14T09:49:15.926Z DEBUG [upload-api] cache lookup key=item:5744 hit=true
+2026-11-14T09:49:16.574Z INFO [upload-api] background job finished: digest batch 5655
+2026-11-14T09:49:20.624Z INFO [upload-api] background job finished: digest batch 1151
+2026-11-14T09:49:21.873Z INFO [upload-api] request completed status=200 route=/v1/items duration=48ms request_id=req-304fa41b
+2026-11-14T09:49:22.370Z INFO [upload-api] GET /healthz 200 in 6ms
+2026-11-14T09:49:36.015Z INFO [upload-api] metrics flushed: 8626 series
+2026-11-14T09:49:36.385Z INFO [upload-api] GET /healthz 200 in 64ms
+2026-11-14T09:49:42.610Z INFO [upload-api] metrics flushed: 1757 series
+2026-11-14T09:49:45.128Z INFO [upload-api] background job finished: digest batch 5416
+2026-11-14T09:49:48.891Z INFO [upload-api] metrics flushed: 6014 series

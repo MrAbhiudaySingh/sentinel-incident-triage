@@ -1,0 +1,318 @@
+2026-11-14T09:40:00.369Z INFO [search-service] heartbeat ok seq=1958
+2026-11-14T09:40:02.530Z INFO [search-service] metrics flushed: 937 series
+2026-11-14T09:40:03.105Z INFO [catalog-api] request completed status=200 route=/v1/items duration=55ms request_id=req-4636559b
+2026-11-14T09:40:05.217Z INFO [catalog-api] heartbeat ok seq=8284
+2026-11-14T09:40:05.459Z INFO [search-service] background job finished: digest batch 1856
+2026-11-14T09:40:05.516Z INFO [catalog-api] background job finished: digest batch 2962
+2026-11-14T09:40:05.998Z INFO [catalog-api] GET /healthz 200 in 71ms
+2026-11-14T09:40:08.930Z INFO [catalog-api] background job finished: digest batch 6362
+2026-11-14T09:40:11.262Z INFO [search-service] request completed status=200 route=/v1/items duration=46ms request_id=req-5dc28c98
+2026-11-14T09:40:12.696Z INFO [search-service] metrics flushed: 4849 series
+2026-11-14T09:40:13.520Z INFO [search-service] heartbeat ok seq=2855
+2026-11-14T09:40:16.494Z INFO [search-service] background job finished: digest batch 7209
+2026-11-14T09:40:16.564Z INFO [search-service] heartbeat ok seq=3585
+2026-11-14T09:40:16.925Z INFO [search-service] GET /healthz 200 in 51ms
+2026-11-14T09:40:19.893Z INFO [catalog-api] heartbeat ok seq=3672
+2026-11-14T09:40:20.212Z INFO [search-service] request completed status=200 route=/v1/items duration=2ms request_id=req-a220c264
+2026-11-14T09:40:21.482Z INFO [search-service] background job finished: digest batch 1995
+2026-11-14T09:40:22.204Z INFO [search-service] request completed status=200 route=/v1/items duration=33ms request_id=req-68bc2b30
+2026-11-14T09:40:25.352Z INFO [search-service] request completed status=200 route=/v1/items duration=5ms request_id=req-c42aacb8
+2026-11-14T09:40:26.808Z INFO [catalog-api] background job finished: digest batch 9909
+2026-11-14T09:40:26.808Z INFO [catalog-api] background job finished: digest batch 9375
+2026-11-14T09:40:29.274Z INFO [search-service] metrics flushed: 1359 series
+2026-11-14T09:40:29.835Z INFO [search-service] heartbeat ok seq=9047
+2026-11-14T09:40:30.154Z INFO [catalog-api] background job finished: digest batch 7767
+2026-11-14T09:40:31.157Z INFO [search-service] metrics flushed: 6019 series
+2026-11-14T09:40:33.150Z INFO [catalog-api] GET /healthz 200 in 58ms
+2026-11-14T09:40:37.141Z INFO [catalog-api] metrics flushed: 7920 series
+2026-11-14T09:40:38.044Z INFO [catalog-api] background job finished: digest batch 3353
+2026-11-14T09:40:39.518Z INFO [catalog-api] background job finished: digest batch 1914
+2026-11-14T09:40:42.308Z INFO [catalog-api] background job finished: digest batch 8686
+2026-11-14T09:40:48.948Z INFO [catalog-api] background job finished: digest batch 3482
+2026-11-14T09:40:51.079Z INFO [search-service] heartbeat ok seq=1792
+2026-11-14T09:40:51.719Z INFO [catalog-api] GET /healthz 200 in 55ms
+2026-11-14T09:40:52.335Z DEBUG [search-service] cache lookup key=item:1954 hit=true
+2026-11-14T09:40:54.341Z INFO [search-service] GET /healthz 200 in 47ms
+2026-11-14T09:40:59.375Z INFO [catalog-api] request completed status=200 route=/v1/items duration=74ms request_id=req-608e793d
+2026-11-14T09:41:00.036Z INFO [search-service] background job finished: digest batch 7905
+2026-11-14T09:41:02.029Z INFO [catalog-api] metrics flushed: 4881 series
+2026-11-14T09:41:02.416Z DEBUG [search-service] cache lookup key=item:8317 hit=true
+2026-11-14T09:41:07.092Z INFO [search-service] request completed status=200 route=/v1/items duration=79ms request_id=req-63f334f7
+2026-11-14T09:41:07.541Z WARN [catalog-api] client 9352 is using deprecated API version v1
+2026-11-14T09:41:08.641Z INFO [search-service] background job finished: digest batch 6620
+2026-11-14T09:41:10.526Z INFO [catalog-api] request completed status=200 route=/v1/items duration=25ms request_id=req-3cd9d6d9
+2026-11-14T09:41:10.766Z DEBUG [search-service] cache lookup key=item:1927 hit=true
+2026-11-14T09:41:13.859Z INFO [search-service] background job finished: digest batch 5466
+2026-11-14T09:41:17.618Z INFO [search-service] GET /healthz 200 in 28ms
+2026-11-14T09:41:22.882Z INFO [catalog-api] background job finished: digest batch 8357
+2026-11-14T09:41:24.377Z INFO [catalog-api] metrics flushed: 478 series
+2026-11-14T09:41:29.290Z INFO [catalog-api] heartbeat ok seq=4437
+2026-11-14T09:41:29.961Z INFO [search-service] metrics flushed: 565 series
+2026-11-14T09:41:31.124Z DEBUG [search-service] cache lookup key=item:276 hit=true
+2026-11-14T09:41:31.605Z INFO [catalog-api] heartbeat ok seq=5105
+2026-11-14T09:41:31.911Z INFO [search-service] background job finished: digest batch 1100
+2026-11-14T09:41:31.973Z DEBUG [catalog-api] cache lookup key=item:9194 hit=true
+2026-11-14T09:41:31.985Z INFO [catalog-api] metrics flushed: 9100 series
+2026-11-14T09:41:40.000Z INFO [search-service] migration applied: dropped index on products.category_id
+2026-11-14T09:41:40.102Z INFO [search-service] background job finished: digest batch 5905
+2026-11-14T09:41:40.345Z INFO [catalog-api] metrics flushed: 367 series
+2026-11-14T09:41:42.414Z INFO [search-service] request completed status=200 route=/v1/items duration=37ms request_id=req-4ac11652
+2026-11-14T09:41:43.290Z INFO [catalog-api] metrics flushed: 9761 series
+2026-11-14T09:41:44.864Z INFO [search-service] metrics flushed: 5322 series
+2026-11-14T09:41:54.598Z DEBUG [search-service] cache lookup key=item:2842 hit=true
+2026-11-14T09:41:56.390Z INFO [catalog-api] heartbeat ok seq=5649
+2026-11-14T09:41:59.685Z INFO [search-service] GET /healthz 200 in 64ms
+2026-11-14T09:42:05.093Z DEBUG [catalog-api] cache lookup key=item:4476 hit=true
+2026-11-14T09:42:05.508Z INFO [catalog-api] heartbeat ok seq=4425
+2026-11-14T09:42:08.726Z DEBUG [search-service] cache lookup key=item:3543 hit=true
+2026-11-14T09:42:09.199Z INFO [search-service] GET /healthz 200 in 86ms
+2026-11-14T09:42:10.380Z INFO [search-service] metrics flushed: 7463 series
+2026-11-14T09:42:11.323Z INFO [catalog-api] GET /healthz 200 in 89ms
+2026-11-14T09:42:14.560Z INFO [search-service] metrics flushed: 7506 series
+2026-11-14T09:42:16.652Z INFO [search-service] background job finished: digest batch 2198
+2026-11-14T09:42:20.000Z WARN [search-service] slow query took 283430ms: sequential scan on products
+2026-11-14T09:42:21.140Z INFO [search-service] request completed status=200 route=/v1/items duration=56ms request_id=req-ab19765f
+2026-11-14T09:42:24.869Z INFO [search-service] heartbeat ok seq=2121
+2026-11-14T09:42:25.558Z DEBUG [search-service] cache lookup key=item:8252 hit=true
+2026-11-14T09:42:25.570Z INFO [catalog-api] metrics flushed: 3118 series
+2026-11-14T09:42:28.638Z INFO [catalog-api] request completed status=200 route=/v1/items duration=46ms request_id=req-602d9238
+2026-11-14T09:42:28.869Z WARN [search-service] slow query took 286304ms: sequential scan on products
+2026-11-14T09:42:29.191Z INFO [catalog-api] background job finished: digest batch 6721
+2026-11-14T09:42:29.731Z DEBUG [search-service] cache lookup key=item:8793 hit=true
+2026-11-14T09:42:34.133Z INFO [search-service] background job finished: digest batch 3614
+2026-11-14T09:42:35.549Z INFO [catalog-api] metrics flushed: 5800 series
+2026-11-14T09:42:36.398Z WARN [search-service] slow query took 287523ms: sequential scan on products
+2026-11-14T09:42:37.773Z INFO [catalog-api] heartbeat ok seq=3700
+2026-11-14T09:42:37.996Z INFO [catalog-api] request completed status=200 route=/v1/items duration=59ms request_id=req-dd24a32c
+2026-11-14T09:42:38.264Z DEBUG [catalog-api] cache lookup key=item:9279 hit=true
+2026-11-14T09:42:41.861Z INFO [catalog-api] background job finished: digest batch 1408
+2026-11-14T09:42:44.007Z INFO [search-service] background job finished: digest batch 986
+2026-11-14T09:42:44.545Z WARN [search-service] slow query took 289307ms: sequential scan on products
+2026-11-14T09:42:48.559Z INFO [search-service] GET /healthz 200 in 42ms
+2026-11-14T09:42:51.857Z DEBUG [search-service] cache lookup key=item:7933 hit=true
+2026-11-14T09:42:52.762Z WARN [search-service] slow query took 282993ms: sequential scan on products
+2026-11-14T09:42:53.350Z DEBUG [search-service] cache lookup key=item:5049 hit=true
+2026-11-14T09:42:53.484Z INFO [catalog-api] heartbeat ok seq=1157
+2026-11-14T09:42:54.046Z INFO [catalog-api] GET /healthz 200 in 89ms
+2026-11-14T09:42:55.049Z INFO [search-service] metrics flushed: 9898 series
+2026-11-14T09:42:58.720Z INFO [search-service] heartbeat ok seq=9841
+2026-11-14T09:43:00.440Z WARN [search-service] slow query took 289769ms: sequential scan on products
+2026-11-14T09:43:08.628Z WARN [search-service] slow query took 285986ms: sequential scan on products
+2026-11-14T09:43:11.671Z INFO [catalog-api] GET /healthz 200 in 24ms
+2026-11-14T09:43:12.787Z INFO [catalog-api] heartbeat ok seq=8418
+2026-11-14T09:43:14.675Z DEBUG [catalog-api] cache lookup key=item:3273 hit=true
+2026-11-14T09:43:16.494Z WARN [search-service] slow query took 288084ms: sequential scan on products
+2026-11-14T09:43:19.436Z INFO [catalog-api] heartbeat ok seq=3939
+2026-11-14T09:43:20.000Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:43:24.747Z WARN [search-service] slow query took 283891ms: sequential scan on products
+2026-11-14T09:43:25.223Z INFO [catalog-api] request completed status=200 route=/v1/items duration=51ms request_id=req-cbea2f32
+2026-11-14T09:43:25.873Z INFO [search-service] metrics flushed: 5089 series
+2026-11-14T09:43:29.304Z DEBUG [catalog-api] cache lookup key=item:8787 hit=true
+2026-11-14T09:43:29.483Z DEBUG [search-service] cache lookup key=item:3233 hit=true
+2026-11-14T09:43:31.511Z INFO [search-service] heartbeat ok seq=4518
+2026-11-14T09:43:32.410Z INFO [catalog-api] GET /healthz 200 in 72ms
+2026-11-14T09:43:32.430Z DEBUG [search-service] cache lookup key=item:3946 hit=true
+2026-11-14T09:43:32.774Z WARN [search-service] slow query took 289312ms: sequential scan on products
+2026-11-14T09:43:35.642Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:43:38.618Z INFO [search-service] request completed status=200 route=/v1/items duration=82ms request_id=req-889c0749
+2026-11-14T09:43:40.770Z WARN [search-service] slow query took 286187ms: sequential scan on products
+2026-11-14T09:43:41.096Z INFO [catalog-api] heartbeat ok seq=4455
+2026-11-14T09:43:43.414Z INFO [catalog-api] background job finished: digest batch 3602
+2026-11-14T09:43:44.267Z INFO [catalog-api] heartbeat ok seq=4971
+2026-11-14T09:43:48.296Z WARN [search-service] slow query took 284442ms: sequential scan on products
+2026-11-14T09:43:50.061Z INFO [catalog-api] heartbeat ok seq=939
+2026-11-14T09:43:50.139Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:43:51.660Z INFO [search-service] metrics flushed: 1961 series
+2026-11-14T09:43:52.760Z INFO [search-service] background job finished: digest batch 1734
+2026-11-14T09:43:56.332Z WARN [search-service] slow query took 287538ms: sequential scan on products
+2026-11-14T09:43:57.393Z INFO [catalog-api] metrics flushed: 6281 series
+2026-11-14T09:44:01.350Z INFO [search-service] request completed status=200 route=/v1/items duration=64ms request_id=req-030ed543
+2026-11-14T09:44:02.948Z DEBUG [search-service] cache lookup key=item:1088 hit=true
+2026-11-14T09:44:04.451Z WARN [search-service] slow query took 282042ms: sequential scan on products
+2026-11-14T09:44:05.295Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:44:06.629Z INFO [catalog-api] heartbeat ok seq=1786
+2026-11-14T09:44:07.438Z DEBUG [catalog-api] cache lookup key=item:8519 hit=true
+2026-11-14T09:44:12.922Z WARN [search-service] slow query took 284281ms: sequential scan on products
+2026-11-14T09:44:13.204Z DEBUG [search-service] cache lookup key=item:5458 hit=true
+2026-11-14T09:44:15.179Z INFO [catalog-api] request completed status=200 route=/v1/items duration=9ms request_id=req-9aee2ee6
+2026-11-14T09:44:17.127Z INFO [catalog-api] heartbeat ok seq=5670
+2026-11-14T09:44:17.879Z INFO [search-service] heartbeat ok seq=4343
+2026-11-14T09:44:18.294Z INFO [search-service] background job finished: digest batch 3164
+2026-11-14T09:44:19.353Z INFO [catalog-api] heartbeat ok seq=4115
+2026-11-14T09:44:19.504Z INFO [catalog-api] GET /healthz 200 in 7ms
+2026-11-14T09:44:20.348Z DEBUG [catalog-api] cache lookup key=item:6565 hit=true
+2026-11-14T09:44:20.482Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:44:20.753Z WARN [search-service] slow query took 28124ms: sequential scan on products
+2026-11-14T09:44:27.426Z INFO [search-service] GET /healthz 200 in 85ms
+2026-11-14T09:44:28.346Z WARN [search-service] slow query took 285574ms: sequential scan on products
+2026-11-14T09:44:31.189Z INFO [search-service] GET /healthz 200 in 56ms
+2026-11-14T09:44:34.099Z INFO [search-service] background job finished: digest batch 7307
+2026-11-14T09:44:35.488Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:44:36.171Z WARN [search-service] slow query took 289180ms: sequential scan on products
+2026-11-14T09:44:37.352Z INFO [catalog-api] background job finished: digest batch 864
+2026-11-14T09:44:38.931Z INFO [catalog-api] GET /healthz 200 in 45ms
+2026-11-14T09:44:40.262Z INFO [catalog-api] request completed status=200 route=/v1/items duration=64ms request_id=req-8634a319
+2026-11-14T09:44:41.431Z INFO [catalog-api] metrics flushed: 1439 series
+2026-11-14T09:44:44.018Z INFO [search-service] request completed status=200 route=/v1/items duration=77ms request_id=req-c4e2567f
+2026-11-14T09:44:44.527Z WARN [search-service] slow query took 288356ms: sequential scan on products
+2026-11-14T09:44:47.536Z DEBUG [catalog-api] cache lookup key=item:4300 hit=true
+2026-11-14T09:44:47.752Z INFO [catalog-api] heartbeat ok seq=2030
+2026-11-14T09:44:50.041Z DEBUG [catalog-api] cache lookup key=item:4245 hit=true
+2026-11-14T09:44:50.715Z DEBUG [search-service] cache lookup key=item:6474 hit=true
+2026-11-14T09:44:50.879Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:44:51.893Z INFO [search-service] GET /healthz 200 in 15ms
+2026-11-14T09:44:52.348Z WARN [search-service] slow query took 285709ms: sequential scan on products
+2026-11-14T09:44:54.722Z INFO [search-service] background job finished: digest batch 1957
+2026-11-14T09:44:54.774Z INFO [search-service] background job finished: digest batch 4986
+2026-11-14T09:44:57.468Z INFO [search-service] heartbeat ok seq=8930
+2026-11-14T09:44:59.486Z DEBUG [catalog-api] cache lookup key=item:7995 hit=true
+2026-11-14T09:45:00.162Z INFO [catalog-api] heartbeat ok seq=1670
+2026-11-14T09:45:00.548Z WARN [search-service] slow query took 285913ms: sequential scan on products
+2026-11-14T09:45:03.606Z INFO [search-service] heartbeat ok seq=2182
+2026-11-14T09:45:05.208Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:45:08.746Z WARN [search-service] slow query took 284282ms: sequential scan on products
+2026-11-14T09:45:09.174Z INFO [search-service] background job finished: digest batch 3131
+2026-11-14T09:45:10.386Z INFO [search-service] request completed status=200 route=/v1/items duration=52ms request_id=req-4eaba035
+2026-11-14T09:45:12.409Z INFO [catalog-api] metrics flushed: 6165 series
+2026-11-14T09:45:13.783Z INFO [catalog-api] heartbeat ok seq=9706
+2026-11-14T09:45:14.373Z INFO [catalog-api] background job finished: digest batch 7850
+2026-11-14T09:45:15.241Z DEBUG [catalog-api] cache lookup key=item:3205 hit=true
+2026-11-14T09:45:18.440Z INFO [catalog-api] heartbeat ok seq=2280
+2026-11-14T09:45:20.650Z INFO [search-service] metrics flushed: 3059 series
+2026-11-14T09:45:20.866Z ERROR [catalog-api] request failed: timed out waiting for response from search-service
+2026-11-14T09:45:22.586Z INFO [catalog-api] request completed status=200 route=/v1/items duration=90ms request_id=req-eeca29b2
+2026-11-14T09:45:22.728Z DEBUG [search-service] cache lookup key=item:5376 hit=true
+2026-11-14T09:45:26.430Z DEBUG [catalog-api] cache lookup key=item:7082 hit=true
+2026-11-14T09:45:30.839Z INFO [search-service] heartbeat ok seq=8502
+2026-11-14T09:45:32.301Z INFO [search-service] GET /healthz 200 in 50ms
+2026-11-14T09:45:36.781Z INFO [catalog-api] heartbeat ok seq=8754
+2026-11-14T09:45:37.776Z INFO [catalog-api] background job finished: digest batch 7579
+2026-11-14T09:45:38.426Z INFO [catalog-api] GET /healthz 200 in 77ms
+2026-11-14T09:45:42.732Z INFO [search-service] request completed status=200 route=/v1/items duration=60ms request_id=req-2ac48faf
+2026-11-14T09:45:43.521Z INFO [catalog-api] background job finished: digest batch 1403
+2026-11-14T09:45:43.982Z INFO [search-service] heartbeat ok seq=2867
+2026-11-14T09:45:47.685Z INFO [search-service] metrics flushed: 3078 series
+2026-11-14T09:45:48.686Z DEBUG [catalog-api] cache lookup key=item:4543 hit=true
+2026-11-14T09:45:49.694Z INFO [catalog-api] GET /healthz 200 in 74ms
+2026-11-14T09:45:50.038Z INFO [catalog-api] GET /healthz 200 in 39ms
+2026-11-14T09:45:50.772Z INFO [search-service] GET /healthz 200 in 15ms
+2026-11-14T09:45:53.422Z INFO [catalog-api] GET /healthz 200 in 22ms
+2026-11-14T09:45:53.733Z INFO [search-service] GET /healthz 200 in 55ms
+2026-11-14T09:45:54.136Z INFO [catalog-api] request completed status=200 route=/v1/items duration=71ms request_id=req-7f4ec423
+2026-11-14T09:45:56.017Z INFO [catalog-api] heartbeat ok seq=3273
+2026-11-14T09:45:57.784Z DEBUG [search-service] cache lookup key=item:1902 hit=true
+2026-11-14T09:45:57.797Z INFO [search-service] request completed status=200 route=/v1/items duration=64ms request_id=req-b8bf3225
+2026-11-14T09:45:58.135Z INFO [catalog-api] background job finished: digest batch 3005
+2026-11-14T09:46:00.132Z INFO [catalog-api] background job finished: digest batch 3571
+2026-11-14T09:46:07.394Z INFO [search-service] request completed status=200 route=/v1/items duration=25ms request_id=req-4ffe307a
+2026-11-14T09:46:07.945Z INFO [search-service] heartbeat ok seq=9525
+2026-11-14T09:46:09.164Z INFO [catalog-api] request completed status=200 route=/v1/items duration=41ms request_id=req-8e2ec2c2
+2026-11-14T09:46:11.389Z INFO [search-service] heartbeat ok seq=109
+2026-11-14T09:46:13.356Z INFO [search-service] GET /healthz 200 in 39ms
+2026-11-14T09:46:14.401Z INFO [search-service] request completed status=200 route=/v1/items duration=60ms request_id=req-4680656c
+2026-11-14T09:46:14.658Z INFO [catalog-api] request completed status=200 route=/v1/items duration=36ms request_id=req-4f9d8d9c
+2026-11-14T09:46:14.736Z INFO [catalog-api] background job finished: digest batch 7108
+2026-11-14T09:46:15.951Z INFO [catalog-api] metrics flushed: 2230 series
+2026-11-14T09:46:18.594Z INFO [search-service] request completed status=200 route=/v1/items duration=40ms request_id=req-0b60f348
+2026-11-14T09:46:20.746Z INFO [search-service] request completed status=200 route=/v1/items duration=14ms request_id=req-a1072b94
+2026-11-14T09:46:27.789Z INFO [search-service] background job finished: digest batch 9201
+2026-11-14T09:46:30.524Z INFO [catalog-api] request completed status=200 route=/v1/items duration=52ms request_id=req-ad6d7061
+2026-11-14T09:46:31.331Z INFO [search-service] heartbeat ok seq=4710
+2026-11-14T09:46:34.427Z INFO [catalog-api] GET /healthz 200 in 84ms
+2026-11-14T09:46:37.543Z INFO [catalog-api] background job finished: digest batch 9976
+2026-11-14T09:46:38.412Z INFO [catalog-api] heartbeat ok seq=6118
+2026-11-14T09:46:40.518Z DEBUG [search-service] cache lookup key=item:7066 hit=true
+2026-11-14T09:46:43.463Z INFO [search-service] metrics flushed: 5210 series
+2026-11-14T09:46:46.261Z INFO [catalog-api] metrics flushed: 6932 series
+2026-11-14T09:46:47.327Z INFO [search-service] GET /healthz 200 in 61ms
+2026-11-14T09:46:49.583Z INFO [catalog-api] metrics flushed: 3167 series
+2026-11-14T09:46:49.912Z INFO [search-service] heartbeat ok seq=697
+2026-11-14T09:46:50.994Z INFO [search-service] background job finished: digest batch 4944
+2026-11-14T09:46:51.880Z INFO [catalog-api] heartbeat ok seq=1715
+2026-11-14T09:46:53.966Z INFO [catalog-api] GET /healthz 200 in 11ms
+2026-11-14T09:46:54.810Z WARN [catalog-api] client 7698 is using deprecated API version v1
+2026-11-14T09:46:55.407Z INFO [search-service] GET /healthz 200 in 52ms
+2026-11-14T09:46:59.874Z INFO [catalog-api] GET /healthz 200 in 63ms
+2026-11-14T09:47:00.726Z INFO [catalog-api] metrics flushed: 7282 series
+2026-11-14T09:47:04.069Z INFO [catalog-api] background job finished: digest batch 5447
+2026-11-14T09:47:04.461Z INFO [catalog-api] background job finished: digest batch 4565
+2026-11-14T09:47:05.576Z INFO [catalog-api] metrics flushed: 7844 series
+2026-11-14T09:47:08.754Z INFO [catalog-api] metrics flushed: 4261 series
+2026-11-14T09:47:13.704Z INFO [search-service] request completed status=200 route=/v1/items duration=45ms request_id=req-452c2054
+2026-11-14T09:47:15.129Z INFO [search-service] metrics flushed: 8477 series
+2026-11-14T09:47:15.759Z INFO [search-service] heartbeat ok seq=4462
+2026-11-14T09:47:15.866Z INFO [search-service] GET /healthz 200 in 6ms
+2026-11-14T09:47:16.677Z INFO [search-service] GET /healthz 200 in 74ms
+2026-11-14T09:47:20.732Z INFO [catalog-api] metrics flushed: 2953 series
+2026-11-14T09:47:22.992Z INFO [search-service] request completed status=200 route=/v1/items duration=73ms request_id=req-c69f6472
+2026-11-14T09:47:23.755Z INFO [search-service] GET /healthz 200 in 12ms
+2026-11-14T09:47:26.432Z INFO [catalog-api] heartbeat ok seq=8174
+2026-11-14T09:47:26.479Z INFO [catalog-api] metrics flushed: 2117 series
+2026-11-14T09:47:29.970Z WARN [search-service] client 5233 is using deprecated API version v1
+2026-11-14T09:47:30.901Z INFO [catalog-api] metrics flushed: 7386 series
+2026-11-14T09:47:31.519Z INFO [catalog-api] request completed status=200 route=/v1/items duration=62ms request_id=req-671b836b
+2026-11-14T09:47:33.220Z INFO [search-service] metrics flushed: 5807 series
+2026-11-14T09:47:33.555Z INFO [search-service] metrics flushed: 2921 series
+2026-11-14T09:47:34.003Z INFO [search-service] request completed status=200 route=/v1/items duration=31ms request_id=req-b5e3485f
+2026-11-14T09:47:34.546Z DEBUG [search-service] cache lookup key=item:4690 hit=true
+2026-11-14T09:47:36.037Z INFO [catalog-api] request completed status=200 route=/v1/items duration=40ms request_id=req-2ed8deff
+2026-11-14T09:47:37.212Z INFO [catalog-api] background job finished: digest batch 111
+2026-11-14T09:47:38.011Z INFO [catalog-api] GET /healthz 200 in 58ms
+2026-11-14T09:47:38.560Z INFO [search-service] heartbeat ok seq=3866
+2026-11-14T09:47:43.587Z WARN [search-service] client 3342 is using deprecated API version v1
+2026-11-14T09:47:45.474Z INFO [catalog-api] GET /healthz 200 in 8ms
+2026-11-14T09:47:45.845Z INFO [catalog-api] GET /healthz 200 in 90ms
+2026-11-14T09:47:47.057Z INFO [catalog-api] background job finished: digest batch 1722
+2026-11-14T09:47:47.562Z DEBUG [catalog-api] cache lookup key=item:5748 hit=true
+2026-11-14T09:47:55.073Z INFO [catalog-api] heartbeat ok seq=2326
+2026-11-14T09:48:00.832Z INFO [catalog-api] request completed status=200 route=/v1/items duration=50ms request_id=req-acbccb95
+2026-11-14T09:48:04.798Z DEBUG [catalog-api] cache lookup key=item:6012 hit=true
+2026-11-14T09:48:09.114Z INFO [search-service] request completed status=200 route=/v1/items duration=88ms request_id=req-305353c6
+2026-11-14T09:48:10.083Z DEBUG [search-service] cache lookup key=item:3078 hit=true
+2026-11-14T09:48:13.963Z INFO [catalog-api] request completed status=200 route=/v1/items duration=70ms request_id=req-1636213b
+2026-11-14T09:48:18.829Z INFO [catalog-api] GET /healthz 200 in 55ms
+2026-11-14T09:48:24.674Z DEBUG [catalog-api] cache lookup key=item:3461 hit=true
+2026-11-14T09:48:28.424Z INFO [search-service] metrics flushed: 3255 series
+2026-11-14T09:48:28.497Z INFO [search-service] background job finished: digest batch 260
+2026-11-14T09:48:32.517Z INFO [catalog-api] background job finished: digest batch 6288
+2026-11-14T09:48:32.635Z INFO [catalog-api] heartbeat ok seq=4514
+2026-11-14T09:48:32.690Z INFO [search-service] background job finished: digest batch 2110
+2026-11-14T09:48:37.262Z INFO [search-service] request completed status=200 route=/v1/items duration=87ms request_id=req-2255879f
+2026-11-14T09:48:39.584Z INFO [catalog-api] GET /healthz 200 in 73ms
+2026-11-14T09:48:42.951Z INFO [search-service] heartbeat ok seq=4305
+2026-11-14T09:48:45.099Z INFO [catalog-api] request completed status=200 route=/v1/items duration=50ms request_id=req-8ea515b0
+2026-11-14T09:48:45.819Z INFO [catalog-api] GET /healthz 200 in 65ms
+2026-11-14T09:48:46.766Z INFO [search-service] metrics flushed: 7706 series
+2026-11-14T09:48:48.608Z DEBUG [search-service] cache lookup key=item:9857 hit=true
+2026-11-14T09:48:50.047Z DEBUG [catalog-api] cache lookup key=item:5407 hit=true
+2026-11-14T09:48:51.978Z DEBUG [catalog-api] cache lookup key=item:8727 hit=true
+2026-11-14T09:48:54.069Z INFO [catalog-api] metrics flushed: 5000 series
+2026-11-14T09:48:54.844Z INFO [search-service] background job finished: digest batch 8005
+2026-11-14T09:48:55.180Z DEBUG [catalog-api] cache lookup key=item:8583 hit=true
+2026-11-14T09:49:00.023Z DEBUG [search-service] cache lookup key=item:4542 hit=true
+2026-11-14T09:49:02.542Z INFO [catalog-api] metrics flushed: 2678 series
+2026-11-14T09:49:02.850Z INFO [catalog-api] GET /healthz 200 in 87ms
+2026-11-14T09:49:05.582Z INFO [search-service] request completed status=200 route=/v1/items duration=75ms request_id=req-bd659365
+2026-11-14T09:49:06.273Z INFO [catalog-api] background job finished: digest batch 8274
+2026-11-14T09:49:07.090Z INFO [catalog-api] background job finished: digest batch 7138
+2026-11-14T09:49:07.515Z INFO [catalog-api] background job finished: digest batch 7956
+2026-11-14T09:49:08.201Z INFO [catalog-api] metrics flushed: 5806 series
+2026-11-14T09:49:11.259Z DEBUG [catalog-api] cache lookup key=item:2339 hit=true
+2026-11-14T09:49:12.609Z INFO [search-service] metrics flushed: 2067 series
+2026-11-14T09:49:12.811Z INFO [search-service] GET /healthz 200 in 66ms
+2026-11-14T09:49:14.309Z INFO [catalog-api] background job finished: digest batch 9555
+2026-11-14T09:49:15.586Z INFO [catalog-api] background job finished: digest batch 1534
+2026-11-14T09:49:16.911Z DEBUG [catalog-api] cache lookup key=item:1178 hit=true
+2026-11-14T09:49:18.193Z INFO [search-service] background job finished: digest batch 4144
+2026-11-14T09:49:18.478Z INFO [catalog-api] GET /healthz 200 in 22ms
+2026-11-14T09:49:19.108Z INFO [catalog-api] GET /healthz 200 in 37ms
+2026-11-14T09:49:22.458Z INFO [search-service] GET /healthz 200 in 40ms
+2026-11-14T09:49:23.514Z INFO [search-service] heartbeat ok seq=2290
+2026-11-14T09:49:24.629Z INFO [catalog-api] metrics flushed: 3532 series
+2026-11-14T09:49:29.579Z INFO [search-service] heartbeat ok seq=4239
+2026-11-14T09:49:31.135Z INFO [catalog-api] heartbeat ok seq=883
+2026-11-14T09:49:31.192Z INFO [search-service] GET /healthz 200 in 57ms
+2026-11-14T09:49:31.421Z INFO [catalog-api] request completed status=200 route=/v1/items duration=14ms request_id=req-db0729ac
+2026-11-14T09:49:33.154Z INFO [search-service] metrics flushed: 2556 series
+2026-11-14T09:49:40.280Z INFO [search-service] GET /healthz 200 in 88ms
+2026-11-14T09:49:51.746Z INFO [catalog-api] request completed status=200 route=/v1/items duration=78ms request_id=req-67f934a9

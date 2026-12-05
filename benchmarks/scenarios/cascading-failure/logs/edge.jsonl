@@ -1,0 +1,119 @@
+{"timestamp": "2026-11-14T09:40:05.573Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 9993 series"}
+{"timestamp": "2026-11-14T09:40:06.141Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 73ms"}
+{"timestamp": "2026-11-14T09:40:13.966Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 23ms"}
+{"timestamp": "2026-11-14T09:40:17.458Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=74ms request_id=req-19a56746"}
+{"timestamp": "2026-11-14T09:40:21.106Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 9649 series"}
+{"timestamp": "2026-11-14T09:40:37.836Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 7231"}
+{"timestamp": "2026-11-14T09:40:45.460Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=13ms request_id=req-c8e83840"}
+{"timestamp": "2026-11-14T09:40:46.327Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 52ms"}
+{"timestamp": "2026-11-14T09:40:56.798Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 6205"}
+{"timestamp": "2026-11-14T09:41:07.172Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 28ms"}
+{"timestamp": "2026-11-14T09:41:07.668Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 2046 series"}
+{"timestamp": "2026-11-14T09:41:10.291Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 1333 series"}
+{"timestamp": "2026-11-14T09:41:15.311Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=6040"}
+{"timestamp": "2026-11-14T09:41:28.555Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 5199"}
+{"timestamp": "2026-11-14T09:41:34.882Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 7061 series"}
+{"timestamp": "2026-11-14T09:41:36.313Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 2589 series"}
+{"timestamp": "2026-11-14T09:41:37.012Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 8978"}
+{"timestamp": "2026-11-14T09:41:41.775Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 8778"}
+{"timestamp": "2026-11-14T09:41:44.714Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 3126 series"}
+{"timestamp": "2026-11-14T09:41:47.425Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=1941"}
+{"timestamp": "2026-11-14T09:41:51.378Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 43ms"}
+{"timestamp": "2026-11-14T09:41:53.028Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=2075"}
+{"timestamp": "2026-11-14T09:41:57.407Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=44ms request_id=req-83a7b5c5"}
+{"timestamp": "2026-11-14T09:42:10.853Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=78ms request_id=req-b225746a"}
+{"timestamp": "2026-11-14T09:42:21.730Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=81ms request_id=req-fc219719"}
+{"timestamp": "2026-11-14T09:42:25.501Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 86ms"}
+{"timestamp": "2026-11-14T09:42:36.393Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 2366"}
+{"timestamp": "2026-11-14T09:42:50.892Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:354 hit=true"}
+{"timestamp": "2026-11-14T09:42:54.779Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 42ms"}
+{"timestamp": "2026-11-14T09:42:55.142Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=7583"}
+{"timestamp": "2026-11-14T09:42:59.128Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:2354 hit=true"}
+{"timestamp": "2026-11-14T09:43:04.499Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 5849 series"}
+{"timestamp": "2026-11-14T09:43:15.645Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 47ms"}
+{"timestamp": "2026-11-14T09:43:19.005Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 8936"}
+{"timestamp": "2026-11-14T09:43:36.565Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 30ms"}
+{"timestamp": "2026-11-14T09:43:40.000Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:43:42.111Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:4575 hit=true"}
+{"timestamp": "2026-11-14T09:43:44.951Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 1854 series"}
+{"timestamp": "2026-11-14T09:43:46.106Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:43:50.000Z", "level": "critical", "service": "api-gateway", "message": "circuit breaker open for checkout-service"}
+{"timestamp": "2026-11-14T09:43:52.920Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:43:58.320Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:04.070Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:09.116Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 1960"}
+{"timestamp": "2026-11-14T09:44:09.219Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 1233"}
+{"timestamp": "2026-11-14T09:44:10.318Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=9281"}
+{"timestamp": "2026-11-14T09:44:10.825Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:16.923Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:18.676Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=28ms request_id=req-343a05ff"}
+{"timestamp": "2026-11-14T09:44:20.931Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:5033 hit=true"}
+{"timestamp": "2026-11-14T09:44:21.819Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 5484"}
+{"timestamp": "2026-11-14T09:44:22.252Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 8900"}
+{"timestamp": "2026-11-14T09:44:22.918Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:23.838Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 4ms"}
+{"timestamp": "2026-11-14T09:44:27.999Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:7620 hit=true"}
+{"timestamp": "2026-11-14T09:44:28.151Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:4272 hit=true"}
+{"timestamp": "2026-11-14T09:44:28.952Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:33.634Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=61ms request_id=req-800286b2"}
+{"timestamp": "2026-11-14T09:44:34.607Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:35.098Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 352 series"}
+{"timestamp": "2026-11-14T09:44:35.361Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:7322 hit=true"}
+{"timestamp": "2026-11-14T09:44:40.223Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:46.644Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:51.070Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=45ms request_id=req-a3897b39"}
+{"timestamp": "2026-11-14T09:44:52.265Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:44:58.225Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:45:04.155Z", "level": "error", "service": "api-gateway", "message": "503 from upstream checkout-service on POST /pay"}
+{"timestamp": "2026-11-14T09:45:05.656Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=46ms request_id=req-7ebae430"}
+{"timestamp": "2026-11-14T09:45:08.568Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=70ms request_id=req-93f389e7"}
+{"timestamp": "2026-11-14T09:45:08.919Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=775"}
+{"timestamp": "2026-11-14T09:45:10.733Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 4007"}
+{"timestamp": "2026-11-14T09:45:12.012Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:6318 hit=true"}
+{"timestamp": "2026-11-14T09:45:21.099Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 75ms"}
+{"timestamp": "2026-11-14T09:45:29.407Z", "level": "warn", "service": "api-gateway", "message": "client 6198 is using deprecated API version v1"}
+{"timestamp": "2026-11-14T09:45:33.807Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:7254 hit=true"}
+{"timestamp": "2026-11-14T09:45:37.886Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 3531 series"}
+{"timestamp": "2026-11-14T09:45:43.697Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 39ms"}
+{"timestamp": "2026-11-14T09:45:44.860Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:4163 hit=true"}
+{"timestamp": "2026-11-14T09:45:45.388Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:4219 hit=true"}
+{"timestamp": "2026-11-14T09:45:47.845Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 5376"}
+{"timestamp": "2026-11-14T09:45:57.499Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 9137"}
+{"timestamp": "2026-11-14T09:45:58.419Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 184 series"}
+{"timestamp": "2026-11-14T09:46:07.655Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=17ms request_id=req-89792653"}
+{"timestamp": "2026-11-14T09:46:08.079Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 5428 series"}
+{"timestamp": "2026-11-14T09:46:10.331Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=67ms request_id=req-96afb864"}
+{"timestamp": "2026-11-14T09:46:12.616Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 5184 series"}
+{"timestamp": "2026-11-14T09:46:14.474Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=36ms request_id=req-fa2e6339"}
+{"timestamp": "2026-11-14T09:46:16.787Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=27ms request_id=req-158cd4aa"}
+{"timestamp": "2026-11-14T09:46:24.931Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:4208 hit=true"}
+{"timestamp": "2026-11-14T09:46:25.277Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:5730 hit=true"}
+{"timestamp": "2026-11-14T09:46:30.737Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 4642 series"}
+{"timestamp": "2026-11-14T09:46:36.691Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:1844 hit=true"}
+{"timestamp": "2026-11-14T09:46:48.609Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=3438"}
+{"timestamp": "2026-11-14T09:46:51.602Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=4594"}
+{"timestamp": "2026-11-14T09:46:52.679Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 38ms"}
+{"timestamp": "2026-11-14T09:46:54.738Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 6ms"}
+{"timestamp": "2026-11-14T09:47:08.133Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:5121 hit=true"}
+{"timestamp": "2026-11-14T09:47:08.155Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=78ms request_id=req-4b46f9b0"}
+{"timestamp": "2026-11-14T09:47:09.820Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 8857"}
+{"timestamp": "2026-11-14T09:47:18.238Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 53ms"}
+{"timestamp": "2026-11-14T09:47:21.094Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 4911"}
+{"timestamp": "2026-11-14T09:47:40.767Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 101"}
+{"timestamp": "2026-11-14T09:47:42.202Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 70ms"}
+{"timestamp": "2026-11-14T09:47:48.393Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=861"}
+{"timestamp": "2026-11-14T09:47:53.250Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=608"}
+{"timestamp": "2026-11-14T09:48:00.479Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 5037"}
+{"timestamp": "2026-11-14T09:48:01.390Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 61ms"}
+{"timestamp": "2026-11-14T09:48:04.038Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 2570"}
+{"timestamp": "2026-11-14T09:48:06.769Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 4894 series"}
+{"timestamp": "2026-11-14T09:48:07.340Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 724"}
+{"timestamp": "2026-11-14T09:48:15.190Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=60ms request_id=req-d846ee56"}
+{"timestamp": "2026-11-14T09:48:19.884Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 8139"}
+{"timestamp": "2026-11-14T09:48:21.972Z", "level": "info", "service": "api-gateway", "message": "metrics flushed: 7279 series"}
+{"timestamp": "2026-11-14T09:48:36.489Z", "level": "info", "service": "api-gateway", "message": "request completed status=200 route=/v1/items duration=73ms request_id=req-b0b65fc2"}
+{"timestamp": "2026-11-14T09:48:43.962Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:9933 hit=true"}
+{"timestamp": "2026-11-14T09:49:11.131Z", "level": "info", "service": "api-gateway", "message": "heartbeat ok seq=1381"}
+{"timestamp": "2026-11-14T09:49:19.920Z", "level": "info", "service": "api-gateway", "message": "background job finished: digest batch 5489"}
+{"timestamp": "2026-11-14T09:49:41.200Z", "level": "debug", "service": "api-gateway", "message": "cache lookup key=item:5738 hit=true"}
+{"timestamp": "2026-11-14T09:49:47.903Z", "level": "info", "service": "api-gateway", "message": "GET /healthz 200 in 60ms"}
