@@ -17,11 +17,11 @@ export default function Analytics() {
   const { total_records: total, noise_records: noise, signal_records: signal } = a.records;
   return (
     <>
-      <PageHeader title="Analytics" sub={`Computed from the ${number(a.investigations)} investigations stored on this machine.`} />
-      {!a.investigations ? <Panel><Empty title="Nothing to chart yet" art={<Illustration scene="quiet" decorative />}><Link to="/incidents">Run an investigation</Link> first.</Empty></Panel> : (
+      <PageHeader title="Analytics" />
+      {!a.investigations ? <Panel><Empty title="Nothing to chart yet" art={<Illustration scene="quiet" decorative />}><Link to="/incidents">Run an investigation</Link></Empty></Panel> : (
         <>
           <div className="grid two-one">
-            <Panel title="Investigations per day" note="Days with activity, last 30">
+            <Panel title="Investigations per day" note="Last 30 days">
               <Columns unit="investigations" rows={a.activity_by_day.map((d) => [d.day, d.investigations])} />
             </Panel>
             <Panel title="Log processing" note={`${number(total)} records`}>
@@ -30,7 +30,7 @@ export default function Analytics() {
           </div>
           <div className="grid two">
             <Panel title="Root cause types" note="Investigations"><Bars verbatim rows={Object.entries(a.root_categories).sort((x, y) => y[1] - x[1]).map(([name, n]) => [causeName(name), n])} /></Panel>
-            <Panel title="Affected services" note="Incidents naming the service"><Bars verbatim rows={a.services.map((s) => [s.name, s.incidents])} /></Panel>
+            <Panel title="Affected services" note="Incidents"><Bars verbatim rows={a.services.map((s) => [s.name, s.incidents])} /></Panel>
           </div>
           <div className="grid two">
             {chart("Severity", a.severity, severityTone)}

@@ -145,7 +145,7 @@ export default function Incidents() {
     && `${r.title} ${r.dataset} ${r.services.join(" ")} ${r.root_category ?? ""}`.toLowerCase().includes(query.toLowerCase()));
   return (
     <>
-      <PageHeader title="Incidents" sub="Every investigation is stored with its source logs.">
+      <PageHeader title="Incidents">
         <button className="btn primary" onClick={() => setParams(creating ? {} : { new: "1" })}>
           {creating ? <X size={16} aria-hidden /> : <Plus size={16} aria-hidden />}{creating ? "Close" : "New investigation"}
         </button>
@@ -163,7 +163,7 @@ export default function Incidents() {
         </div>
         {error ? <Problem message={error} retry={reload} /> : !rows ? <Skeleton /> :
           rows.length ? <IncidentTable rows={rows} /> :
-          <Empty title={data!.length ? "No incidents match" : "No investigations yet"} art={<Illustration scene="quiet" decorative />}>{data!.length ? "Clear the search or filters." : "Upload logs with New investigation, or run a sample below."}</Empty>}
+          <Empty title={data!.length ? "No incidents match" : "No investigations yet"} art={<Illustration scene="quiet" decorative />} />}
       </Panel>
       <Panel title="Sample incidents" note="Synthetic benchmark data"><Samples /></Panel>
     </>

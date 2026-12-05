@@ -95,7 +95,7 @@ function Explorer({ run }: { run: string }) {
 
   return (
     <>
-      <Panel title="Volume over time" note="Select a bar to start from that minute">
+      <Panel title="Volume over time">
         {facets.error ? <Problem message={facets.error} retry={facets.reload} /> : f ? <Histogram data={f.histogram} onPick={(m) => update({ start: `${m}:00` })} /> : <Skeleton rows={2} />}
       </Panel>
       <div className={`log-layout ${record ? "inspecting" : ""}`}>
@@ -121,7 +121,7 @@ function Explorer({ run }: { run: string }) {
             {(secondary > 0 || [...params.keys()].length > 0) && <button className="btn" onClick={() => { setText(""); setParams({}); }}>Clear filters</button>}
           </div>
           {page.error ? <Problem message={page.error} retry={page.reload} /> : !page.data ? <Skeleton rows={10} /> :
-            !page.data.records.length ? <Empty title="No records match">Change the search or clear the filters.</Empty> : (
+            !page.data.records.length ? <Empty title="No records match" /> : (
               <>
                 <table className="logs">
                   <thead><tr><th>Time (UTC)</th><th>Level</th><th>Service</th><th>Message</th></tr></thead>
@@ -174,9 +174,9 @@ export default function LogExplorer() {
         )}
       </PageHeader>
       {error ? <Problem message={error} retry={reload} /> : !data ? <Skeleton /> :
-        missing ? <Panel><Empty title="That investigation no longer exists" art={<Illustration scene="broken" decorative />}>Choose another dataset above.</Empty></Panel> :
+        missing ? <Panel><Empty title="That investigation no longer exists" art={<Illustration scene="broken" decorative />} /></Panel> :
         run ? <Explorer key={run} run={run} /> :
-        <Panel><Empty title="No logs yet" art={<Illustration scene="quiet" decorative />}><Link to="/incidents?new=1">Start an investigation</Link> to explore its logs.</Empty></Panel>}
+        <Panel><Empty title="No logs yet" art={<Illustration scene="quiet" decorative />}><Link to="/incidents?new=1">Start an investigation</Link></Empty></Panel>}
     </>
   );
 }

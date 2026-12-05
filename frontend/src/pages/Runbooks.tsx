@@ -83,13 +83,12 @@ export default function Runbooks() {
   const showUpload = adding || empty;
   return (
     <>
-      <PageHeader title="Runbooks" sub="The only source of remediation steps." trail={id ? [["Runbooks", "/runbooks"]] : undefined}>
+      <PageHeader title="Runbooks" trail={id ? [["Runbooks", "/runbooks"]] : undefined}>
         {!empty && <button className="btn" aria-expanded={adding} onClick={() => setAdding(!adding)}><Upload size={15} aria-hidden />Add runbooks</button>}
       </PageHeader>
       {showUpload && (
-        <Panel title={empty ? "Your runbook library is empty" : "Add runbooks"} note="Markdown files">
+        <Panel title={empty ? "Your runbook library is empty" : "Add runbooks"}>
           {empty && <figure className="scene small"><Illustration scene="archive" /></figure>}
-          {empty && <p className="section-head">Index your Markdown runbooks, or run a sample incident, to give investigations steps they can quote.</p>}
           <form className="filters" onSubmit={submit}>
             <input aria-label="Collection name" placeholder="Collection name" maxLength={80} value={collection} onChange={(e) => setCollection(e.target.value)} />
             <input type="file" aria-label="Markdown files" accept=".md,.markdown" multiple onChange={(e) => setFiles(e.target.files)} />
@@ -102,7 +101,7 @@ export default function Runbooks() {
         <div className="library">
           <Panel title="Library" note={`${data!.length} documents`}>
             <input type="search" aria-label="Search runbooks" placeholder="Search runbooks" value={query} onChange={(e) => setQuery(e.target.value)} />
-            {!shown.length ? <Empty title="No runbooks match" art={<Illustration scene="archive" decorative />}>Try another search.</Empty> :
+            {!shown.length ? <Empty title="No runbooks match" art={<Illustration scene="archive" decorative />} /> :
               groups.map((g) => (
                 <div key={g}>
                   <h3 className="group">{g}</h3>
@@ -115,7 +114,7 @@ export default function Runbooks() {
                 </div>
               ))}
           </Panel>
-          {id ? <Viewer key={id} id={id} /> : <Panel><Empty title="Select a runbook" art={<Illustration scene="archive" decorative />}>Its source opens here with line numbers.</Empty></Panel>}
+          {id ? <Viewer key={id} id={id} /> : <Panel><Empty title="Select a runbook" art={<Illustration scene="archive" decorative />} /></Panel>}
         </div>
       )}
     </>

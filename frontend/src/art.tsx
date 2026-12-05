@@ -19,7 +19,6 @@ function Server({ x, y, a = 57, b = 29, h = 80, order = 0 }: { x: number; y: num
             <rect className="iso-vent" transform={`matrix(1 ${b / a} 0 1 ${-a} 0)`} x={a * 0.13} y={slot * i + slot * 0.3} width={a * 0.68} height={slot * 0.42} />
             <g transform={`matrix(1 ${-b / a} 0 1 0 ${b})`}>
               <rect className="iso-slot" x={a * 0.13} y={slot * i + slot * 0.26} width={a * 0.74} height={slot * 0.46} />
-              <circle className="led" style={delay(order * 0.31 + i * 0.47)} cx={a * 0.76} cy={slot * i + slot * 0.49} r={Math.max(2, a * 0.038)} />
             </g>
           </g>
         ))}
@@ -132,8 +131,7 @@ function Broken() {
       <path className="pipe" d="M1335 589H1548" />
       <path className="packet" d="M1335 589H1548" pathLength={100} />
       <Server x={1270} y={520} a={86} b={43} h={126} />
-      <circle className="ping" cx={1549} cy={589} r={18} />
-      <circle className="iso-accent" cx={1549} cy={589} r={18} />
+      <rect className="iso-accent" x={1540} y={571} width={18} height={36} rx={3} />
       <g className="drift"><Server x={1755} y={520} a={86} b={43} h={126} order={3} /></g>
     </>
   );

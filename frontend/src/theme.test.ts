@@ -2,54 +2,71 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { setTheme } from "./theme";
 
-let reduced = false;
-let done: () => void;
-const start = vi.fn((update: () => void) => {
-  update();
-  return { ready: Promise.resolve(), finished: new Promise<void>((resolve) => { done = resolve; }) };
+// jsdom has neither a canvas nor decoded images: stand in for both and drive the frames by hand
+let reduced = false, ready = true, queue: FrameRequestCallback[] = [];
+let drawn: number[] = [];
+const context = { globalAlpha: 1, globalCompositeOperation: "", fillStyle: "", clearRect() {}, fillRect() {}, drawImage() { drawn.push(context.globalAlpha); } };
+Object.defineProperties(HTMLImageElement.prototype, {
+  complete: { configurable: true, get: () => ready },
+  naturalWidth: { configurable: true, get: () => (ready ? 16000 : 0) },
 });
+HTMLCanvasElement.prototype.getContext = (() => context) as never;
+
 const root = document.documentElement;
+const ink = () => document.querySelectorAll("canvas.ink");
+const step = (time: number) => queue.splice(0).forEach((frame) => frame(time));
 
 beforeEach(() => {
-  reduced = false;
+  reduced = false; ready = true; queue = []; drawn = [];
   localStorage.clear();
   root.dataset.theme = "light";
   vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduced-motion") && reduced }));
-  vi.stubGlobal("innerWidth", 1600);
-  vi.stubGlobal("innerHeight", 900);
-  Object.assign(document, { startViewTransition: start });
-  root.animate = vi.fn();
-  start.mockClear();
+  vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => queue.push(frame));
+  vi.stubGlobal("cancelAnimationFrame", () => { queue = []; });
 });
-afterEach(() => { Reflect.deleteProperty(document, "startViewTransition"); });
+afterEach(() => { step(0); step(1e9); document.body.innerHTML = ""; });
 
-test("a visible theme change bleeds in slowly through the 6 by 8 ink sprite", async () => {
+test("ink covers the page, the theme changes underneath, then the ink recedes", () => {
   setTheme("dark");
-  await Promise.resolve();
-  expect(start).toHaveBeenCalledOnce();
+  expect(ink()).toHaveLength(1);
+  step(1000); step(1500);
+  expect(root.dataset.theme).toBe("light");
+  step(1950);
   expect(root.dataset.theme).toBe("dark");
-  expect(root.classList.contains("inking")).toBe(true);
-  const [frames, options] = vi.mocked(root.animate).mock.calls[0] as [Keyframe[], KeyframeAnimationOptions];
-  expect(frames).toHaveLength(48);
-  // 900px tall viewport: a frame is 1.2x that high, 16:9 and centred; frame 7 is column 1 of row 1
-  expect(frames[0]).toEqual({ maskPosition: "-160px -90px", maskSize: "11520px 8640px", easing: "steps(1, end)" });
-  expect(frames[7].maskPosition).toBe("-2080px -1170px");
-  expect(frames[47].maskPosition).toBe("-9760px -7650px");
-  expect(options.duration).toBeGreaterThanOrEqual(2000);
-  expect(options.pseudoElement).toBe("::view-transition-new(root)");
-  done();
-  await new Promise((resolve) => setTimeout(resolve));
-  expect(root.classList.contains("inking")).toBe(false);
+  expect(ink()).toHaveLength(1);
+  step(3100);
+  expect(ink()).toHaveLength(1);
+  step(3300);
+  expect(ink()).toHaveLength(0);
 });
 
-test("reduced motion, no visible change or no browser support switch at once", () => {
+test("every display frame differs: neighbouring ink frames are blended, not stepped", () => {
+  setTheme("dark");
+  step(1000); step(1300); // the first frame also cuts the strip
+  drawn = []; step(1307);
+  const first = drawn;
+  drawn = []; step(1314);
+  expect(first).toHaveLength(2);
+  expect(first[0] + first[1]).toBeCloseTo(1);
+  expect(drawn).not.toEqual(first);
+});
+
+test("switching again mid-way settles the first switch and starts one new one", () => {
+  setTheme("dark");
+  step(1000);
+  setTheme("light");
+  expect(root.dataset.theme).toBe("dark");
+  expect(ink()).toHaveLength(1);
+});
+
+test("reduced motion, no visible change or an unloaded sprite switch at once", () => {
   reduced = true;
   setTheme("dark");
   expect(root.dataset.theme).toBe("dark");
   reduced = false;
   setTheme("dark");
-  Reflect.deleteProperty(document, "startViewTransition");
+  ready = false;
   setTheme("light");
   expect(root.dataset.theme).toBe("light");
-  expect(start).not.toHaveBeenCalled();
+  expect(ink()).toHaveLength(0);
 });

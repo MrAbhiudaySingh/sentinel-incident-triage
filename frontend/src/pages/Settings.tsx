@@ -38,10 +38,10 @@ export default function Settings() {
       providers.reload();
     } catch (e) { toast((e as Error).message, "error"); }
   };
-  const toggle = (key: "use_local_model" | "local_only" | "allow_cloud", label: string, help: string, disabled = false) => (
+  const toggle = (key: "use_local_model" | "local_only" | "allow_cloud", label: string, disabled = false) => (
     <label className="switch">
       <input type="checkbox" checked={policy[key]} disabled={disabled} onChange={(e) => setPolicy({ ...policy, [key]: e.target.checked })} />
-      <span><strong>{label}</strong><span className="muted">{help}</span></span>
+      <strong>{label}</strong>
     </label>
   );
   const numeric = (key: "complexity_services" | "ambiguity_margin" | "max_local_prompt_chars", label: string, min: number, max: number, step = 1) => (
@@ -51,46 +51,43 @@ export default function Settings() {
   );
   return (
     <>
-      <PageHeader title="Settings" sub="The rules engine always works. Models are optional." />
+      <PageHeader title="Settings" />
       <form onSubmit={save} className="settings">
         {providers.error && <Problem message={providers.error} retry={providers.reload} />}
         <Panel title="Privacy">
           <div className={`flow ${sends ? "warn" : ""}`}>
             {sends ? <ShieldAlert size={18} aria-hidden /> : <ShieldCheck size={18} aria-hidden />}
             <div>
-              <strong>{sends ? "Some incident text may be sent to Anthropic" : "Nothing leaves this machine"}</strong>
-              <p className="muted">{sends
-                ? "When an analysis is routed to the cloud, redacted evidence excerpts and runbook step text are sent. Redaction is pattern based and can miss things."
-                : "Logs, runbooks and reports are analysed and stored locally."}</p>
+              <strong>{sends ? "Redacted evidence and runbook steps may be sent to Anthropic" : "Nothing leaves this machine"}</strong>
+              {sends && <p className="muted">Redaction can miss things.</p>}
             </div>
           </div>
           <div className="stack below">
-            {toggle("local_only", "Local only", "Blocks cloud analysis, whatever is set below.")}
+            {toggle("local_only", "Local only")}
           </div>
         </Panel>
         <Panel title="Local model" note={providers.data && `Retrieval embeddings: ${providers.data.embedder}`}>
           <div className="stack">
             <Provider providers={providers.data} cloud={false} />
-            {toggle("use_local_model", "Use the local model", "Ask Ollama to review the ranked hypotheses.")}
+            {toggle("use_local_model", "Use the local model")}
             <div className="grid two">{numeric("max_local_prompt_chars", "Largest prompt for the local model", 2000, 200000, 1000)}</div>
           </div>
         </Panel>
-        <Panel title="Cloud model" note="Off by default">
+        <Panel title="Cloud model">
           <div className="stack">
             <Provider providers={providers.data} cloud />
-            {toggle("allow_cloud", "Allow cloud analysis", policy.local_only ? "Turn off Local only to change this." : "Sends redacted evidence excerpts and runbook step text to Anthropic.", policy.local_only)}
+            {toggle("allow_cloud", "Allow cloud analysis", policy.local_only)}
             <div className="grid two">
               {numeric("complexity_services", "Prefer cloud from this many services", 2, 50)}
               {numeric("ambiguity_margin", "Prefer cloud below this hypothesis margin", 0, 10, 0.1)}
             </div>
-            <p className="muted">The API key is read from the server environment and is never shown or stored here.</p>
           </div>
         </Panel>
         <div className="save-bar">
           <button className="btn primary">Save settings</button>
           {dirty && <span className="muted" role="status">Unsaved changes</span>}
         </div>
-        <Panel title="Preferences" note="Applies at once, in this browser">
+        <Panel title="Preferences">
           <label className="inline">Theme
             <select value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
               <option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option>

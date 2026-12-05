@@ -6,7 +6,7 @@ test("every scene is a labelled image with something in motion", () => {
   for (const scene of ["topology", "quiet", "archive", "broken"] as Scene[]) {
     const html = renderToStaticMarkup(<Illustration scene={scene} />);
     expect(html).toMatch(/<svg[^>]*role="img"[^>]*aria-label="[^"]{10,}"/);
-    expect(html).toMatch(/class="(packet|bob|ping)/);
+    expect(html).toMatch(/class="(packet|bob)/);
     expect(html).not.toContain("NaN");
   }
 });

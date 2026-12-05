@@ -39,7 +39,7 @@ function Remediation({ run, steps }: { run: string; steps: Step[] }) {
     localStorage.setItem(key, JSON.stringify(next));
   };
   if (!steps.length)
-    return <Empty title="No remediation steps offered">SENTINEL only lists steps it can quote from an applicable runbook. Add a runbook for this failure and run the investigation again.</Empty>;
+    return <Empty title="No remediation steps offered" />;
   const ticked = steps.filter((s) => done.includes(s.step_id)).length;
   return (
     <>
@@ -178,14 +178,14 @@ export default function Investigation() {
             ) : <p className="lead">{r.summary} Review the competing explanations and the missing evidence below.</p>}
           </Panel>
 
-          <Panel id="evidence" title="Supporting evidence" note="Each line links to its source">
+          <Panel id="evidence" title="Supporting evidence">
             {evidence.length ? <EvidenceList run={id} items={evidence} report={r} />
               : <p className="muted">No log line directly evidenced a known failure.</p>}
           </Panel>
         </div>
 
         <aside className="stack rail">
-          <Panel id="remediation" title="Next actions" note="Quoted from runbooks. Nothing is executed.">
+          <Panel id="remediation" title="Next actions">
             <Remediation key={id} run={id} steps={r.remediation_checklist} />
           </Panel>
         </aside>
@@ -194,7 +194,7 @@ export default function Investigation() {
           <Panel id="timeline" title="Signal trace" note={`${r.timeline.length} event groups`}><SignalTrace report={r} onOpen={open} /></Panel>
 
           <div className="grid two">
-            <Panel id="services" title="Service relationships" note="Arrows point at the referenced service"><ServiceMap report={r} /></Panel>
+            <Panel id="services" title="Service relationships"><ServiceMap report={r} /></Panel>
             <div className="stack">
               <Panel title={cause ? "Alternative hypotheses" : "Competing explanations"}>
                 {r.alternative_hypotheses.length ? r.alternative_hypotheses.map((h) => (
@@ -211,7 +211,7 @@ export default function Investigation() {
             </div>
           </div>
 
-          <Panel id="events" title="Critical events" note="Grouped; every occurrence is preserved">
+          <Panel id="events" title="Critical events">
             {r.detected_anomalies.map((a) => (
               <details key={a.group_id} className="anomaly">
                 <summary>

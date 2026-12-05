@@ -44,11 +44,11 @@ export default function Overview() {
 
   return (
     <>
-      <PageHeader title="Overview" sub="What needs attention across your investigations.">
+      <PageHeader title="Overview">
         <Link to="/incidents?new=1" className="btn primary"><Plus size={16} aria-hidden />New investigation</Link>
       </PageHeader>
       {!rows.length ? (
-        <Panel title="Start with a sample incident" note="Synthetic data, processed live by the engine">
+        <Panel title="Start with a sample incident" note="Synthetic data">
           <figure className="scene"><Illustration scene="topology" /></figure>
           <Samples />
         </Panel>
@@ -70,11 +70,10 @@ export default function Overview() {
 
           <figure className="scene panel">
             <Illustration scene="topology" />
-            <figcaption className="muted">Logs are correlated, matched to your runbooks and verified before a report is shown.</figcaption>
           </figure>
 
           <Panel title="Priority queue" note={<Link to="/incidents">All incidents</Link>}>
-            {active.length ? <IncidentTable rows={active} limit={6} /> : <Empty title="Nothing open" art={<Illustration scene="quiet" decorative />}>Resolved investigations stay in Incidents.</Empty>}
+            {active.length ? <IncidentTable rows={active} limit={6} /> : <Empty title="Nothing open" art={<Illustration scene="quiet" decorative />} />}
           </Panel>
 
           <div className="grid three">
