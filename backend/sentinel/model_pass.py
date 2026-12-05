@@ -103,6 +103,7 @@ def _apply(draft: Draft, case: Case, top: Candidate | None, decision: Decision) 
         decision.limitations.append("The model chose a hypothesis below the evidence threshold; it was ignored.")
         return
     if picked is not top:
-        decision.steps, _ = case.find_steps(picked)
+        decision.steps, excluded = case.find_steps(picked)
+        decision.limitations += [note for note in excluded if note not in decision.limitations]
         decision.limitations.append("The model preferred a different hypothesis than the rules ranking.")
     decision.chosen, decision.explanation, decision.source = picked, draft.explanation, "model"
