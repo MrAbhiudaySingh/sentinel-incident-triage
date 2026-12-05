@@ -13,9 +13,12 @@ from .logs.pipeline import Group
 from .logs.signatures import CHANGE, SYMPTOM, Failure, match_failure
 from .schemas import Category, LogLevel
 
-MIN_SCORE = 4.0
+MIN_SCORE = 4.0  # below this a hypothesis is not supported well enough to be reported as the cause
+CONTRADICTION_MARGIN = 0.25  # unrelated causes scoring closer than this cannot be told apart
+NO_COMPETITOR_MARGIN = 9.0  # the lead recorded when there is nothing to compare against
 MAX_LINKED_SERVICES = 100
 SIGNAL = {Category.CRITICAL, Category.ERROR, Category.WARNING}
+FAILING_LEVELS = (LogLevel.ERROR, LogLevel.CRITICAL)
 _SEVERITY = {LogLevel.CRITICAL: 1.0, LogLevel.ERROR: 0.7, LogLevel.WARNING: 0.35}
 
 
@@ -42,6 +45,26 @@ class Correlation:
     relations: list[Relation]
     changes: list[Group]
     signal: list[Group]
+
+
+@dataclass
+class Ranking:
+    top: Candidate | None  # the best hypothesis, if any is supported well enough
+    margin: float  # how far it leads the next one
+    contradiction: bool  # a second, unrelated cause explains the evidence about as well
+
+
+def rank(correlation: Correlation) -> Ranking:
+    viable = [c for c in correlation.candidates if c.score >= MIN_SCORE]
+    if not viable:
+        return Ranking(None, 0.0, False)
+    top = viable[0]
+    margin = round(top.score - correlation.candidates[1].score, 2) if len(correlation.candidates) > 1         else NO_COMPETITOR_MARGIN
+    if len(viable) == 1:
+        return Ranking(top, margin, False)
+    here, there = top.group.service, viable[1].group.service
+    linked = here == there or there in downstream_of(here, correlation.relations)         or here in downstream_of(there, correlation.relations)
+    return Ranking(top, margin, not linked and margin < CONTRADICTION_MARGIN)
 
 
 def _seconds(stamp: str | None) -> float | None:
@@ -94,7 +117,7 @@ def correlate(groups: list[Group]) -> Correlation:
                (g.category == Category.WARNING and CHANGE.search(g.text))]
     times = [t for g in signal if (t := _seconds(g.first_seen)) is not None]
     start, span = (min(times), max(times) - min(times)) if times else (0.0, 0.0)
-    erroring = {g.service for g in signal if g.level in (LogLevel.ERROR, LogLevel.CRITICAL)}
+    erroring = {g.service for g in signal if g.level in FAILING_LEVELS}
 
     causes: dict[str, set[str]] = defaultdict(set)
     for group in signal:

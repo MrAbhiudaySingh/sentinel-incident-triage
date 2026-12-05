@@ -7,13 +7,12 @@ from pathlib import Path
 
 from .analysis import Result, investigate
 from .config import get_settings
+from .correlation import SIGNAL
 from .ingest import read_folder
 from .logs.parser import parse_log
 from .retrieval.index import Embedder, make_embedder
 from .retrieval.markdown import make_document
 from .schemas import Category, IncidentReport, ItemStatus
-
-SIGNAL = {Category.CRITICAL, Category.ERROR, Category.WARNING}
 
 
 def run_scenario(folder: Path, embedder: Embedder) -> tuple[Result, dict, dict[str, str]]:
