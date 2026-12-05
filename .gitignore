@@ -15,6 +15,13 @@ build/
 *.db-*
 data/
 models/
+*.safetensors
+*.onnx
+*.gguf
+*.pt
+*.bin
+htmlcov/
+.ruff_cache/
 *.log.tmp
 # synthetic benchmark logs are source fixtures
 !benchmarks/scenarios/**/*.log

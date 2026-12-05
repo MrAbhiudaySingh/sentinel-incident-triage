@@ -63,13 +63,44 @@ npm --prefix frontend run build
 
 Open http://127.0.0.1:8000. On the Overview page, run a bundled sample, or start a new investigation with your own `.log`, `.txt`, `.json`, `.jsonl` or `.ndjson` files and `.md` runbooks.
 
-On Linux or macOS use `.venv/bin/python` instead.
+On Linux or macOS use `.venv/bin/python` instead (not tried). Use `--port 9000` to serve on another port.
+
+### Local-only operation
+
+This is the default. Cloud analysis is off, the server listens on `127.0.0.1` only, the interface loads no external assets, and analysing the bundled samples made no outbound network connection in testing. The Ollama address must be `localhost`, `127.0.0.1` or `::1`, and proxy variables are ignored for it, because the local model receives unredacted text. Package installation and the optional model download need the internet.
 
 ### Optional extras
 
-* **Semantic embeddings.** Install `-e "./backend[semantic]"`, then start once with `$env:SENTINEL_EMBEDDER="st"` to download `all-MiniLM-L6-v2` (about 90 MB) from Hugging Face. Without it, a deterministic hashing embedder is used.
-* **Local model.** Run [Ollama](https://ollama.com) with `llama3.1:8b`.
-* **Cloud model.** Install `-e "./backend[cloud]"`, set `ANTHROPIC_API_KEY` in the shell, and allow cloud analysis in Settings. It is off by default and costs money. Data is redacted before it is sent. The Anthropic request enables server-side refusal fallbacks, so a declined request may be answered by a fallback model.
+**Semantic embeddings.** The first start with `st` downloads `all-MiniLM-L6-v2` (about 90 MB) from Hugging Face. Later starts find it on disk. Without it, a deterministic hashing embedder is used.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e "./backend[semantic]"
+```
+
+```powershell
+$env:SENTINEL_EMBEDDER="st"; .\.venv\Scripts\python.exe -m sentinel
+```
+
+**Local model (Ollama).** Install [Ollama](https://ollama.com), pull the model and keep Ollama running.
+
+```powershell
+ollama pull llama3.1:8b
+```
+
+**Cloud model (Anthropic).** This costs money. Install the extra, set `ANTHROPIC_API_KEY` in the shell that starts SENTINEL, then in Settings turn off "local only" and allow cloud analysis.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e "./backend[cloud]"
+```
+
+**Neither model integration has been run against a live model.** Both are tested only against fakes and mocked transports, so treat them as unproven. "Credentials configured (not verified)" in Settings means only that a credential variable exists.
+
+How a model is used and what happens when it fails:
+
+* Only the root cause step uses a model. If both are allowed, routing picks which goes first and the other is the fallback.
+* A timeout, error, invalid output or ungrounded answer moves to the next provider, then to the rules result. The report records which provider was used and why.
+* Prompts to the cloud pass through pattern-based redaction (credentials, tokens, keys, email and IP addresses, card-like numbers). Service names, host names and other free text are sent as they are, and a pattern can miss a secret. Do not enable cloud analysis for data that must not leave the machine.
+* The Anthropic request enables server-side refusal fallbacks, so a declined request may be answered by a different model chosen by Anthropic.
 
 Configuration variables are listed in [.env.example](.env.example).
 
@@ -89,9 +120,25 @@ Run the benchmark from the `backend` folder:
 ..\.venv\Scripts\python.exe -m sentinel.benchmark --embedder hash
 ```
 
+### Benchmark method
+
+[`scripts/generate_scenarios.py`](scripts/generate_scenarios.py) writes 7 incidents (about 3,400 log lines): six with a known cause and one with symptoms only. Each has labelled log lines, an expected service and cause, an expected runbook and unrelated distractor runbooks. [`benchmark.py`](backend/sentinel/benchmark.py) runs the rules engine with no model and computes:
+
+| Metric | Definition |
+|---|---|
+| Root cause accuracy | Share of scenarios where both service and cause type match, or the report is correctly inconclusive |
+| Runbook selection accuracy | Share of scenarios whose cited runbooks are exactly the expected one (or none) |
+| Critical event precision / recall | Records classed critical, error or warning against lines labelled as incident, averaged per scenario |
+| Noise rejection rate | Share of lines labelled as noise that were not classed as signal |
+| Citation correctness | Share of remediation steps marked verified whose passage appears at the cited lines in the file |
+| Unsupported remediation rate | Share of steps with a command or passage that is not in the cited lines |
+| Schema validity | Share of reports that pass strict re-validation from JSON |
+| Determinism | Share of scenarios giving identical JSON on a second run in the same process |
+| Mean latency | Wall time to read, parse and investigate one scenario once |
+
 ### Measured results
 
-7 synthetic scenarios, measured on one Windows 11 laptop. Raw output is in [benchmarks/](benchmarks/).
+One run per embedder on one Windows 11 laptop. Raw output is in [benchmarks/](benchmarks/). Latency varies by machine and run: a later run on the same laptop gave 13 ms and 307 ms, with the other metrics unchanged.
 
 | Metric | Hashing embedder | MiniLM embedder |
 |---|---|---|
@@ -104,9 +151,11 @@ Run the benchmark from the `backend` folder:
 | Schema validity / determinism | 1.000 / 1.000 | 1.000 / 1.000 |
 | Mean latency | 20 ms | 181 ms |
 
-**Read these with caution.** The scenarios were written alongside the engine, so they show that it behaves as designed, not how well it generalises to real incidents. No model was involved in these runs.
+**Read these with caution.** The scenarios were written by the same author, alongside the engine, and were used while tuning it. There is no held-out set. The scores show that it behaves as designed on these cases, not how well it generalises to real incidents. Seven scenarios are too few for any statistical claim, and both embedders scoring the same means these cases do not tell them apart. No model was involved.
 
-Automated tests: 66 backend tests (92% line coverage) and 7 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation and hostile input sizes.
+These latencies exclude the model availability check. In the app, with "use the local model" on (the default) and Ollama not running, each analysis waited about 2 seconds for that check on the test laptop. Turning the setting off brought one sample from 2.14 s to 0.09 s.
+
+Automated tests: 71 backend tests (92% line coverage) and 7 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation and hostile input sizes.
 
 ## Assumptions
 

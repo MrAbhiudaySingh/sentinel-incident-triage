@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from sentinel.api import create_app
+from sentinel.config import Settings, allow_port
 from sentinel.ingest import safe_name
 from sentinel.retrieval.index import HashEmbedder
 from sentinel.service import Service
@@ -110,3 +111,14 @@ def test_rate_limit(settings):
 def test_unknown_paths_do_not_leak_files(client):
     assert client.get("/api/nothing").status_code == 404
     assert client.get("/..%2F..%2Fpyproject.toml").status_code == 404
+
+
+def test_ui_origin_is_allowed_on_a_custom_port(tmp_path):
+    settings = Settings(db_path=tmp_path / "p.db", embedder="hash")
+    allow_port(settings, 9123)
+    client = TestClient(create_app(settings))
+    for host in ("127.0.0.1", "localhost"):
+        response = client.post("/api/scenarios/nope/investigate", headers={"Origin": f"http://{host}:9123"})
+        assert response.status_code == 404  # passed the origin check
+    foreign = {"Origin": "http://evil.example:9123"}
+    assert client.post("/api/scenarios/nope/investigate", headers=foreign).status_code == 403

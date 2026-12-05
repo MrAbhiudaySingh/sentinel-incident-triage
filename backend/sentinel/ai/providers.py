@@ -5,6 +5,7 @@ import os
 import time
 from dataclasses import dataclass
 from typing import Protocol
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -47,16 +48,23 @@ def _load(text: str) -> dict:
     return data
 
 
+NOT_LOCAL = "SENTINEL_OLLAMA_URL must point at this computer"
+
+
 class OllamaProvider:
     name, is_cloud = "ollama", False
 
     def __init__(self, settings: Settings, client: httpx.Client | None = None):
         self.model = settings.ollama_model
         self._retries = settings.model_retries
+        # prompts reach this provider unredacted, so it must never leave the machine, not even through a proxy
+        self._loopback = urlsplit(settings.ollama_url).hostname in ("localhost", "127.0.0.1", "::1")
         self._client = client or httpx.Client(base_url=settings.ollama_url, timeout=settings.model_timeout_s,
-                                              follow_redirects=False)
+                                              follow_redirects=False, trust_env=False)
 
     def health(self) -> tuple[bool, str]:
+        if not self._loopback:
+            return False, NOT_LOCAL
         try:
             response = self._client.get("/api/tags", timeout=2.0)
             response.raise_for_status()
@@ -68,6 +76,8 @@ class OllamaProvider:
         return True, "ready"
 
     def complete_json(self, system: str, prompt: str, schema: dict) -> Completion:
+        if not self._loopback:
+            raise ProviderError("unavailable", NOT_LOCAL)
         body = {"model": self.model, "stream": False, "format": schema,
                 "options": {"temperature": 0, "seed": 7},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}

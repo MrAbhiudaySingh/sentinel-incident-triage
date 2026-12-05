@@ -11,6 +11,7 @@ from sentinel.ai.providers import AnthropicProvider, Completion, OllamaProvider,
 from sentinel.ai.redact import redact
 from sentinel.ai.router import AiPolicy, Complexity, route
 from sentinel.analysis import investigate
+from sentinel.config import Settings
 from sentinel.retrieval.index import HashEmbedder
 
 
@@ -151,3 +152,20 @@ def test_anthropic_refusal_and_connection_errors(settings):
         with pytest.raises(ProviderError) as error:
             AnthropicProvider(settings, client).complete_json("s", "p", {"type": "object", "properties": {}})
         assert error.value.kind == kind
+
+
+@pytest.mark.parametrize("url", ["http://models.example.com:11434", "http://10.0.0.5:11434", "http://127.0.0.1.example.com"])
+def test_local_model_must_be_on_this_machine(url):
+    contacted = []
+    transport = httpx.MockTransport(lambda r: contacted.append(r) or httpx.Response(200))
+    client = httpx.Client(base_url=url, transport=transport)
+    provider = OllamaProvider(Settings(ollama_url=url), client)
+    assert provider.health() == (False, "SENTINEL_OLLAMA_URL must point at this computer")
+    with pytest.raises(ProviderError):
+        provider.complete_json("s", "p", {})
+    assert not contacted
+
+
+def test_local_model_traffic_ignores_proxy_variables(monkeypatch):
+    monkeypatch.setenv("HTTP_PROXY", "http://203.0.113.9:3128")
+    assert not OllamaProvider(Settings())._client._mounts
