@@ -423,8 +423,11 @@ mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; pad
 .palette[open] { animation: unfold .22s cubic-bezier(.2,.9,.3,1.2); }
 @keyframes unfold { from { transform: translateY(-14px) scale(.96); } }
 
-/* theme switch: painted frame by frame in theme.ts */
-.ink { position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; object-fit: cover; pointer-events: none; }
+/* theme switch: theme.ts morphs the ink outline over the new theme; everything else holds still meanwhile */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { clip-path: polygon(0 0, 0 0, 0 0); }
+::view-transition { pointer-events: none; }
+.switching *, .switching *::before, .switching *::after { animation-play-state: paused !important; transition: none !important; }
 
 @media (max-width: 1180px) {
   .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "finding" "rail" "detail"; grid-template-rows: none; }
