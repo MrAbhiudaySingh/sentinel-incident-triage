@@ -11,7 +11,12 @@
   sideways overflow; main interactions driven at 1360 px light and 375 px dark.
 * Benchmark on 7 synthetic scenarios: see the README.
 
+* Vercel entrypoint: rehearsed in a Linux Python 3.14 container with the pinned versions and only the files that would be
+  uploaded (about 205 MB installed). Samples, upload, exact citations, refusals and a near-limit upload were exercised.
+
 ## Not checked
+
+* A real Vercel build or deployment, including whether results survive between requests there.
 
 * The redesigned interface with a screen reader, in Firefox or Safari, or on a physical phone; file upload since the redesign.
 * Frontend lint (none is configured). Python lint and type checks are not configured either: run ad hoc, ruff and

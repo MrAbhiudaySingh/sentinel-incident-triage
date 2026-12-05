@@ -69,7 +69,9 @@ function FilePicker({ label, hint, accept, files, onChange }: {
 
 function NewInvestigation() {
   const collections = useLoad<Collection[]>("/collections");
-  const demo = useLoad<Analytics>("/analytics").data?.public_demo;
+  const server = useLoad<Analytics>("/analytics").data;
+  const demo = server?.public_demo, limits = demo ? server?.upload_limits : undefined;
+  const mb = (bytes: number) => Math.floor(bytes / 1024 / 1024);
   const [logs, setLogs] = useState<File[]>([]);
   const [books, setBooks] = useState<File[]>([]);
   const [picked, setPicked] = useState<string[]>([]);
@@ -82,6 +84,9 @@ function NewInvestigation() {
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!logs.length) return setError("Add at least one log file.");
+    // the request also carries form framing, so leave it some room
+    if (limits && [...logs, ...books].reduce((sum, f) => sum + f.size, 0) > limits.request_bytes - 65_536)
+      return setError(`These files are too large together. This demo accepts ${mb(limits.request_bytes)} MB per upload.`);
     const form = new FormData();
     logs.forEach((f) => form.append("logs", f));
     books.forEach((f) => form.append("runbooks", f));
@@ -101,7 +106,7 @@ function NewInvestigation() {
   };
 
   return (
-    <Panel title="New investigation" note="Up to 20 files, 5 MB each">
+    <Panel title="New investigation" note={limits ? `Up to ${limits.files} files, ${mb(limits.request_bytes)} MB in total` : "Up to 20 files, 5 MB each"}>
       <form onSubmit={submit} className="stack">
         {demo && <p className="muted">Public demo: upload only synthetic or non-sensitive files. Your workspace is deleted after an hour without use.</p>}
         <div className="grid two">

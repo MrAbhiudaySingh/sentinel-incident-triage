@@ -1,0 +1,25 @@
+# What `vercel deploy` uploads from this folder: only what the build needs.
+/*
+!/app.py
+!/vercel.json
+!/requirements.txt
+!/.python-version
+!/backend
+!/benchmarks
+!/frontend
+/backend/*
+!/backend/sentinel
+/benchmarks/*
+!/benchmarks/scenarios
+/frontend/*
+!/frontend/index.html
+!/frontend/package.json
+!/frontend/package-lock.json
+!/frontend/tsconfig.json
+!/frontend/vite.config.ts
+!/frontend/public
+!/frontend/src
+__pycache__/
+*.py[cod]
+.env*
+*.db

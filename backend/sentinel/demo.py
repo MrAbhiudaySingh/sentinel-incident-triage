@@ -10,12 +10,18 @@ import secrets
 import sqlite3
 import time
 from contextlib import closing, suppress
+from contextvars import ContextVar
 from pathlib import Path
 
 from .config import Settings
 from .storage import SCHEMA
 
 COOKIE = "sentinel_workspace"
+SAVED = "sentinel_saved"  # set once this browser has something stored
+LOST = "Demo storage is temporary, and the server that answered does not have your earlier results. " \
+       "Reload the page, or run the investigation again."
+# true while serving a browser that stored something this instance does not have
+lost: ContextVar[bool] = ContextVar("sentinel_lost", default=False)
 TOKEN = re.compile(r"[A-Za-z0-9_-]{32}")
 
 

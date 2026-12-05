@@ -64,6 +64,8 @@ export interface Facets {
 }
 export interface Analytics {
   public_demo?: boolean;
+  workspace_reset?: boolean;
+  upload_limits?: { files: number; file_bytes: number; request_bytes: number };
   investigations: number; active: number; runbooks: number; median_duration_ms: number;
   severity: Record<string, number>; outcome: Record<string, number>; verification: Record<string, number>;
   root_categories: Record<string, number>; workflow: Record<string, number>;
@@ -87,6 +89,8 @@ function message(status: number, body: unknown): string {
   const detail = (body as { detail?: unknown } | null)?.detail;
   if (typeof detail === "string") return detail;
   if (Array.isArray(detail)) return detail.map((d) => `${d.loc?.at(-1)}: ${d.msg}`).join(". ");
+  // a hosting platform can refuse a body before the app sees it, with a reply that carries no detail
+  if (status === 413) return "The upload is too large for this server.";
   return `The request failed (${status}).`;
 }
 

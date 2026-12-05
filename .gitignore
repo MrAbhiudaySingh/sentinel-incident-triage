@@ -25,3 +25,4 @@ htmlcov/
 *.log.tmp
 # synthetic benchmark logs are source fixtures
 !benchmarks/scenarios/**/*.log
+.vercel/

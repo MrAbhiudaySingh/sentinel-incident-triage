@@ -16,7 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import __version__
 from .ai.router import AiPolicy
 from .config import Settings, get_settings
-from .demo import COOKIE, NoRoom, Workspaces
+from .demo import COOKIE, LOST, SAVED, NoRoom, Workspaces, lost
 from .ingest import LOG_EXTENSIONS, RUNBOOK_EXTENSIONS, IngestError, decode
 from .schemas import IncidentReport
 from .service import Service
@@ -35,6 +35,16 @@ HEADERS = {
 }
 # requests that parse, index or analyse uploaded text
 HEAVY = ("/api/investigations", "/api/runbooks", "/api/scenarios/")
+
+
+def shorten(page: dict) -> dict:
+    """Hosting platforms cap response bodies (Vercel at 4.5 MB), and one long trace can pass that."""
+    longest = max(1_000, 1_000_000 // max(len(page["records"]), 1))  # three text fields: about 3 MB at most
+    for row in page["records"]:
+        for key in ("message", "raw", "stack"):
+            if row[key] and len(row[key]) > longest:
+                row[key] = row[key][:longest] + " … [shortened in this demo]"
+    return page
 
 
 class WorkflowUpdate(BaseModel):
@@ -110,6 +120,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
             if full:
                 return refuse(507, "This demo workspace is full. Delete an investigation or runbook first.")
             workspace.set(database)
+            lost.set(SAVED in request.cookies and database == workspaces.empty)
         try:
             response = await call_next(request)
         except Exception as error:
@@ -122,8 +133,11 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
         if path.startswith("/api"):
             response.headers["Cache-Control"] = "no-store"
         if token:
-            response.set_cookie(COOKIE, token, max_age=settings.workspace_ttl_s, httponly=True, samesite="lax",
-                                secure=request.headers.get("x-forwarded-proto", request.url.scheme) == "https")
+            cookie = dict(max_age=settings.workspace_ttl_s, httponly=True, samesite="lax",
+                          secure=request.headers.get("x-forwarded-proto", request.url.scheme) == "https")
+            response.set_cookie(COOKIE, token, **cookie)
+            if workspaces.size(token) or SAVED in request.cookies:
+                response.set_cookie(SAVED, "1", **cookie)
         return response
 
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[h.strip() for h in settings.allowed_hosts.split(",")])
@@ -154,7 +168,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
 
     def found(value, what: str):
         if value is None or value is False:
-            raise HTTPException(404, f"{what} was not found.")
+            raise HTTPException(404, f"{what} was not found." + (f" {LOST}" if lost.get() else ""))
         return value
 
     @app.get("/api/health")
@@ -291,8 +305,9 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
              offset: Annotated[int, Query(ge=0)] = 0,
              limit: Annotated[int, Query(ge=1, le=500)] = 100):
         found(store.investigation(run_id), "Investigation")
-        return store.search_logs(run_id, query=q, levels=level, service=service_name, category=category, group=group,
+        page = store.search_logs(run_id, query=q, levels=level, service=service_name, category=category, group=group,
                                  record=record, start=start, end=end, offset=offset, limit=limit)
+        return shorten(page) if demo else page
 
     @app.get("/api/investigations/{run_id}/facets")
     def facets(run_id: str):
@@ -320,6 +335,9 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
             "runbooks": len(store.document_rows()),
             "recent_activity": store.activity(),
             "public_demo": demo,
+            "workspace_reset": lost.get(),
+            "upload_limits": {"files": settings.max_files, "file_bytes": settings.max_file_bytes,
+                              "request_bytes": settings.max_request_bytes},
         }
 
     @app.get("/{path:path}", include_in_schema=False)

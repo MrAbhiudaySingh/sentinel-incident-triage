@@ -116,6 +116,10 @@ docker build -t sentinel:demo .
 docker run --rm -p 8080:8080 sentinel:demo
 ```
 
+## Public demo on Vercel
+
+[`app.py`](app.py) and [`vercel.json`](vercel.json) serve the same application as one Vercel Python function. Uploads are limited to 4 MB, and storage is temporary and per instance, so results can disappear. It has been rehearsed locally and not yet run on Vercel. See [docs/VERCEL.md](docs/VERCEL.md).
+
 ## Test and benchmark
 
 ```powershell
@@ -167,7 +171,7 @@ One run per embedder on one Windows 11 laptop. Raw output is in [benchmarks/](be
 
 These latencies exclude the model availability check. In the app, with "use the local model" on (the default) and Ollama not running, each analysis waited about 2 seconds for that check on the test laptop. Turning the setting off brought one sample from 2.14 s to 0.09 s.
 
-Automated tests: 93 backend tests (93% line coverage) and 23 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation, hostile input sizes and the public demo's isolation, limits and cleanup.
+Automated tests: 101 backend tests (93% line coverage) and 24 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation, hostile input sizes and the public demo's isolation, limits and cleanup.
 
 ## Assumptions
 

@@ -35,6 +35,12 @@ test("a hosted demo does not claim that data stays on this machine", async () =>
   expect(screen.queryByText("Data stays on this machine")).toBeNull();
 });
 
+test("results missing from the answering server are announced", async () => {
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("/analytics") ? { ...analytics, public_demo: true, workspace_reset: true } : []), { status: 200 })));
+  mount();
+  expect((await screen.findByRole("alert")).textContent).toContain("Demo storage is temporary");
+});
+
 test("Ctrl+K opens the command palette", async () => {
   mount();
   fireEvent.keyDown(window, { key: "k", ctrlKey: true });

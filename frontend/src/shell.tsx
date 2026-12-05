@@ -6,7 +6,7 @@ import type { Analytics, Doc, Policy, Summary } from "./api";
 import { sortIncidents } from "./incidents";
 import { Drawer } from "./kit";
 import { setTheme } from "./theme";
-import { Badge, capital, day, useLoad } from "./ui";
+import { Badge, capital, day, useLoad, Problem } from "./ui";
 
 const NAV = [
   { path: "/", label: "Overview", short: "Overview", icon: LayoutDashboard, group: "Operate" },
@@ -170,7 +170,10 @@ export function Shell({ children }: { children: ReactNode }) {
               <Sun size={16} className="when-dark" /><Moon size={16} className="when-light" />
             </button>
           </div>
-          <main id="main" tabIndex={-1}>{children}</main>
+          <main id="main" tabIndex={-1}>
+            {analytics.data?.workspace_reset && <Problem message="Demo storage is temporary, and your earlier results are not on the server that answered. Reload, or run the investigation again." />}
+            {children}
+          </main>
         </div>
       </div>
       {palette && <Palette onClose={() => setPalette(false)} />}
