@@ -1,7 +1,7 @@
 import { Play } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api, Scenario } from "./api";
+import { api, Created, keepReturned, Scenario } from "./api";
 import { Analysing, Empty, Problem, Skeleton, useLoad, useToast } from "./ui";
 
 /** The built-in sample incidents, each investigated on request. */
@@ -15,9 +15,10 @@ export function Samples() {
   const run = async (name: string) => {
     setBusy(name);
     try {
-      const { id } = await api<{ id: string }>(`/scenarios/${name}/investigate`, { method: "POST" });
+      const created = await api<Created>(`/scenarios/${name}/investigate`, { method: "POST" });
+      keepReturned(created);
       toast("Investigation complete", "ok");
-      navigate(`/incidents/${id}`);
+      navigate(`/incidents/${created.id}`);
     } catch (e) {
       toast((e as Error).message, "error");
       setBusy("");

@@ -73,6 +73,10 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
             raise HTTPException(404, f"{what} was not found." + (f" {LOST}" if lost.get() else ""))
         return value
 
+    def created(run_id: str) -> dict:
+        """A hosted demo's next request may reach a server without this result, so send it back now."""
+        return {"id": run_id} | ({"investigation": store.investigation(run_id)} if demo else {})
+
     @app.get("/api/health")
     def health():
         return {"status": "ok", "version": __version__}
@@ -131,7 +135,11 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
 
     @app.post("/api/scenarios/{name}/investigate", status_code=201)
     async def run_scenario(name: str):
-        return {"id": found(await analyse(lambda: service.run_scenario(name)), "Sample incident")}
+        def work():
+            run_id = service.run_scenario(name)
+            return None if run_id is None else created(run_id)
+
+        return found(await analyse(work), "Sample incident")
 
     @app.post("/api/investigations", status_code=201)
     async def create_investigation(
@@ -146,8 +154,8 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
         dataset = name.strip() or ", ".join(n for n, _ in log_files)[:120]
 
         def work():
-            return {"id": service.investigate(log_files, list(dict.fromkeys(selected)), dataset,
-                                              documents, collection.strip())}
+            return created(service.investigate(log_files, list(dict.fromkeys(selected)), dataset,
+                                               documents, collection.strip()))
 
         try:
             return await analyse(work)

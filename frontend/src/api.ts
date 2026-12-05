@@ -56,6 +56,12 @@ export interface LogRow {
   record_id: string; file: string; line_start: number; line_end: number; ts: string | null; level: Level;
   service: string; message: string; raw: string; stack: string | null; group_id: string; category: string;
 }
+export interface Created { id: string; investigation?: Investigation }
+// a hosted demo returns the report with the new id, because the server asked next may not have it
+const returned = new Map<string, Investigation>(); // memory only: gone on reload, never written to the browser
+export const keepReturned = ({ id, investigation }: Created) => { if (investigation) returned.set(id, investigation); };
+export const returnedCopy = (id: string) => returned.get(id);
+export const dropReturned = (id: string) => returned.delete(id);
 export interface LogPage { total: number; offset: number; limit: number; records: LogRow[] }
 export interface Facets {
   levels: Record<string, number>; services: Record<string, number>; categories: Record<string, number>;

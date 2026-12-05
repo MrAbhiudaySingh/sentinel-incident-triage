@@ -37,7 +37,8 @@ SENTINEL keeps investigations, uploaded logs and runbooks in SQLite. On Vercel o
 
 * Each browser gets its own temporary database. It is deleted after an hour without use.
 * **A result can disappear.** If Vercel answers a later request from another or a new instance, that instance does not have it. This is likely after idle periods, redeploys and under parallel load. It cannot be prevented by configuration.
-* SENTINEL says so instead of showing an empty history: a notice appears, and a missing investigation's error explains why. Running the investigation again works.
+* SENTINEL says so instead of showing an empty history: a notice appears, and a missing investigation's error explains why. Running the investigation again may take more than one try.
+* The demo's analysis response carries the full report. If the next request cannot find it, the report page shows that copy and says so. The copy is held in the page's memory only, so a reload loses it. Logs, runbook sources, status changes and re-verification still need the stored result.
 * Rate and concurrency limits are also counted per instance.
 
 For reliable history, workspaces must move to a shared store (for example Redis with an expiry, Turso, or Postgres from the Vercel Marketplace). **None is built.**

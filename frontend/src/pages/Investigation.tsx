@@ -1,7 +1,7 @@
 import { BookOpen, Check, Download, FileSearch, MoreHorizontal, RefreshCw, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, Evidence, Investigation as Data, Report, Step, TimelineEntry, Workflow } from "../api";
+import { api, dropReturned, Evidence, Investigation as Data, Report, returnedCopy, Step, TimelineEntry, Workflow } from "../api";
 import { Composition, ServiceMap, SignalTrace } from "../charts";
 import { WORKFLOWS } from "../incidents";
 import { CodeBlock, Confirm, Drawer, Menu, Segmented, Tabs } from "../kit";
@@ -123,11 +123,13 @@ function CaseHeader({ data, actions, status }: { data: Data; actions: React.Reac
 
 export default function Investigation() {
   const { id = "" } = useParams();
-  const { data, error, reload } = useLoad<Data>(`/investigations/${encodeURIComponent(id)}`);
+  const { data: stored, error, reload } = useLoad<Data>(`/investigations/${encodeURIComponent(id)}`);
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const toast = useToast(), navigate = useNavigate();
-  if (error) return <Problem message={error} retry={reload} />;
+  const copy = error ? returnedCopy(id) : undefined;
+  const data = stored ?? copy;
+  if (error && !copy) return <Problem message={error} retry={reload} />;
   if (!data) return <Skeleton rows={10} />;
   const r = data.report, cause = r.probable_root_cause, noise = r.noise_statistics;
   const act = async (work: () => Promise<unknown>, success: string) => {
@@ -137,13 +139,13 @@ export default function Investigation() {
     setBusy(false);
   };
   const open = (e: TimelineEntry) => navigate(logLink(id, e.record_ids[0]));
-  const download = () => api(`/investigations/${id}/report.json`).then((report) => {
+  const download = () => (copy ? Promise.resolve(r) : api(`/investigations/${id}/report.json`)).then((report) => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
     Object.assign(document.createElement("a"), { href: url, download: `${r.incident_id}.json` }).click();
     URL.revokeObjectURL(url);
   }).catch((e: Error) => toast(e.message, "error"));
   const remove = () => api(`/investigations/${id}`, { method: "DELETE" })
-    .then(() => { toast("Investigation deleted", "ok"); navigate("/incidents"); }, (e: Error) => { setConfirming(false); toast(e.message, "error"); });
+    .then(() => { dropReturned(id); toast("Investigation deleted", "ok"); navigate("/incidents"); }, (e: Error) => { setConfirming(false); toast(e.message, "error"); });
   const byId = (ids: string[]) => r.supporting_evidence.filter((e) => ids.includes(e.evidence_id));
   const evidence = cause ? byId(cause.evidence_ids) : r.supporting_evidence;
 
@@ -161,17 +163,18 @@ export default function Investigation() {
 
   return (
     <>
+      {copy && <Problem message={`${error} This is the copy returned when the analysis ran. It is lost if you reload; logs, runbook sources, status changes and re-verification need the stored result.`} retry={reload} />}
       <CaseHeader data={data}
-        status={<div className="scroll-x"><Segmented label="Status" options={WORKFLOWS.map((w): [Workflow, string] => [w, capital(w)])} value={data.workflow} disabled={busy}
+        status={<div className="scroll-x"><Segmented label="Status" options={WORKFLOWS.map((w): [Workflow, string] => [w, capital(w)])} value={data.workflow} disabled={busy || !!copy}
           onChange={(workflow) => act(() => api(`/investigations/${id}`, { method: "PATCH", body: { workflow } }), "Status saved")} /></div>}
         actions={<>
           <Link className="btn" to={`/logs/${id}`}><FileSearch size={15} aria-hidden />Logs</Link>
-          <button className="btn" disabled={busy} onClick={() => act(() => api(`/investigations/${id}/verify`, { method: "POST" }), "Verification re-run")}>
+          <button className="btn" disabled={busy || !!copy} onClick={() => act(() => api(`/investigations/${id}/verify`, { method: "POST" }), "Verification re-run")}>
             <RefreshCw size={15} aria-hidden />Re-verify
           </button>
           <Menu label="More actions" items={[
             { label: "Download JSON report", icon: <Download size={15} />, onSelect: download },
-            { label: "Delete investigation", icon: <Trash2 size={15} />, danger: true, onSelect: () => setConfirming(true) },
+            { label: "Delete investigation", icon: <Trash2 size={15} />, danger: true, disabled: !!copy, onSelect: () => setConfirming(true) },
           ]}><MoreHorizontal size={16} aria-hidden /></Menu>
         </>} />
       {confirming && <Confirm title="Delete this investigation?" action="Delete permanently" onConfirm={remove} onClose={() => setConfirming(false)}>The report and its logs are removed. This cannot be undone.</Confirm>}

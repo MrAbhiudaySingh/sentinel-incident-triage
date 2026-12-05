@@ -1,7 +1,7 @@
 import { ArrowRight, Eye, FileSearch, FileText, MoreHorizontal, Plus, Upload, X } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Analytics, api, Collection, Investigation, Summary, upload, Workflow } from "../api";
+import { Analytics, api, Collection, Created, Investigation, keepReturned, Summary, upload, Workflow } from "../api";
 import { IncidentTable, SEVERITIES, WORKFLOWS } from "../incidents";
 import { Samples } from "../samples";
 import { CodeBlock, Drawer, Menu, MultiSelect, Segmented } from "../kit";
@@ -64,9 +64,10 @@ function NewInvestigation() {
     setError("");
     setProgress(0);
     try {
-      const { id } = await upload<{ id: string }>("/investigations", form, setProgress);
+      const created = await upload<Created>("/investigations", form, setProgress);
+      keepReturned(created);
       toast("Investigation complete", "ok");
-      navigate(`/incidents/${id}`);
+      navigate(`/incidents/${created.id}`);
     } catch (e) {
       setError((e as Error).message);
       setProgress(null);

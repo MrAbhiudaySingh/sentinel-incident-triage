@@ -118,7 +118,7 @@ docker run --rm -p 8080:8080 sentinel:demo
 
 ## Public demo on Vercel
 
-[`app.py`](app.py) and [`vercel.json`](vercel.json) serve the same application as one Vercel Python function. Uploads are limited to 4 MB, and storage is temporary and per instance, so results can disappear. A deployment is live at <https://sentinel-incident-triage.vercel.app>; saved results there often go missing between requests. See [docs/VERCEL.md](docs/VERCEL.md).
+[`app.py`](app.py) and [`vercel.json`](vercel.json) serve the same application as one Vercel Python function. Uploads are limited to 4 MB, and storage is temporary and per instance, so results can disappear. A deployment is live at <https://sentinel-incident-triage.vercel.app>; saved results there often go missing between requests. A new report still shows from the analysis response until the page is reloaded; its logs may not. See [docs/VERCEL.md](docs/VERCEL.md).
 
 ## Test and benchmark
 
@@ -181,7 +181,7 @@ One run per embedder on one Windows 11 laptop. Raw output is in [benchmarks/](be
 
 These latencies exclude the model availability check. In the app, with "use the local model" on (the default) and Ollama not running, each analysis waited about 2 seconds for that check on the test laptop. Turning the setting off brought one sample from 2.14 s to 0.09 s.
 
-Automated tests: 155 backend tests (95% line coverage) and 28 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation, hostile input sizes and the public demo's isolation, limits and cleanup.
+Automated tests: 157 backend tests (95% line coverage) and 29 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation, hostile input sizes and the public demo's isolation, limits and cleanup.
 
 ## Assumptions
 

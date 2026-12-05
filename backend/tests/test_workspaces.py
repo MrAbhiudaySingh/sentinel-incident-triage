@@ -139,3 +139,16 @@ def test_history_spread_over_servers_is_reported(demo):  # noqa: F811
     assert elsewhere.get("/api/analytics").json()["workspace_reset"] is True
     forged = visitor(demo, cookie=f"sentinel_workspace={token}; sentinel_saved=../../x")
     assert forged.get("/api/analytics").json()["workspace_reset"] is False
+
+
+def test_a_demo_returns_the_report_with_the_new_id(demo):  # noqa: F811
+    client = visitor(demo)
+    for response in (client.post("/api/investigations", files=[("logs", LOG)]),
+                     client.post("/api/scenarios/db-pool-exhaustion/investigate")):
+        body = response.json()
+        assert response.status_code == 201
+        assert body["investigation"] == client.get(f"/api/investigations/{body['id']}").json()
+
+
+def test_a_local_install_returns_only_the_id(client):
+    assert list(client.post("/api/investigations", files=[("logs", LOG)]).json()) == ["id"]

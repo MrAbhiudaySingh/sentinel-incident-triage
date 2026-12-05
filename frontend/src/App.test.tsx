@@ -144,3 +144,23 @@ test("a sample that cannot run reports why", async () => {
   fireEvent.click(await screen.findByRole("button", { name: /DNS failure/ }));
   expect(await screen.findByText("The demonstration is busy. Try again in a few seconds.")).toBeTruthy();
 });
+
+test("a new result still shows when the next server does not have it", async () => {
+  const report = { incident_id: "inc_9", incident_title: "Disk full", summary: "No space left.", severity: "low", status: "inconclusive",
+    probable_root_cause: null, confidence: { score: 0, level: "none", factors: [] }, affected_services: [], timeline: [], detected_anomalies: [],
+    supporting_evidence: [], alternative_hypotheses: [], remediation_checklist: [], citations: [], investigation_limitations: [],
+    verification_results: { status: "verified", checks: [] },
+    noise_statistics: { total_records: 1, noise_records: 0, info_records: 0, signal_records: 1, groups: 1 },
+    analysis: { provider: "rules", model: null, routing_reason: "rules" } };
+  const investigation = { id: "r9", title: "t", dataset: "d", created_at: "2026-01-01T00:00:00Z", workflow: "open", report, metrics: { duration_ms: 1, model_calls: [] } };
+  const sample = { name: "disk", title: "Disk sample", logs: 1, runbooks: 1 };
+  const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => init?.method === "POST" ? reply({ id: "r9", investigation }, 201)
+    : url.endsWith("/investigations/r9") ? reply({ detail: "Investigation was not found." }, 404)
+    : reply(url.endsWith("/analytics") ? analytics : url.endsWith("/scenarios") ? [sample] : [])));
+  mount("/incidents");
+  fireEvent.click(await screen.findByRole("button", { name: /Disk sample/ }));
+  expect(await screen.findByRole("heading", { level: 1, name: "Disk full" })).toBeTruthy();
+  expect(screen.getByRole("alert").textContent).toContain("copy returned when the analysis ran");
+  expect((screen.getByRole("button", { name: "Re-verify" }) as HTMLButtonElement).disabled).toBe(true);
+});
