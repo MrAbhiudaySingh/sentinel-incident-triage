@@ -11,6 +11,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SCHEMA_VERSION = "1.0"
 
+# where an engineer has got to with an investigation; not part of the report itself
+Workflow = Literal["open", "investigating", "mitigated", "resolved"]
+ACTIVE_WORKFLOWS: tuple[Workflow, ...] = ("open", "investigating")
+
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)

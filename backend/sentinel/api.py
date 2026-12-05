@@ -1,13 +1,10 @@
-"""HTTP layer: validation, limits and security headers. Business logic lives in `service`."""
+"""HTTP routes and upload handling. Request policy lives in `guard`, behaviour in `service`."""
 
-import logging
 import threading
-import time
-from collections import Counter, defaultdict, deque
-from typing import Annotated, Literal
-from urllib.parse import urlsplit
+from collections.abc import Callable
+from typing import Annotated, TypeVar
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict
 from starlette.concurrency import run_in_threadpool
@@ -15,41 +12,21 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
 from .ai.router import AiPolicy
+from .analytics import summarise
 from .config import Settings, get_settings
-from .demo import COOKIE, LOST, SAVED, NoRoom, Workspaces, lost
+from .demo import LOST, lost, shorten
+from .guard import install_guard
 from .ingest import LOG_EXTENSIONS, RUNBOOK_EXTENSIONS, IngestError, decode
-from .schemas import IncidentReport
+from .schemas import IncidentReport, Workflow
 from .service import Service
-from .storage import workspace
 
-log = logging.getLogger("sentinel.api")
-
-HEADERS = {
-    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
-                               "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
-    "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY",
-    "Referrer-Policy": "no-referrer",
-    "Cross-Origin-Opener-Policy": "same-origin",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-}
-# requests that parse, index or analyse uploaded text
-HEAVY = ("/api/investigations", "/api/runbooks", "/api/scenarios/")
-
-
-def shorten(page: dict) -> dict:
-    """Hosting platforms cap response bodies (Vercel at 4.5 MB), and one long trace can pass that."""
-    longest = max(1_000, 1_000_000 // max(len(page["records"]), 1))  # three text fields: about 3 MB at most
-    for row in page["records"]:
-        for key in ("message", "raw", "stack"):
-            if row[key] and len(row[key]) > longest:
-                row[key] = row[key][:longest] + " … [shortened in this demo]"
-    return page
+BUSY_RETRY_S = 10
+T = TypeVar("T")
 
 
 class WorkflowUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    workflow: Literal["open", "investigating", "mitigated", "resolved"]
+    workflow: Workflow
 
 
 def create_app(settings: Settings | None = None, service: Service | None = None) -> FastAPI:
@@ -58,88 +35,10 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
     store = service.store
     app = FastAPI(title="SENTINEL", version=__version__, docs_url=None, redoc_url=None,
                   openapi_url="/api/openapi.json")
-    origins = {o.strip() for o in settings.allowed_origins.split(",")}
-    hits: dict[tuple[str, str], deque] = defaultdict(deque)
     demo = settings.public_demo
-    workspaces = Workspaces(settings) if demo else None
     slots = threading.Semaphore(settings.max_concurrent_analyses) if demo else None
-    headers = HEADERS | ({"Strict-Transport-Security": "max-age=31536000"} if demo else {})
-
-    def client_of(request: Request) -> str:
-        # behind Cloud Run the peer is Google's proxy, which appends the real client as the last entry
-        forwarded = request.headers.get("x-forwarded-for") if demo else None
-        if forwarded:
-            return forwarded.rsplit(",", 1)[-1].strip()[:64]
-        return request.client.host if request.client else "?"
-
-    def within(kind: str, client: str, limit: int) -> bool:
-        moment = time.monotonic()
-        if len(hits) > 10_000:  # forget clients that have gone quiet
-            for key in [k for k, v in hits.items() if not v or moment - v[-1] > 60]:
-                del hits[key]
-        window = hits[kind, client]
-        while window and moment - window[0] > 60:
-            window.popleft()
-        if len(window) >= limit:
-            return False
-        window.append(moment)
-        return True
-
-    @app.middleware("http")
-    async def guard(request: Request, call_next):
-        def refuse(status: int, message: str):
-            return JSONResponse({"detail": message}, status, headers=headers)
-
-        path, method = request.url.path, request.method
-        heavy = demo and method == "POST" and path.startswith(HEAVY)
-        if path.startswith("/api"):
-            client = client_of(request)
-            if not within("any", client, settings.rate_limit_per_minute) or \
-                    (heavy and not within("heavy", client, settings.analyses_per_minute)):
-                return refuse(429, "Too many requests. Wait a minute and try again.")
-        if method not in ("GET", "HEAD", "OPTIONS"):
-            # blocks cross-site form posts; a hosted demo is reached on a host that is only known at run time
-            origin = request.headers.get("origin")
-            same = demo and origin and urlsplit(origin).netloc == request.headers.get("host")
-            if origin and origin not in origins and not same:
-                return refuse(403, "Cross-origin request refused.")
-            length = request.headers.get("content-length")
-            if request.headers.get("transfer-encoding") or (length and not length.isdigit()):
-                return refuse(411, "A Content-Length header is required.")
-            if int(length or 0) > settings.max_request_bytes:
-                return refuse(413, f"Upload is larger than {settings.max_request_bytes // 1024 // 1024} MB.")
-        token = None
-        if workspaces:
-            token = workspaces.token(request.cookies.get(COOKIE))
-            full = heavy and workspaces.size(token) >= settings.max_session_bytes
-            try:
-                # only uploads and analyses create one, so their stricter limit also bounds how fast they appear
-                database = workspaces.open(token, writing=heavy)
-            except NoRoom:
-                return refuse(503, "The demonstration is full right now. Try again in a few minutes.")
-            if full:
-                return refuse(507, "This demo workspace is full. Delete an investigation or runbook first.")
-            workspace.set(database)
-            lost.set(SAVED in request.cookies and database == workspaces.empty)
-        try:
-            response = await call_next(request)
-        except Exception as error:
-            if demo:  # exception messages can quote uploaded text, which stays out of hosted logs
-                log.error("unhandled %s on %s %s", type(error).__name__, method, path)
-            else:
-                log.exception("unhandled error on %s %s", method, path)
-            return refuse(500, "Something went wrong on the server. Check the server log.")
-        response.headers.update(headers)
-        if path.startswith("/api"):
-            response.headers["Cache-Control"] = "no-store"
-        if token:
-            cookie = dict(max_age=settings.workspace_ttl_s, httponly=True, samesite="lax",
-                          secure=request.headers.get("x-forwarded-proto", request.url.scheme) == "https")
-            response.set_cookie(COOKIE, token, **cookie)
-            if workspaces.size(token) or SAVED in request.cookies:
-                response.set_cookie(SAVED, "1", **cookie)
-        return response
-
+    install_guard(app, settings)
+    # added last so that it runs first: a foreign Host is refused before anything else looks at the request
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[h.strip() for h in settings.allowed_hosts.split(",")])
 
     async def read(files: list[UploadFile], extensions: tuple[str, ...]) -> list[tuple[str, str]]:
@@ -156,17 +55,19 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
             raise HTTPException(422, " ".join(errors))
         return result
 
-    async def analyse(work):
+    async def analyse(work: Callable[[], T]) -> T:
         """Run analysis off the event loop; a hosted demo takes only a few at once."""
         if slots and not slots.acquire(blocking=False):
-            raise HTTPException(503, "The demonstration is busy. Try again in a few seconds.", {"Retry-After": "10"})
+            raise HTTPException(503, "The demonstration is busy. Try again in a few seconds.",
+                                {"Retry-After": str(BUSY_RETRY_S)})
         try:
             return await run_in_threadpool(work)
         finally:
             if slots:
                 slots.release()
 
-    def found(value, what: str):
+    def found(value: T | None, what: str) -> T:
+        """The value, or a 404. `False` is what a delete or update returns when nothing matched."""
         if value is None or value is False:
             raise HTTPException(404, f"{what} was not found." + (f" {LOST}" if lost.get() else ""))
         return value
@@ -177,14 +78,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
 
     @app.get("/api/providers")
     def providers():
-        policy = store.policy()
-        rows = []
-        for provider in (service.local, service.cloud):
-            ok, detail = provider.health()
-            permitted = policy.use_local_model if not provider.is_cloud else policy.cloud_permitted
-            rows.append({"name": provider.name, "model": provider.model, "cloud": provider.is_cloud,
-                         "available": ok, "detail": detail, "permitted": permitted})
-        return {"providers": rows, "embedder": service.embedder.name}
+        return service.provider_status()
 
     @app.get("/api/settings")
     def read_settings() -> AiPolicy:
@@ -311,22 +205,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
 
     @app.get("/api/analytics")
     def analytics():
-        rows = store.investigations()
-        count = lambda key: dict(Counter(r[key] for r in rows if r[key]))  # noqa: E731
-        services = Counter(s for r in rows for s in r["services"])
-        totals = Counter()
-        for row in rows:
-            totals.update({k: row["noise"][k] for k in ("total_records", "noise_records", "signal_records")})
-        days = Counter(r["created_at"][:10] for r in rows)
-        return {
-            "investigations": len(rows),
-            "active": sum(r["workflow"] in ("open", "investigating") for r in rows),
-            "severity": count("severity"), "outcome": count("outcome"), "verification": count("verification"),
-            "root_categories": count("root_category"), "workflow": count("workflow"),
-            "services": [{"name": n, "incidents": c} for n, c in services.most_common(8)],
-            "activity_by_day": [{"day": d, "investigations": days[d]} for d in sorted(days)[-30:]],
-            "records": {k: totals.get(k, 0) for k in ("total_records", "noise_records", "signal_records")},
-            "median_duration_ms": sorted(r["duration_ms"] for r in rows)[len(rows) // 2] if rows else 0,
+        return summarise(store.investigations()) | {
             "runbooks": store.document_count(),
             "recent_activity": store.activity(),
             "public_demo": demo,

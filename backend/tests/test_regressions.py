@@ -2,6 +2,7 @@
 
 from types import SimpleNamespace
 
+from sentinel import guard
 from sentinel.ai.router import AiPolicy
 from sentinel.correlation import MIN_SCORE
 from sentinel.ingest import unique_names
@@ -65,3 +66,25 @@ def test_tampering_with_only_the_listed_copy_of_a_citation_is_reported(pool):
     results = {c.name: c.passed for c in checked.verification_results.checks}
     assert not results["citation_integrity"] and not results["remediation_provenance"]
     assert checked.verification_results.status != "verified"
+
+
+def test_rate_limit_window_refuses_then_recovers(monkeypatch):
+    now = [1_000.0]
+    monkeypatch.setattr(guard.time, "monotonic", lambda: now[0])
+    limiter = guard.RateLimiter()
+    assert [limiter.allow("any", "a", 2) for _ in range(3)] == [True, True, False]
+    assert limiter.allow("any", "b", 2) and limiter.allow("heavy", "a", 2)  # counted apart
+    now[0] += guard.WINDOW_S + 1
+    assert limiter.allow("any", "a", 2)
+
+
+def test_quiet_clients_are_forgotten_when_too_many_are_tracked(monkeypatch):
+    now = [1_000.0]
+    monkeypatch.setattr(guard.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(guard, "MAX_TRACKED", 3)
+    limiter = guard.RateLimiter()
+    for client in "abcd":
+        limiter.allow("any", client, 5)
+    now[0] += guard.WINDOW_S + 1
+    limiter.allow("any", "e", 5)
+    assert list(limiter._hits) == [("any", "e")]

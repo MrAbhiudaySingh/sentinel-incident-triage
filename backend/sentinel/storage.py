@@ -14,7 +14,7 @@ from .ai.router import AiPolicy
 from .analysis import Result
 from .logs.parser import Record
 from .retrieval.markdown import Document, title_of
-from .schemas import IncidentReport, LogLevel
+from .schemas import IncidentReport, LogLevel, Workflow
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS collections (id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL);
@@ -39,9 +39,6 @@ CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, at TEXT NOT NULL, k
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
-WORKFLOW = ("open", "investigating", "mitigated", "resolved")
-
-
 # set per request in the public demo, so each visitor reads and writes their own database
 workspace: ContextVar[Path | None] = ContextVar("sentinel_workspace", default=None)
 
@@ -55,10 +52,11 @@ def _like(term: str) -> str:
 
 
 class Store:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, fixed_policy: AiPolicy | None = None):
+        """`fixed_policy` replaces the stored AI settings, for deployments where visitors may not choose."""
         path.parent.mkdir(parents=True, exist_ok=True)
         self.path = path
-        self.fixed_policy: AiPolicy | None = None
+        self.fixed_policy = fixed_policy
         with self._connect() as db:
             db.executescript(SCHEMA)
 
@@ -208,7 +206,7 @@ class Store:
             db.execute("UPDATE investigations SET report = ?, verification = ? WHERE id = ?",
                        (report.model_dump_json(), report.verification_results.status.value, run_id))
 
-    def set_workflow(self, run_id: str, workflow: str) -> bool:
+    def set_workflow(self, run_id: str, workflow: Workflow) -> bool:
         with self._connect() as db:
             changed = db.execute("UPDATE investigations SET workflow = ? WHERE id = ?", (workflow, run_id)).rowcount
         if changed:

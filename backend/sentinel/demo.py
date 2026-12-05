@@ -25,6 +25,20 @@ lost: ContextVar[bool] = ContextVar("sentinel_lost", default=False)
 TOKEN = re.compile(r"[A-Za-z0-9_-]{32}")
 
 
+LOG_PAGE_CHARS = 1_000_000  # per text field of a page; three fields stay well under a 4.5 MB response
+MIN_FIELD_CHARS = 1_000
+
+
+def shorten(page: dict) -> dict:
+    """Hosting platforms cap response bodies (Vercel at 4.5 MB), and one long trace can pass that."""
+    longest = max(MIN_FIELD_CHARS, LOG_PAGE_CHARS // max(len(page["records"]), 1))
+    for row in page["records"]:
+        for key in ("message", "raw", "stack"):
+            if row[key] and len(row[key]) > longest:
+                row[key] = row[key][:longest] + " … [shortened in this demo]"
+    return page
+
+
 class NoRoom(Exception):
     pass
 

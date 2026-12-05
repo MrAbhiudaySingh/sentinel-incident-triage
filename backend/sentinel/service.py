@@ -15,15 +15,16 @@ from .storage import Store
 from .verification import verify
 
 
+def _demo_policy(settings: Settings) -> AiPolicy:
+    # no Ollama runs beside a hosted demo, and a visitor must not decide where others' data goes
+    return AiPolicy(use_local_model=False, local_only=not settings.cloud_enabled, allow_cloud=settings.cloud_enabled)
+
+
 class Service:
     def __init__(self, settings: Settings, embedder: Embedder | None = None,
                  local: Provider | None = None, cloud: Provider | None = None):
         self.settings = settings
-        self.store = Store(settings.db_path)
-        if settings.public_demo:
-            # no Ollama runs beside a hosted demo, and a visitor must not decide where others' data goes
-            self.store.fixed_policy = AiPolicy(use_local_model=False, local_only=not settings.cloud_enabled,
-                                               allow_cloud=settings.cloud_enabled)
+        self.store = Store(settings.db_path, _demo_policy(settings) if settings.public_demo else None)
         self._embedder = embedder
         self._embedder_lock = threading.Lock()
         self.local = local or OllamaProvider(settings)
@@ -35,6 +36,17 @@ class Service:
             if self._embedder is None:
                 self._embedder = make_embedder(self.settings.embedder, self.settings.embedding_model)
         return self._embedder
+
+    def provider_status(self) -> dict:
+        """Which model providers are reachable, and which the current policy lets analysis use."""
+        policy = self.store.policy()
+        rows = []
+        for provider in (self.local, self.cloud):
+            available, detail = provider.health()
+            permitted = policy.cloud_permitted if provider.is_cloud else policy.use_local_model
+            rows.append({"name": provider.name, "model": provider.model, "cloud": provider.is_cloud,
+                         "available": available, "detail": detail, "permitted": permitted})
+        return {"providers": rows, "embedder": self.embedder.name}
 
     def add_runbooks(self, collection: str, files: list[tuple[str, str]]) -> dict:
         collection_id = self.store.ensure_collection(collection)
@@ -66,10 +78,9 @@ class Service:
 
     def reverify(self, run_id: str):
         """Re-check a stored report against the runbooks as they are now."""
-        report = self.store.report(run_id)
-        if report is None:
+        report, row = self.store.report(run_id), self.store.investigation(run_id)
+        if report is None or row is None:
             return None
-        row = self.store.investigation(run_id)
         documents = {d.document_id: d for d in self.store.documents(row["collections"])}
         report = verify(report, documents, self.store.records(run_id))
         self.store.save_report(run_id, report)

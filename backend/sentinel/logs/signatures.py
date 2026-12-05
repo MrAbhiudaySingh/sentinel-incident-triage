@@ -53,8 +53,6 @@ FAILURES: tuple[Failure, ...] = (
        r"ECONNREFUSED|connection refused|no route to host", 0.45, "connection refused", "network", "port"),
 )
 
-BY_KEY = {failure.key: failure for failure in FAILURES}
-
 SYMPTOM = re.compile(
     r"upstream|downstream|\b50[234]\b|circuit breaker|request failed|failed to (call|reach|fetch)"
     r"|timed? ?out (calling|waiting for response)|retry|retrying|fallback|dependency unavailable", re.I)
