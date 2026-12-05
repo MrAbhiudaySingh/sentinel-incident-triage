@@ -181,7 +181,7 @@ One run per embedder on one Windows 11 laptop. Raw output is in [benchmarks/](be
 
 These latencies exclude the model availability check. In the app, with "use the local model" on (the default) and Ollama not running, each analysis waited about 2 seconds for that check on the test laptop. Turning the setting off brought one sample from 2.14 s to 0.09 s.
 
-Automated tests: 108 backend tests (95% line coverage) and 25 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation, hostile input sizes and the public demo's isolation, limits and cleanup.
+Automated tests: 155 backend tests (95% line coverage) and 28 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation, hostile input sizes and the public demo's isolation, limits and cleanup.
 
 ## Assumptions
 
@@ -197,7 +197,9 @@ Automated tests: 108 backend tests (95% line coverage) and 25 frontend tests. Th
 * The Ollama and Anthropic providers are tested against fakes and mocked transports only. Neither has been exercised against a live model.
 * Only the 100 busiest services are linked to each other.
 * Limits per upload: 20 files, 5 MB per file, 20 MB per request, 100,000 log records.
-* Storage is SQLite on local disk, unencrypted.
+* Storage is SQLite on local disk, unencrypted. It is not shared between server instances: on a serverless host such as Vercel, a saved result can be missing from the next request, and rate limits are counted per instance.
+* Re-verification proves that cited evidence, citations and remediation steps match the sources. It does not re-derive the analysis: a rewritten root cause statement or a different but possible confidence score is not detected.
+* The public demo has no authentication. Many valid requests from many addresses can still fill it.
 
 ## Credits
 

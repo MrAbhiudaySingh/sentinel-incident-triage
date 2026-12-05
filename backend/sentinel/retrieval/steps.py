@@ -118,7 +118,8 @@ def extract_steps(document: Document) -> tuple[list[Step], list[str]]:
                 continue
             description, commands = describe(passage)
             steps.append(Step(f"step_{document.document_id[4:10]}_{line_start}", phase, description, commands,
-                              is_destructive(description, commands), chunk.section, passage, line_start, chunk.line_start + end, document))
+                              is_destructive(description, commands), chunk.section, passage, line_start,
+                              chunk.line_start + end, document))
     return steps, rejected
 
 

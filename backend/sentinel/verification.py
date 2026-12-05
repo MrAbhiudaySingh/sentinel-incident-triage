@@ -148,7 +148,7 @@ def _check_provenance(report: IncidentReport) -> list[str]:
 
 def _evidence_problem(item: Evidence, records: dict[str, Record], citations: dict[str, Citation],
                       verdicts: dict[str, str | None]) -> str | None:
-    """Why one evidence item cannot be trusted. A log item points at a record only, a runbook item at a citation only."""
+    """Why one evidence item cannot be trusted. A log item names only a record, a runbook item only a citation."""
     if item.kind == "log":
         record = records.get(item.record_id or "")
         if item.citation_id is not None:

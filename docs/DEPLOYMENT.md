@@ -42,8 +42,9 @@ browser ──HTTPS──► Cloud Run front end ──► container :$PORT
 Cloud Run's filesystem lives in instance memory. **Nothing survives** a new revision, a restart or a scale to zero, and SQLite here gives no durable persistence.
 
 * Each browser gets a random cookie and its own database under `/tmp/sentinel/sessions`.
+* A workspace is created only when valid input is about to be stored; refused requests leave nothing behind.
 * A workspace is deleted after 1 hour without a request. When the process starts, any older ones are removed.
-* Limits: 40 MB per workspace (checked before each upload), 100 workspaces, 200 MB in total. Over a limit, the least recently used workspace is deleted, but never one used in the last 60 seconds; if nothing can be freed, new uploads get `503`.
+* Limits: 40 MB per workspace (checked before each upload), 100 workspaces, 200 MB in total. Over a limit, the least recently used workspace is deleted, but never one that is being written or was used in the last 60 seconds; if nothing can be freed, new uploads get `503`.
 * Idle files are removed when the next request arrives. There is no background cleaner.
 * Run **one instance** (`--max-instances 1`). With more, a visitor's requests can reach an instance that does not have their data. Cloud Run may briefly run a second instance, and a redeploy empties everything.
 
