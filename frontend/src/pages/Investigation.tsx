@@ -155,6 +155,7 @@ function Context({ data, status }: { data: Data; status: ReactNode }) {
         <Composition parts={[["Signal", noise.signal_records, "accent"], ["Information", noise.info_records, "neutral"], ["Noise", noise.noise_records, "other"]]} />
         <p className="muted">{number(noise.total_records)} records, all kept. Analysed in {data.metrics.duration_ms} ms by {r.analysis.provider}. {r.analysis.routing_reason}.</p>
         {data.metrics.model_calls.map((c, i) => <p className="muted" key={i}>{c.provider}: {c.ok ? `${c.input_tokens} in, ${c.output_tokens} out tokens, ${c.latency_ms} ms` : `failed (${c.error})`}</p>)}
+        <p className="muted">{r.summary}</p>
         <p className="muted">{data.dataset}</p>
       </section>
     </aside>
