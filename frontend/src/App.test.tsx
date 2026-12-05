@@ -112,3 +112,35 @@ test("changing the level while a search is still being typed keeps both", async 
   expect(last).toContain("q=pool");
   expect(last).not.toContain("level=error");
 });
+
+test("an inconclusive investigation says so, offers no steps and keeps its headings in order", async () => {
+  const report = { incident_id: "inc_1", incident_title: "Unexplained failures", summary: "Not enough evidence.", severity: "low", status: "inconclusive",
+    probable_root_cause: null, confidence: { score: 0, level: "none", factors: [] }, affected_services: [], timeline: [], detected_anomalies: [],
+    supporting_evidence: [], alternative_hypotheses: [], remediation_checklist: [], citations: [], investigation_limitations: [],
+    verification_results: { status: "verified", checks: [{ name: "schema_compliance", passed: true, detail: "ok" }] },
+    noise_statistics: { total_records: 1, noise_records: 0, info_records: 0, signal_records: 1, groups: 1 },
+    analysis: { provider: "rules", model: null, routing_reason: "rules" } };
+  const run = { id: "r1", title: "t", dataset: "d", created_at: "2026-01-01T00:00:00Z", workflow: "open", report, metrics: { duration_ms: 1, model_calls: [] } };
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("/analytics") ? analytics : url.endsWith("/investigations/r1") ? run : []), { status: 200 })));
+  mount("/incidents/r1");
+  expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+  expect(await screen.findByRole("heading", { level: 2, name: "Result: inconclusive" })).toBeTruthy();
+  expect(screen.getByRole("heading", { level: 3, name: "Competing explanations" })).toBeTruthy();
+  expect(screen.getByText("No remediation steps offered")).toBeTruthy();
+});
+
+test("starting an investigation without a log file explains what is missing", async () => {
+  mount("/incidents?new=1");
+  fireEvent.click(await screen.findByRole("button", { name: "Investigate" }));
+  expect((await screen.findByRole("alert")).textContent).toContain("Add at least one log file.");
+});
+
+test("a sample that cannot run reports why", async () => {
+  const sample = { name: "dns", title: "DNS failure", logs: 1, runbooks: 1 };
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => init?.method === "POST"
+    ? new Response(JSON.stringify({ detail: "The demonstration is busy. Try again in a few seconds." }), { status: 503 })
+    : new Response(JSON.stringify(url.endsWith("/analytics") ? analytics : url.endsWith("/scenarios") ? [sample] : []), { status: 200 })));
+  mount("/incidents");
+  fireEvent.click(await screen.findByRole("button", { name: /DNS failure/ }));
+  expect(await screen.findByText("The demonstration is busy. Try again in a few seconds.")).toBeTruthy();
+});

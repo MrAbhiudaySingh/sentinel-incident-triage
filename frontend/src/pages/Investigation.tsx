@@ -184,15 +184,15 @@ export default function Investigation() {
               <div className="stack">
                 <div><p className="display statement">{cause.statement}</p><p className="lead">{cause.explanation}</p></div>
                 {cause.causal_chain.length > 1 && (
-                  <div><h4>Propagation</h4><ol className="timeline">{cause.causal_chain.map((c, i) => <li key={c} className={i ? "" : "first"}>{c}</li>)}</ol></div>
+                  <div><h3>Propagation</h3><ol className="timeline">{cause.causal_chain.map((c, i) => <li key={c} className={i ? "" : "first"}>{c}</li>)}</ol></div>
                 )}
                 <div className="facts">
-                  <div className="observed"><h4>Observed in the logs</h4><ul>{cause.observed_facts.map((f) => <li key={f}>{f}</li>)}</ul></div>
-                  <div className="inferred"><h4>Inferred (hypothesis)</h4><ul>{cause.inferences.map((f) => <li key={f}>{f}</li>)}</ul></div>
+                  <div className="observed"><h3>Observed in the logs</h3><ul>{cause.observed_facts.map((f) => <li key={f}>{f}</li>)}</ul></div>
+                  <div className="inferred"><h3>Inferred (hypothesis)</h3><ul>{cause.inferences.map((f) => <li key={f}>{f}</li>)}</ul></div>
                 </div>
                 <details className="fold"><summary>How confidence was scored: {r.confidence.factors.length} factors</summary><ul className="factors">{r.confidence.factors.map((f) => <li key={f}>{f}</li>)}</ul></details>
               </div>
-            ) : <><p className="lead">Review the competing explanations and the missing evidence below.</p><h4>Competing explanations</h4>{alternatives}</>}
+            ) : <><p className="lead">Review the competing explanations and the missing evidence below.</p><h3>Competing explanations</h3>{alternatives}</>}
           </Panel>
 
           <Panel id="evidence" title="Supporting evidence" note={`${evidence.length} cited`}>
@@ -260,7 +260,7 @@ export default function Investigation() {
               <ul className="checks">
                 {r.verification_results.checks.map((c) => (
                   <li key={c.name} className={c.passed ? "good" : "bad"}>
-                    {c.passed ? <Check size={16} aria-label="Passed" /> : <X size={16} aria-label="Failed" />}
+                    {c.passed ? <Check size={16} role="img" aria-label="Passed" /> : <X size={16} role="img" aria-label="Failed" />}
                     <strong>{capital(c.name)}</strong><span>{c.detail}</span>
                   </li>
                 ))}

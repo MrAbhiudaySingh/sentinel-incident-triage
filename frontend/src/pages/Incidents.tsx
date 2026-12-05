@@ -102,7 +102,7 @@ function NewInvestigation() {
         )}
         {error && <Problem message={error} />}
         {progress !== null && (progress < 1
-          ? <div role="status"><progress value={progress} max={1} /> <span className="muted">Uploading {Math.round(progress * 100)}%</span></div>
+          ? <div role="status"><progress value={progress} max={1} aria-label="Upload progress" /> <span className="muted">Uploading {Math.round(progress * 100)}%</span></div>
           : <Analysing label="Analysing logs and runbooks…" />)}
         <div><button className="btn primary" disabled={progress !== null}>Investigate</button></div>
       </form>
