@@ -28,19 +28,24 @@ function Viewer({ id }: { id: string }) {
   return (
     <Panel title={data.title} note={<Badge value="verified" label="Indexed" />}>
       <p className="muted">{data.collection} / {data.path} · {lines.length} lines · indexed {day(data.indexed_at)} · sha256 {data.sha256.slice(0, 12)}</p>
-      <nav aria-label="Sections" className="sections">
-        {headings(data.content!).map((h) => <button key={h.line} className="link-btn" style={{ marginLeft: (h.level - 1) * 10 }} onClick={() => jump(h.line)}>{h.title}</button>)}
-      </nav>
-      <ol className="source">
-        {lines.map((line, i) => <li key={i} id={`L${i + 1}`} className={i + 1 >= from && i + 1 <= to ? "cited" : ""}><code>{line || " "}</code></li>)}
-      </ol>
-      {confirming ? (
-        <div className="actions">
-          <span>Reports citing this file will fail re-verification.</span>
-          <button className="btn danger" onClick={() => api(`/documents/${id}`, { method: "DELETE" }).then(() => { toast("Runbook deleted", "ok"); navigate("/runbooks"); }, (e: Error) => toast(e.message, "error"))}>Delete permanently</button>
-          <button className="btn" onClick={() => setConfirming(false)}>Keep</button>
-        </div>
-      ) : <button className="btn" onClick={() => setConfirming(true)}><Trash2 size={14} aria-hidden />Delete runbook</button>}
+      {from > 0 && <p><button className="link-btn" onClick={() => jump(from)}>Cited lines {from}{to > from && `–${to}`} are highlighted</button></p>}
+      <div className="reader">
+        <nav aria-label="Sections" className="outline">
+          {headings(data.content!).map((h) => <button key={h.line} className="link-btn" style={{ marginLeft: (h.level - 1) * 10 }} onClick={() => jump(h.line)}>{h.title}</button>)}
+        </nav>
+        <ol className="source">
+          {lines.map((line, i) => <li key={i} id={`L${i + 1}`} className={i + 1 >= from && i + 1 <= to ? "cited" : ""}><code>{line || " "}</code></li>)}
+        </ol>
+      </div>
+      <div className="actions below">
+        {confirming ? (
+          <>
+            <span>Reports citing this file will fail re-verification.</span>
+            <button className="btn danger" onClick={() => api(`/documents/${id}`, { method: "DELETE" }).then(() => { toast("Runbook deleted", "ok"); navigate("/runbooks"); }, (e: Error) => toast(e.message, "error"))}>Delete permanently</button>
+            <button className="btn" onClick={() => setConfirming(false)}>Keep</button>
+          </>
+        ) : <button className="btn" onClick={() => setConfirming(true)}><Trash2 size={14} aria-hidden />Delete runbook</button>}
+      </div>
     </Panel>
   );
 }
@@ -49,6 +54,7 @@ export default function Runbooks() {
   const { id } = useParams();
   const { data, error, reload } = useLoad<Doc[]>(`/documents${id ? `?v=${id}` : ""}`);
   const [query, setQuery] = useState("");
+  const [adding, setAdding] = useState(false);
   const [files, setFiles] = useState<FileList | null>(null);
   const [collection, setCollection] = useState("");
   const [progress, setProgress] = useState<number | null>(null);
@@ -72,36 +78,44 @@ export default function Runbooks() {
   };
   const shown = data?.filter((d) => `${d.title} ${d.path} ${d.collection}`.toLowerCase().includes(query.toLowerCase()));
   const groups = [...new Set(shown?.map((d) => d.collection))];
+  const empty = data?.length === 0;
+  const showUpload = adding || empty;
   return (
     <>
-      <PageHeader title="Runbooks" sub="The only source of remediation steps." trail={id ? [["Runbooks", "/runbooks"]] : undefined} />
-      <Panel title="Add runbooks">
-        <form className="filters" onSubmit={submit}>
-          <input aria-label="Collection name" placeholder="Collection name" maxLength={80} value={collection} onChange={(e) => setCollection(e.target.value)} />
-          <input type="file" aria-label="Markdown files" accept=".md,.markdown" multiple onChange={(e) => setFiles(e.target.files)} />
-          <button className="btn primary" disabled={progress !== null}><Upload size={15} aria-hidden />Index runbooks</button>
-          {progress !== null && <progress value={progress} max={1} aria-label="Upload progress" />}
-        </form>
-      </Panel>
-      <div className="grid one-two">
-        <Panel title="Library" note={data && `${data.length} documents`}>
-          <input type="search" aria-label="Search runbooks" placeholder="Search runbooks" value={query} onChange={(e) => setQuery(e.target.value)} />
-          {error ? <Problem message={error} retry={reload} /> : !shown ? <Skeleton /> : !shown.length ?
-            <Empty title={data!.length ? "No runbooks match" : "No runbooks yet"}>{data!.length ? "Try another search." : "Upload Markdown above, or run a sample incident."}</Empty> :
-            groups.map((g) => (
-              <div key={g}>
-                <h3 className="group">{g}</h3>
-                <ul className="doc-list">
-                  {shown.filter((d) => d.collection === g).map((d) => (
-                    <li key={d.id}><Link to={`/runbooks/${d.id}`} aria-current={d.id === id ? "page" : undefined}>
-                      <FileText size={14} aria-hidden /><span>{d.title}<span className="muted">{d.path}</span></span></Link></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      <PageHeader title="Runbooks" sub="The only source of remediation steps." trail={id ? [["Runbooks", "/runbooks"]] : undefined}>
+        {!empty && <button className="btn" aria-expanded={adding} onClick={() => setAdding(!adding)}><Upload size={15} aria-hidden />Add runbooks</button>}
+      </PageHeader>
+      {showUpload && (
+        <Panel title={empty ? "Your runbook library is empty" : "Add runbooks"} note="Markdown files">
+          {empty && <p className="section-head">Index your Markdown runbooks, or run a sample incident, to give investigations steps they can quote.</p>}
+          <form className="filters" onSubmit={submit}>
+            <input aria-label="Collection name" placeholder="Collection name" maxLength={80} value={collection} onChange={(e) => setCollection(e.target.value)} />
+            <input type="file" aria-label="Markdown files" accept=".md,.markdown" multiple onChange={(e) => setFiles(e.target.files)} />
+            <button className="btn primary" disabled={progress !== null}>Index runbooks</button>
+            {progress !== null && <progress value={progress} max={1} aria-label="Upload progress" />}
+          </form>
         </Panel>
-        {id ? <Viewer key={id} id={id} /> : <Panel><Empty title="Select a runbook">Its source opens here with line numbers.</Empty></Panel>}
-      </div>
+      )}
+      {error ? <Problem message={error} retry={reload} /> : !shown ? <Skeleton /> : !empty && (
+        <div className="library">
+          <Panel title="Library" note={`${data!.length} documents`}>
+            <input type="search" aria-label="Search runbooks" placeholder="Search runbooks" value={query} onChange={(e) => setQuery(e.target.value)} />
+            {!shown.length ? <Empty title="No runbooks match">Try another search.</Empty> :
+              groups.map((g) => (
+                <div key={g}>
+                  <h3 className="group">{g}</h3>
+                  <ul className="doc-list">
+                    {shown.filter((d) => d.collection === g).map((d) => (
+                      <li key={d.id}><Link to={`/runbooks/${d.id}`} aria-current={d.id === id ? "page" : undefined}>
+                        <FileText size={14} aria-hidden /><span>{d.title}<span className="muted">{d.path}</span></span></Link></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+          </Panel>
+          {id ? <Viewer key={id} id={id} /> : <Panel><Empty title="Select a runbook">Its source opens here with line numbers.</Empty></Panel>}
+        </div>
+      )}
     </>
   );
 }

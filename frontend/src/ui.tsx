@@ -28,7 +28,8 @@ export const useToast = () => useContext(ToastContext);
 
 export const words = (value: string) => value.replace(/_/g, " ");
 export const capital = (value: string) => words(value).replace(/^./, (c) => c.toUpperCase());
-export const number = (value: number) => value.toLocaleString("en-US");
+export const causeName = (category: string) => capital(category.replace(/^db_/, "database_").replace(/^dns_/, "DNS_"));
+export const number =(value: number) => value.toLocaleString("en-US");
 export const clock = (stamp: string | null) => (stamp ? stamp.slice(11, 19) : "no time");
 export const day = (stamp: string) =>
   new Date(stamp).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -53,6 +54,19 @@ export function Badge({ value, label }: { value: string; label?: string }) {
 }
 
 export const VerificationBadge = ({ value }: { value: Verification }) => <Badge value={value} />;
+
+export function Meter({ score, label }: { score: number; label: string }) {
+  const percent = Math.round(score * 100);
+  return (
+    <span className="meter" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={label}>
+      <span style={{ width: `${percent}%` }} />
+    </span>
+  );
+}
+
+export const Confidence = ({ score }: { score: number }) => (
+  <span className="confidence"><Meter score={score} label="Confidence" />{Math.round(score * 100)}%</span>
+);
 
 export function PageHeader({ title, sub, trail, children }: {
   title: string; sub?: ReactNode; trail?: [string, string][]; children?: ReactNode;
@@ -85,8 +99,15 @@ export function Panel({ title, note, children, className = "", id }: {
   );
 }
 
-export function Empty({ title, children }: { title: string; children?: ReactNode }) {
-  return <div className="empty"><strong>{title}</strong>{children && <p>{children}</p>}</div>;
+export function Empty({ title, children, art, actions }: { title: string; children?: ReactNode; art?: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="empty">
+      {art}
+      <strong>{title}</strong>
+      {children && <p>{children}</p>}
+      {actions && <div className="actions">{actions}</div>}
+    </div>
+  );
 }
 
 export function Skeleton({ rows = 4 }: { rows?: number }) {

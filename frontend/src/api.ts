@@ -50,7 +50,7 @@ export interface Investigation {
 }
 export interface Summary {
   id: string; title: string; dataset: string; created_at: string; workflow: Workflow; severity: Severity;
-  outcome: string; verification: Verification; services: string[]; confidence: number; duration_ms: number;
+  outcome: string; verification: Verification; services: string[]; confidence: number; root_category: string | null; duration_ms: number;
 }
 export interface LogRow {
   record_id: string; file: string; line_start: number; line_end: number; ts: string | null; level: Level;

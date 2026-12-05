@@ -2,8 +2,8 @@ import { FileText, Play, Plus, Upload, X } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { api, Collection, Scenario, Summary, upload } from "../api";
-import { Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
-import { IncidentRows, SEVERITIES } from "./Overview";
+import { IncidentTable, SEVERITIES } from "../incidents";
+import { capital, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
 
 export function Samples() {
   const { data, error, reload } = useLoad<Scenario[]>("/scenarios");
@@ -135,9 +135,10 @@ export default function Incidents() {
   const { data, error, reload } = useLoad<Summary[]>("/investigations");
   const [query, setQuery] = useState("");
   const [severity, setSeverity] = useState("");
+  const [workflow, setWorkflow] = useState("");
   const creating = params.has("new");
-  const rows = data?.filter((r) => (!severity || r.severity === severity)
-    && `${r.title} ${r.dataset} ${r.services.join(" ")}`.toLowerCase().includes(query.toLowerCase()));
+  const rows = data?.filter((r) => (!severity || r.severity === severity) && (!workflow || r.workflow === workflow)
+    && `${r.title} ${r.dataset} ${r.services.join(" ")} ${r.root_category ?? ""}`.toLowerCase().includes(query.toLowerCase()));
   return (
     <>
       <PageHeader title="Incidents" sub="Every investigation is stored with its source logs.">
@@ -150,12 +151,15 @@ export default function Incidents() {
         <div className="filters">
           <input type="search" aria-label="Search incidents" placeholder="Search title, dataset or service" value={query} onChange={(e) => setQuery(e.target.value)} />
           <select aria-label="Severity" value={severity} onChange={(e) => setSeverity(e.target.value)}>
-            <option value="">All severities</option>{SEVERITIES.map((s) => <option key={s} value={s}>{s}</option>)}
+            <option value="">All severities</option>{SEVERITIES.map((s) => <option key={s} value={s}>{capital(s)}</option>)}
+          </select>
+          <select aria-label="Status" value={workflow} onChange={(e) => setWorkflow(e.target.value)}>
+            <option value="">All statuses</option>{["open", "investigating", "mitigated", "resolved"].map((w) => <option key={w} value={w}>{capital(w)}</option>)}
           </select>
         </div>
         {error ? <Problem message={error} retry={reload} /> : !rows ? <Skeleton /> :
-          rows.length ? <IncidentRows rows={rows} /> :
-          <Empty title={data!.length ? "No incidents match" : "No investigations yet"}>{data!.length ? "Clear the search or severity filter." : "Upload logs above or run a sample below."}</Empty>}
+          rows.length ? <IncidentTable rows={rows} /> :
+          <Empty title={data!.length ? "No incidents match" : "No investigations yet"}>{data!.length ? "Clear the search or filters." : "Upload logs with New investigation, or run a sample below."}</Empty>}
       </Panel>
       <Panel title="Sample incidents" note="Synthetic benchmark data"><Samples /></Panel>
     </>

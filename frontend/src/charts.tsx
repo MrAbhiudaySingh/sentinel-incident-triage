@@ -129,6 +129,45 @@ export function Bars({ rows, tone, verbatim }: { rows: [string, number][]; tone?
   );
 }
 
+/** Counts per day: one series, so the panel title names it and each column reads out on hover or focus. */
+export function Columns({ rows, unit }: { rows: [string, number][]; unit: string }) {
+  const [active, setActive] = useState<number | null>(null);
+  if (!rows.length) return <p className="muted">Nothing recorded yet.</p>;
+  const peak = Math.max(...rows.map((r) => r[1]), 1);
+  const top = peak + (peak % 2); // an even top keeps the middle gridline a whole number
+  const shown = active === null ? null : rows[active];
+  return (
+    <div className="columns">
+      <div className="y" aria-hidden><span>{top}</span><span>{top / 2}</span><span>0</span></div>
+      <div className="plot">
+        {rows.map(([label, value], i) => (
+          <button key={label} aria-label={`${label}: ${value} ${unit}`} title={`${label}: ${value} ${unit}`}
+                  onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+            <i style={{ height: `${(value / top) * 100}%` }} />
+          </button>
+        ))}
+      </div>
+      <div className="x" aria-hidden><span>{rows[0][0]}</span>{rows.length > 1 && <span>{rows[rows.length - 1][0]}</span>}</div>
+      <p className="readout muted" aria-live="polite">{shown ? `${shown[0]}: ${number(shown[1])} ${unit}` : `${unit} per day`}</p>
+    </div>
+  );
+}
+
+/** Parts of one whole, each labelled with its count and share. */
+export function Composition({ parts }: { parts: [string, number, "accent" | "neutral" | "other"][] }) {
+  const total = parts.reduce((n, p) => n + p[1], 0) || 1;
+  return (
+    <div>
+      <div className="stacked" aria-hidden>{parts.map(([label, value, fill]) => value > 0 && <i key={label} className={`fill-${fill}`} style={{ flexGrow: value }} />)}</div>
+      <ul className="legend">
+        {parts.map(([label, value, fill]) => (
+          <li key={label}><i className={`key fill-${fill}`} />{label}<span>{number(value)} ({Math.round((value / total) * 100)}%)</span></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Histogram({ data, onPick }: { data: Facets["histogram"]; onPick?: (minute: string) => void }) {
   const [active, setActive] = useState<number | null>(null);
   if (!data.length) return <p className="muted">No timestamped records.</p>;

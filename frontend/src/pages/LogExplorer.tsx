@@ -1,9 +1,9 @@
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { Copy, SlidersHorizontal, X } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import type { Facets, LogPage, Summary } from "../api";
+import type { Facets, LogPage, LogRow, Summary } from "../api";
 import { Histogram } from "../charts";
-import { Badge, clock, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad } from "../ui";
+import { Badge, clock, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
 
 const LIMIT = 100;
 
@@ -13,11 +13,48 @@ export function Highlight({ text, term }: { text: string; term: string }) {
   return <>{parts.map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : <Fragment key={i}>{p}</Fragment>))}</>;
 }
 
+function Inspector({ record: r, term, onClose, onFilter }: {
+  record: LogRow; term: string; onClose: () => void; onFilter: (changes: Record<string, string>) => void;
+}) {
+  const toast = useToast();
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [onClose]);
+  return (
+    <aside className="panel inspector" aria-label="Record detail">
+      <div className="panel-head">
+        <h2>Record detail</h2>
+        <button className="btn icon" aria-label="Close record detail" onClick={onClose}><X size={15} /></button>
+      </div>
+      <dl className="fields">
+        <dt>Record</dt><dd className="mono">{r.record_id}</dd>
+        <dt>Source</dt><dd>{r.file}, line {r.line_start}{r.line_end > r.line_start && `–${r.line_end}`}</dd>
+        <dt>Time</dt><dd className="mono">{r.ts ?? "No timestamp"}</dd>
+        <dt>Level</dt><dd><Badge value={r.level} /></dd>
+        <dt>Service</dt><dd>{r.service}</dd>
+        <dt>Class</dt><dd>{r.category}</dd>
+      </dl>
+      <h4>Original text</h4>
+      <pre><Highlight text={r.raw} term={term} /></pre>
+      <div className="actions">
+        <button className="btn" onClick={() => onFilter({ group: r.group_id })}>Show this group</button>
+        <button className="btn" onClick={() => onFilter({ service: r.service })}>Only {r.service}</button>
+        <button className="btn" onClick={() => navigator.clipboard.writeText(r.raw).then(() => toast("Record copied", "ok"), () => toast("Copy was blocked by the browser.", "error"))}>
+          <Copy size={14} aria-hidden />Copy
+        </button>
+      </div>
+    </aside>
+  );
+}
+
 function Explorer({ run }: { run: string }) {
   const [params, setParams] = useSearchParams();
   const get = (key: string) => params.get(key) ?? "";
   const [text, setText] = useState(get("q"));
-  const [expanded, setExpanded] = useState<string[]>([]);
+  const [selected, setSelected] = useState("");
+  const [open, setOpen] = useState(false);
   const target = get("record");
   const update = (changes: Record<string, string>) => setParams((previous) => {
     const next = new URLSearchParams(previous);
@@ -40,12 +77,14 @@ function Explorer({ run }: { run: string }) {
 
   useEffect(() => {
     if (target && page.data) {
-      setExpanded([target]);
+      setSelected(target);
       document.getElementById(`rec-${target}`)?.scrollIntoView({ block: "center" });
     }
   }, [target, page.data]);
 
   const f = facets.data;
+  const record = page.data?.records.find((r) => r.record_id === selected);
+  const secondary = ["category", "start", "end", "group"].filter((k) => get(k)).length;
   const select = (key: string, label: string, counts: Record<string, number> = {}) => (
     <select aria-label={label} value={get(key)} onChange={(e) => update({ [key]: e.target.value })}>
       <option value="">All {label.toLowerCase()}</option>
@@ -56,63 +95,61 @@ function Explorer({ run }: { run: string }) {
   return (
     <>
       <Panel title="Volume over time" note="Select a bar to start from that minute">
-        {f ? <Histogram data={f.histogram} onPick={(m) => update({ start: `${m}:00` })} /> : <Skeleton rows={2} />}
+        {facets.error ? <Problem message={facets.error} retry={facets.reload} /> : f ? <Histogram data={f.histogram} onPick={(m) => update({ start: `${m}:00` })} /> : <Skeleton rows={2} />}
       </Panel>
-      <Panel>
-        <div className="filters">
-          <input type="search" aria-label="Search log text" placeholder="Search log text" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} />
-          {select("level", "Levels", f?.levels)}
-          {select("service", "Services", f?.services)}
-          {select("category", "Categories", f?.categories)}
-          <label className="inline">From<input type="time" step={1} value={get("start").slice(11, 19)}
-            onChange={(e) => update({ start: e.target.value && f?.histogram[0] ? `${f.histogram[0].minute.slice(0, 10)}T${e.target.value}` : "" })} /></label>
-          <label className="inline">To<input type="time" step={1} value={get("end").slice(11, 19)}
-            onChange={(e) => update({ end: e.target.value && f?.histogram.length ? `${f.histogram.at(-1)!.minute.slice(0, 10)}T${e.target.value}Z` : "" })} /></label>
-          <select aria-label="Error group" value={get("group")} onChange={(e) => update({ group: e.target.value })}>
-            <option value="">All groups</option>
-            {f?.groups.map((g) => <option key={g.group_id} value={g.group_id}>{g.n}× {g.service}: {g.message.slice(0, 60)}</option>)}
-          </select>
-          {[...params.keys()].length > 0 && <button className="btn" onClick={() => { setText(""); setParams({}); }}>Clear filters</button>}
-        </div>
-        {page.error ? <Problem message={page.error} retry={page.reload} /> : !page.data ? <Skeleton rows={10} /> :
-          !page.data.records.length ? <Empty title="No records match">Change the search or clear the filters.</Empty> : (
-            <>
-              <div className="table-scroll">
+      <div className={`log-layout ${record ? "inspecting" : ""}`}>
+        <Panel>
+          <div className="filters">
+            <input type="search" aria-label="Search log text" placeholder="Search log text" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} />
+            <button className="btn filter-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+              <SlidersHorizontal size={15} aria-hidden />Filters{[...params.keys()].filter((k) => !["q", "offset", "record"].includes(k)).length > 0 && " (on)"}
+            </button>
+            <div className={`filter-set ${open ? "open" : ""}`}>
+              {select("level", "Levels", f?.levels)}
+              {select("service", "Services", f?.services)}
+              {select("category", "Categories", f?.categories)}
+              <select aria-label="Error group" value={get("group")} onChange={(e) => update({ group: e.target.value })}>
+                <option value="">All groups</option>
+                {f?.groups.map((g) => <option key={g.group_id} value={g.group_id}>{g.n}× {g.service}: {g.message.slice(0, 60)}</option>)}
+              </select>
+              <label className="inline">From<input type="time" step={1} value={get("start").slice(11, 19)}
+                onChange={(e) => update({ start: e.target.value && f?.histogram[0] ? `${f.histogram[0].minute.slice(0, 10)}T${e.target.value}` : "" })} /></label>
+              <label className="inline">To<input type="time" step={1} value={get("end").slice(11, 19)}
+                onChange={(e) => update({ end: e.target.value && f?.histogram.length ? `${f.histogram.at(-1)!.minute.slice(0, 10)}T${e.target.value}Z` : "" })} /></label>
+            </div>
+            {(secondary > 0 || [...params.keys()].length > 0) && <button className="btn" onClick={() => { setText(""); setParams({}); }}>Clear filters</button>}
+          </div>
+          {page.error ? <Problem message={page.error} retry={page.reload} /> : !page.data ? <Skeleton rows={10} /> :
+            !page.data.records.length ? <Empty title="No records match">Change the search or clear the filters.</Empty> : (
+              <>
                 <table className="logs">
-                  <thead><tr><th><span className="sr-only">Expand</span></th><th>Time (UTC)</th><th>Level</th><th>Service</th><th>Message</th></tr></thead>
+                  <thead><tr><th>Time (UTC)</th><th>Level</th><th>Service</th><th>Message</th></tr></thead>
                   <tbody>
-                    {page.data.records.map((r) => {
-                      const isOpen = expanded.includes(r.record_id);
-                      return (
-                        <Fragment key={r.record_id}>
-                          <tr id={`rec-${r.record_id}`} className={`${r.category} ${r.record_id === target ? "target" : ""}`}>
-                            <td><button aria-expanded={isOpen} aria-label={`Show original record ${r.record_id}`}
-                              onClick={() => setExpanded(isOpen ? expanded.filter((e) => e !== r.record_id) : [...expanded, r.record_id])}>
-                              {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}</button></td>
-                            <td className="mono">{clock(r.ts)}</td>
-                            <td><Badge value={r.level} /></td>
-                            <td>{r.service}</td>
-                            <td className="mono message"><Highlight text={r.message} term={get("q")} />{r.stack && <span className="muted"> (+ stack trace)</span>}</td>
-                          </tr>
-                          {isOpen && <tr className="original"><td /><td colSpan={4}>
-                            <p className="muted">{r.file}, line {r.line_start}{r.line_end > r.line_start && `–${r.line_end}`}. Classed as {r.category}.
-                              {" "}<button className="link-btn" onClick={() => update({ group: r.group_id })}>Show this group</button></p>
-                            <pre><Highlight text={r.raw} term={get("q")} /></pre>
-                          </td></tr>}
-                        </Fragment>
-                      );
-                    })}
+                    {page.data.records.map((r) => (
+                      <tr key={r.record_id} id={`rec-${r.record_id}`} onClick={() => setSelected(r.record_id)}
+                          className={`${r.category} ${r.level} ${r.record_id === selected || r.record_id === target ? "target" : ""}`}>
+                        <td className="mono nowrap">{clock(r.ts)}</td>
+                        <td><Badge value={r.level} /></td>
+                        <td className="nowrap">{r.service}</td>
+                        <td className="mono message">
+                          <button aria-pressed={r.record_id === selected} aria-label={`Inspect record ${r.record_id}: ${r.message}`}>
+                            <Highlight text={r.message} term={get("q")} />{r.stack && <span className="muted"> (+ stack trace)</span>}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
-              </div>
-              <div className="pager">
-                <span className="muted">{number(page.data.offset + 1)}–{number(page.data.offset + page.data.records.length)} of {number(page.data.total)}</span>
-                <button className="btn" disabled={page.data.offset === 0} onClick={() => update({ offset: String(Math.max(page.data!.offset - LIMIT, 0)), record: "" })}>Previous</button>
-                <button className="btn" disabled={page.data.offset + LIMIT >= page.data.total} onClick={() => update({ offset: String(page.data!.offset + LIMIT), record: "" })}>Next</button>
-              </div>
-            </>
-          )}
-      </Panel>
+                <div className="pager">
+                  <span className="muted">{number(page.data.offset + 1)}–{number(page.data.offset + page.data.records.length)} of {number(page.data.total)}</span>
+                  <button className="btn" disabled={page.data.offset === 0} onClick={() => update({ offset: String(Math.max(page.data!.offset - LIMIT, 0)), record: "" })}>Previous</button>
+                  <button className="btn" disabled={page.data.offset + LIMIT >= page.data.total} onClick={() => update({ offset: String(page.data!.offset + LIMIT), record: "" })}>Next</button>
+                </div>
+              </>
+            )}
+        </Panel>
+        {record && <Inspector record={record} term={get("q")} onClose={() => setSelected("")} onFilter={update} />}
+      </div>
     </>
   );
 }
@@ -122,18 +159,21 @@ export default function LogExplorer() {
   const navigate = useNavigate();
   const { data, error, reload } = useLoad<Summary[]>("/investigations");
   const run = id ?? data?.[0]?.id;
+  const missing = !!id && !!data && !data.some((r) => r.id === id);
   return (
     <>
-      <PageHeader title="Log explorer" sub={run && <Link to={`/incidents/${run}`}>Back to the investigation</Link>}>
+      <PageHeader title="Log explorer" sub={run && !missing && <Link to={`/incidents/${run}`}>Back to the investigation</Link>}>
         {!!data?.length && (
           <label className="inline">Dataset
-            <select value={run} onChange={(e) => navigate(`/logs/${e.target.value}`)}>
+            <select value={missing ? "" : run} onChange={(e) => navigate(`/logs/${e.target.value}`)}>
+              {missing && <option value="">Choose a dataset</option>}
               {data.map((r) => <option key={r.id} value={r.id}>{r.dataset}: {r.title}</option>)}
             </select>
           </label>
         )}
       </PageHeader>
       {error ? <Problem message={error} retry={reload} /> : !data ? <Skeleton /> :
+        missing ? <Panel><Empty title="That investigation no longer exists">Choose another dataset above.</Empty></Panel> :
         run ? <Explorer key={run} run={run} /> :
         <Panel><Empty title="No logs yet"><Link to="/incidents?new=1">Start an investigation</Link> to explore its logs.</Empty></Panel>}
     </>
