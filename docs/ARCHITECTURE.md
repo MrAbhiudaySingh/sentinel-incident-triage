@@ -67,11 +67,12 @@ Inter type, neutral surfaces, one accent, separate light and dark tokens. Colour
 | Instructions hidden in logs or runbooks | Data is delimited with random markers; runbook steps addressing the assistant are excluded; a model can only pick ids |
 | Invented or altered commands | Commands are sliced from source and re-derived by the verifier; destructive ones are labelled; nothing is executed |
 | Hostile uploads | Extension, UTF-8 and binary checks; size, file and record limits; filenames are never used as paths; bounded regular expressions |
-| Cross-site requests and DNS rebinding | Origin check on writes, trusted-host list, localhost binding |
+| Cross-site requests and DNS rebinding | Origin check on writes, trusted-host list, localhost binding (public demo: same-origin check, listed host suffixes) |
 | XSS | React escaping and a Content Security Policy |
 | Secret leakage | Keys read from the environment only and never returned by the API |
 | Data leaving the machine | Cloud off by default; redaction before sending |
-| Request floods | In-memory rate limit, adequate for a single local process |
+| Request floods | In-memory rate limit, adequate for a single process |
+| Visitors of a public demo reading each other's data | One expiring database per browser cookie; settings read-only; storage, concurrency and per-client limits (see [DEPLOYMENT.md](DEPLOYMENT.md)) |
 
 Not covered: other users or processes on the same machine, authentication, and encryption at rest.
 
@@ -88,4 +89,4 @@ Dependencies, builds, databases, model weights and virtual environments are igno
 1. Overfitting to the synthetic benchmark. Next: label real, sanitised incidents held out from development.
 2. Narrow failure taxonomy. Next: add types only with matching scenarios.
 3. Untested live models. Next: run both providers and record accuracy and latency.
-4. No authentication. Required before any shared deployment.
+4. No authentication. The public demo mode only separates visitors; authentication and durable storage are required before real data is shared with a deployment.

@@ -4,6 +4,7 @@ import json
 import sqlite3
 import uuid
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -41,6 +42,10 @@ CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 WORKFLOW = ("open", "investigating", "mitigated", "resolved")
 
 
+# set per request in the public demo, so each visitor reads and writes their own database
+workspace: ContextVar[Path | None] = ContextVar("sentinel_workspace", default=None)
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
@@ -53,12 +58,13 @@ class Store:
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
         self.path = path
+        self.fixed_policy: AiPolicy | None = None
         with self._connect() as db:
             db.executescript(SCHEMA)
 
     @contextmanager
     def _connect(self):
-        db = sqlite3.connect(self.path, timeout=15)
+        db = sqlite3.connect(workspace.get() or self.path, timeout=15)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys = ON")
         try:
@@ -80,6 +86,8 @@ class Store:
 
     # settings
     def policy(self) -> AiPolicy:
+        if self.fixed_policy:
+            return self.fixed_policy
         rows = self._rows("SELECT value FROM settings WHERE key = 'ai_policy'")
         return AiPolicy.model_validate_json(rows[0]["value"]) if rows else AiPolicy()
 

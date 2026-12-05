@@ -1,7 +1,7 @@
 import { ArrowRight, Eye, FileSearch, FileText, MoreHorizontal, Play, Plus, Upload, X } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { api, Collection, Investigation, Scenario, Summary, upload, Workflow } from "../api";
+import { Analytics, api, Collection, Investigation, Scenario, Summary, upload, Workflow } from "../api";
 import { IncidentTable, SEVERITIES } from "../incidents";
 import { CodeBlock, Drawer, Menu, MultiSelect, Segmented } from "../kit";
 import { Analysing, Badge, capital, Confidence, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast, VerificationBadge } from "../ui";
@@ -69,6 +69,7 @@ function FilePicker({ label, hint, accept, files, onChange }: {
 
 function NewInvestigation() {
   const collections = useLoad<Collection[]>("/collections");
+  const demo = useLoad<Analytics>("/analytics").data?.public_demo;
   const [logs, setLogs] = useState<File[]>([]);
   const [books, setBooks] = useState<File[]>([]);
   const [picked, setPicked] = useState<string[]>([]);
@@ -102,6 +103,7 @@ function NewInvestigation() {
   return (
     <Panel title="New investigation" note="Up to 20 files, 5 MB each">
       <form onSubmit={submit} className="stack">
+        {demo && <p className="muted">Public demo: upload only synthetic or non-sensitive files. Your workspace is deleted after an hour without use.</p>}
         <div className="grid two">
           <FilePicker label="Add log files" hint=".log, .txt, .json, .jsonl" accept=".log,.txt,.json,.jsonl,.ndjson" files={logs} onChange={setLogs} />
           <FilePicker label="Add runbooks" hint="Markdown, optional" accept=".md,.markdown" files={books} onChange={setBooks} />

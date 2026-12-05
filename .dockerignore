@@ -1,0 +1,17 @@
+# Allow only what the image needs, so local data, secrets and tool folders cannot slip into a build.
+*
+!backend/pyproject.toml
+!backend/requirements-deploy.txt
+!backend/sentinel
+!benchmarks/scenarios
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/public
+!frontend/src
+**/__pycache__
+**/*.py[cod]
+**/.env*
+**/*.db

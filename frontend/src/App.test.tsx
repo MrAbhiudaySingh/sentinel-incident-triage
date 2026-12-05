@@ -26,6 +26,15 @@ test("empty overview offers a way to start, with no invented numbers", async () 
   expect(screen.queryByText("Records processed")).toBeNull();
 });
 
+test("a hosted demo does not claim that data stays on this machine", async () => {
+  const policy = { local_only: true, allow_cloud: false };
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(JSON.stringify(
+    url.endsWith("/analytics") ? { ...analytics, public_demo: true } : url.endsWith("/settings") ? policy : []), { status: 200 })));
+  mount();
+  expect(await screen.findByText("Uploads are held temporarily")).toBeTruthy();
+  expect(screen.queryByText("Data stays on this machine")).toBeNull();
+});
+
 test("Ctrl+K opens the command palette", async () => {
   mount();
   fireEvent.keyDown(window, { key: "k", ctrlKey: true });

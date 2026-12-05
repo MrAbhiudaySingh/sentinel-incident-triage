@@ -1,0 +1,25 @@
+# What `gcloud run deploy --source .` uploads: the same files the image is built from.
+/*
+!/Dockerfile
+!/.dockerignore
+!/backend
+!/benchmarks
+!/frontend
+/backend/*
+!/backend/pyproject.toml
+!/backend/requirements-deploy.txt
+!/backend/sentinel
+/benchmarks/*
+!/benchmarks/scenarios
+/frontend/*
+!/frontend/index.html
+!/frontend/package.json
+!/frontend/package-lock.json
+!/frontend/tsconfig.json
+!/frontend/vite.config.ts
+!/frontend/public
+!/frontend/src
+__pycache__/
+*.py[cod]
+.env*
+*.db

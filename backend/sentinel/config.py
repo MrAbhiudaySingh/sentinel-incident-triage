@@ -36,6 +36,17 @@ class Settings(BaseSettings):
         "http://localhost:8000,http://127.0.0.1:8000,http://localhost:5173,http://127.0.0.1:5173"
     )
 
+    # Shared public demonstration (see docs/DEPLOYMENT.md). The settings below apply only when it is on.
+    public_demo: bool = False
+    cloud_enabled: bool = False  # the operator's switch for Anthropic; visitors cannot change it
+    workspace_ttl_s: int = 3600
+    max_sessions: int = 100
+    max_session_bytes: int = 40 * 1024 * 1024
+    max_total_bytes: int = 200 * 1024 * 1024
+    session_grace_s: int = 60  # a workspace used this recently is never evicted
+    analyses_per_minute: int = 10
+    max_concurrent_analyses: int = 2
+
 
 def allow_port(settings: Settings, port: int):
     """Trust the UI's own origin when the server runs on a chosen port."""

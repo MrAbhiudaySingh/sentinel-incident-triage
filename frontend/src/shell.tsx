@@ -121,6 +121,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const unread = events.filter((e) => e.at > seen).length;
   const known = typeof policy.data?.local_only === "boolean";
   const cloud = known && !policy.data!.local_only && policy.data!.allow_cloud;
+  const demo = analytics.data?.public_demo;
   const here = NAV.find((n) => (n.path === "/" ? location.pathname === "/" : location.pathname.startsWith(n.path)));
   const showActivity = () => {
     setActivity(true);
@@ -147,10 +148,10 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           {known && (
-            <Link to="/settings" className={`mode ${cloud ? "cloud" : ""}`} data-tip={cloud ? "Cloud permitted" : "Local processing"}>
+            <Link to="/settings" className={`mode ${cloud ? "cloud" : ""}`} data-tip={cloud ? "Cloud permitted" : demo ? "Public demo" : "Local processing"}>
               <i>{cloud ? <Cloud size={16} aria-hidden /> : <HardDrive size={16} aria-hidden />}</i>
-              <span><strong>{cloud ? "Cloud permitted" : "Local processing"}</strong>
-                <small>{cloud ? "Redacted evidence may be sent" : "Data stays on this machine"}</small></span>
+              <span><strong>{cloud ? "Cloud permitted" : demo ? "Public demo" : "Local processing"}</strong>
+                <small>{cloud ? "Redacted evidence may be sent" : demo ? "Uploads are held temporarily" : "Data stays on this machine"}</small></span>
             </Link>
           )}
           <button className="collapse" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}

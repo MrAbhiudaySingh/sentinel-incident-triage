@@ -1,21 +1,26 @@
 """HTTP layer: validation, limits and security headers. Business logic lives in `service`."""
 
 import logging
+import threading
 import time
 from collections import Counter, defaultdict, deque
 from typing import Annotated, Literal
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
 from .ai.router import AiPolicy
 from .config import Settings, get_settings
+from .demo import COOKIE, NoRoom, Workspaces
 from .ingest import LOG_EXTENSIONS, RUNBOOK_EXTENSIONS, IngestError, decode
 from .schemas import IncidentReport
 from .service import Service
+from .storage import workspace
 
 log = logging.getLogger("sentinel.api")
 
@@ -28,6 +33,8 @@ HEADERS = {
     "Cross-Origin-Opener-Policy": "same-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 }
+# requests that parse, index or analyse uploaded text
+HEAVY = ("/api/investigations", "/api/runbooks", "/api/scenarios/")
 
 
 class WorkflowUpdate(BaseModel):
@@ -42,39 +49,81 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
     app = FastAPI(title="SENTINEL", version=__version__, docs_url=None, redoc_url=None,
                   openapi_url="/api/openapi.json")
     origins = {o.strip() for o in settings.allowed_origins.split(",")}
-    hits: dict[str, deque] = defaultdict(deque)
+    hits: dict[tuple[str, str], deque] = defaultdict(deque)
+    demo = settings.public_demo
+    workspaces = Workspaces(settings) if demo else None
+    slots = threading.Semaphore(settings.max_concurrent_analyses) if demo else None
+    headers = HEADERS | ({"Strict-Transport-Security": "max-age=31536000"} if demo else {})
+
+    def client_of(request: Request) -> str:
+        # behind Cloud Run the peer is Google's proxy, which appends the real client as the last entry
+        forwarded = request.headers.get("x-forwarded-for") if demo else None
+        if forwarded:
+            return forwarded.rsplit(",", 1)[-1].strip()[:64]
+        return request.client.host if request.client else "?"
+
+    def within(kind: str, client: str, limit: int) -> bool:
+        moment = time.monotonic()
+        if len(hits) > 10_000:  # forget clients that have gone quiet
+            for key in [k for k, v in hits.items() if not v or moment - v[-1] > 60]:
+                del hits[key]
+        window = hits[kind, client]
+        while window and moment - window[0] > 60:
+            window.popleft()
+        if len(window) >= limit:
+            return False
+        window.append(moment)
+        return True
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
         def refuse(status: int, message: str):
-            return JSONResponse({"detail": message}, status, headers=HEADERS)
+            return JSONResponse({"detail": message}, status, headers=headers)
 
-        if request.url.path.startswith("/api"):
-            window = hits[request.client.host if request.client else "?"]
-            moment = time.monotonic()
-            while window and moment - window[0] > 60:
-                window.popleft()
-            if len(window) >= settings.rate_limit_per_minute:
+        path, method = request.url.path, request.method
+        heavy = demo and method == "POST" and path.startswith(HEAVY)
+        if path.startswith("/api"):
+            client = client_of(request)
+            if not within("any", client, settings.rate_limit_per_minute) or \
+                    (heavy and not within("heavy", client, settings.analyses_per_minute)):
                 return refuse(429, "Too many requests. Wait a minute and try again.")
-            window.append(moment)
-        if request.method not in ("GET", "HEAD", "OPTIONS"):
-            # blocks cross-site form posts against a localhost service
+        if method not in ("GET", "HEAD", "OPTIONS"):
+            # blocks cross-site form posts; a hosted demo is reached on a host that is only known at run time
             origin = request.headers.get("origin")
-            if origin and origin not in origins:
+            same = demo and origin and urlsplit(origin).netloc == request.headers.get("host")
+            if origin and origin not in origins and not same:
                 return refuse(403, "Cross-origin request refused.")
             length = request.headers.get("content-length")
             if request.headers.get("transfer-encoding") or (length and not length.isdigit()):
                 return refuse(411, "A Content-Length header is required.")
             if int(length or 0) > settings.max_request_bytes:
                 return refuse(413, f"Upload is larger than {settings.max_request_bytes // 1024 // 1024} MB.")
+        token = None
+        if workspaces:
+            token = workspaces.token(request.cookies.get(COOKIE))
+            full = heavy and workspaces.size(token) >= settings.max_session_bytes
+            try:
+                # only uploads and analyses create one, so their stricter limit also bounds how fast they appear
+                database = workspaces.open(token, writing=heavy)
+            except NoRoom:
+                return refuse(503, "The demonstration is full right now. Try again in a few minutes.")
+            if full:
+                return refuse(507, "This demo workspace is full. Delete an investigation or runbook first.")
+            workspace.set(database)
         try:
             response = await call_next(request)
-        except Exception:
-            log.exception("unhandled error on %s %s", request.method, request.url.path)
+        except Exception as error:
+            if demo:  # exception messages can quote uploaded text, which stays out of hosted logs
+                log.error("unhandled %s on %s %s", type(error).__name__, method, path)
+            else:
+                log.exception("unhandled error on %s %s", method, path)
             return refuse(500, "Something went wrong on the server. Check the server log.")
-        response.headers.update(HEADERS)
-        if request.url.path.startswith("/api"):
+        response.headers.update(headers)
+        if path.startswith("/api"):
             response.headers["Cache-Control"] = "no-store"
+        if token:
+            response.set_cookie(COOKIE, token, max_age=settings.workspace_ttl_s, httponly=True, samesite="lax",
+                                secure=request.headers.get("x-forwarded-proto", request.url.scheme) == "https")
         return response
 
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[h.strip() for h in settings.allowed_hosts.split(",")])
@@ -92,6 +141,16 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
         if errors:
             raise HTTPException(422, " ".join(errors))
         return result
+
+    async def analyse(work):
+        """Run analysis off the event loop; a hosted demo takes only a few at once."""
+        if slots and not slots.acquire(blocking=False):
+            raise HTTPException(503, "The demonstration is busy. Try again in a few seconds.", {"Retry-After": "10"})
+        try:
+            return await run_in_threadpool(work)
+        finally:
+            if slots:
+                slots.release()
 
     def found(value, what: str):
         if value is None or value is False:
@@ -119,6 +178,8 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
 
     @app.put("/api/settings")
     def write_settings(policy: AiPolicy) -> AiPolicy:
+        if demo:
+            raise HTTPException(403, "Settings are fixed in the public demo.")
         store.save_policy(policy)
         store.log_activity("settings", f"cloud sharing {'allowed' if policy.cloud_permitted else 'blocked'}")
         return policy
@@ -157,15 +218,16 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
     @app.post("/api/runbooks", status_code=201)
     async def upload_runbooks(collection: Annotated[str, Form(min_length=1, max_length=80)],
                               files: Annotated[list[UploadFile], File()]):
-        return service.add_runbooks(collection.strip() or "Runbooks", await read(files, RUNBOOK_EXTENSIONS))
+        documents = await read(files, RUNBOOK_EXTENSIONS)
+        return await analyse(lambda: service.add_runbooks(collection.strip() or "Runbooks", documents))
 
     @app.get("/api/scenarios")
     def scenarios():
         return service.scenarios()
 
     @app.post("/api/scenarios/{name}/investigate", status_code=201)
-    def run_scenario(name: str):
-        return {"id": found(service.run_scenario(name), "Sample incident")}
+    async def run_scenario(name: str):
+        return {"id": found(await analyse(lambda: service.run_scenario(name)), "Sample incident")}
 
     @app.post("/api/investigations", status_code=201)
     async def create_investigation(
@@ -176,13 +238,17 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
             name: Annotated[str, Form(max_length=120)] = ""):
         log_files = await read(logs, LOG_EXTENSIONS)
         selected = list(collection_ids or [])
-        try:
-            if runbooks:
-                added = service.add_runbooks(collection.strip() or "Uploaded runbooks",
-                                             await read(runbooks, RUNBOOK_EXTENSIONS))
+        documents = await read(runbooks, RUNBOOK_EXTENSIONS) if runbooks else []
+        dataset = name.strip() or ", ".join(n for n, _ in log_files)[:120]
+
+        def work():
+            if documents:
+                added = service.add_runbooks(collection.strip() or "Uploaded runbooks", documents)
                 selected.append(added["collection_id"])
-            dataset = name.strip() or ", ".join(n for n, _ in log_files)[:120]
             return {"id": service.investigate(log_files, list(dict.fromkeys(selected)), dataset)}
+
+        try:
+            return await analyse(work)
         except IngestError as error:
             raise HTTPException(422, str(error)) from None
 
@@ -253,6 +319,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
             "median_duration_ms": sorted(r["duration_ms"] for r in rows)[len(rows) // 2] if rows else 0,
             "runbooks": len(store.document_rows()),
             "recent_activity": store.activity(),
+            "public_demo": demo,
         }
 
     @app.get("/{path:path}", include_in_schema=False)

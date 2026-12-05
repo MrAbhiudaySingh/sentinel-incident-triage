@@ -67,7 +67,7 @@ On Linux or macOS use `.venv/bin/python` instead (not tried). Use `--port 9000` 
 
 ### Local-only operation
 
-This is the default. Cloud analysis is off, the server listens on `127.0.0.1` only, the interface loads no external assets, and analysing the bundled samples made no outbound network connection in testing. The Ollama address must be `localhost`, `127.0.0.1` or `::1`, and proxy variables are ignored for it, because the local model receives unredacted text. Package installation and the optional model download need the internet.
+This is the default for a private install. Cloud analysis is off, the server listens on `127.0.0.1` only, the interface loads no external assets, and analysing the bundled samples made no outbound network connection in testing. The Ollama address must be `localhost`, `127.0.0.1` or `::1`, and proxy variables are ignored for it, because the local model receives unredacted text. Package installation and the optional model download need the internet.
 
 ### Optional extras
 
@@ -103,6 +103,18 @@ How a model is used and what happens when it fails:
 * The Anthropic request enables server-side refusal fallbacks, so a declined request may be answered by a different model chosen by Anthropic.
 
 Configuration variables are listed in [.env.example](.env.example).
+
+## Public demo on Cloud Run
+
+The repository includes a [Dockerfile](Dockerfile) for a shared demonstration: each browser gets its own temporary workspace, AI settings are fixed, and nothing is stored durably. It has been built and tested with local Docker; it has not been deployed to Cloud Run from here. Do not upload sensitive logs to a public demo. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+```powershell
+docker build -t sentinel:demo .
+```
+
+```powershell
+docker run --rm -p 8080:8080 sentinel:demo
+```
 
 ## Test and benchmark
 
@@ -155,11 +167,11 @@ One run per embedder on one Windows 11 laptop. Raw output is in [benchmarks/](be
 
 These latencies exclude the model availability check. In the app, with "use the local model" on (the default) and Ollama not running, each analysis waited about 2 seconds for that check on the test laptop. Turning the setting off brought one sample from 2.14 s to 0.09 s.
 
-Automated tests: 71 backend tests (92% line coverage) and 7 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation and hostile input sizes.
+Automated tests: 93 backend tests (93% line coverage) and 23 frontend tests. They include fabricated citations, invented commands, edited runbooks, prompt injection inside logs and runbooks, upload validation, hostile input sizes and the public demo's isolation, limits and cleanup.
 
 ## Assumptions
 
-* One engineer runs it on their own machine. There is no authentication, so the server listens on `127.0.0.1` only.
+* One engineer runs it on their own machine. There is no authentication, so a private install listens on `127.0.0.1` only. The only way to serve other machines is the public demo mode, which separates visitors but does not authenticate them.
 * Logs are UTF-8 text. Timestamps without a time zone are read as UTC.
 * Runbooks are Markdown with headings such as Diagnosis, Remediation and Verification. Steps are only taken from sections like these.
 * Logs and runbooks are untrusted data. Nothing in them is executed, and no command is ever run automatically.
@@ -175,4 +187,4 @@ Automated tests: 71 backend tests (92% line coverage) and 7 frontend tests. They
 
 ## Credits
 
-[Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Lucide](https://lucide.dev) icons (ISC). All logs and runbooks in `benchmarks/` are synthetic.
+[Archivo](https://github.com/Omnibus-Type/Archivo), [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) typefaces (SIL Open Font License) and [Lucide](https://lucide.dev) icons (ISC). All logs and runbooks in `benchmarks/` are synthetic.

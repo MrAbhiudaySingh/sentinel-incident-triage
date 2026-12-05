@@ -4,6 +4,7 @@ import threading
 from pathlib import Path
 
 from .ai.providers import AnthropicProvider, OllamaProvider, Provider
+from .ai.router import AiPolicy
 from .analysis import investigate
 from .config import Settings
 from .ingest import IngestError, unique_names
@@ -19,6 +20,10 @@ class Service:
                  local: Provider | None = None, cloud: Provider | None = None):
         self.settings = settings
         self.store = Store(settings.db_path)
+        if settings.public_demo:
+            # no Ollama runs beside a hosted demo, and a visitor must not decide where others' data goes
+            self.store.fixed_policy = AiPolicy(use_local_model=False, local_only=not settings.cloud_enabled,
+                                               allow_cloud=settings.cloud_enabled)
         self._embedder = embedder
         self._embedder_lock = threading.Lock()
         self.local = local or OllamaProvider(settings)

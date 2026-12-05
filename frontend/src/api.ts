@@ -63,6 +63,7 @@ export interface Facets {
   groups: { group_id: string; service: string; level: Level; message: string; n: number; first_seen: string | null }[];
 }
 export interface Analytics {
+  public_demo?: boolean;
   investigations: number; active: number; runbooks: number; median_duration_ms: number;
   severity: Record<string, number>; outcome: Record<string, number>; verification: Record<string, number>;
   root_categories: Record<string, number>; workflow: Record<string, number>;
