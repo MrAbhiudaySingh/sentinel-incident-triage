@@ -3,10 +3,9 @@ import { Link } from "react-router-dom";
 import type { Analytics, Summary } from "../api";
 import { Illustration } from "../art";
 import { Columns } from "../charts";
-import { SEVERITIES, severityTone, sortIncidents } from "../incidents";
-import { isOpen } from "../shell";
+import { isOpen, SEVERITIES, severityTone, sortIncidents } from "../incidents";
 import { Badge, capital, causeName, Confidence, day, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad, VerificationBadge } from "../ui";
-import { Samples } from "./Incidents";
+import { Samples } from "../samples";
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 

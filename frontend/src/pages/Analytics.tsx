@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import type { Analytics as Data, Summary } from "../api";
 import { Illustration } from "../art";
 import { Bars, Columns, Composition } from "../charts";
-import { severityTone, SEVERITIES, sortIncidents } from "../incidents";
-import { isOpen } from "../shell";
+import { isOpen, severityTone, SEVERITIES, sortIncidents } from "../incidents";
 import { Badge, capital, causeName, day, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad } from "../ui";
 
 type Fill = "accent" | "neutral" | "other" | "bad" | "warn" | "good";

@@ -3,12 +3,22 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, Evidence, Investigation as Data, Report, Step, TimelineEntry, Workflow } from "../api";
 import { Composition, ServiceMap, SignalTrace } from "../charts";
+import { WORKFLOWS } from "../incidents";
 import { CodeBlock, Confirm, Drawer, Menu, Segmented, Tabs } from "../kit";
 import { Badge, capital, clock, Empty, Meter, number, PageHeader, Panel, Problem, Skeleton, useLoad, useToast, VerificationBadge } from "../ui";
 
 export const logLink = (run: string, record: string) => `/logs/${run}?record=${encodeURIComponent(record)}`;
 const sourceLink = (documentId: string, from: number, to: number) => `/runbooks/${documentId}?from=${from}&to=${to}`;
-const WORKFLOW: [Workflow, string][] = [["open", "Open"], ["investigating", "Investigating"], ["mitigated", "Mitigated"], ["resolved", "Resolved"]];
+
+/** Saved ticks for a run. Browser storage is outside our control, so anything unreadable means none. */
+export function readTicks(key: string): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 function EvidenceList({ run, items, report, limit = 4 }: { run: string; items: Evidence[]; report: Report; limit?: number }) {
   const [all, setAll] = useState(false);
@@ -30,7 +40,7 @@ function EvidenceList({ run, items, report, limit = 4 }: { run: string; items: E
 function Remediation({ run, steps }: { run: string; steps: Step[] }) {
   // ticks are a personal working aid, kept in this browser only
   const key = `sentinel.done.${run}`;
-  const [done, setDone] = useState<string[]>(() => JSON.parse(localStorage.getItem(key) ?? "[]"));
+  const [done, setDone] = useState(() => readTicks(key));
   const [source, setSource] = useState<Step | null>(null);
   const toggle = (id: string) => {
     const next = done.includes(id) ? done.filter((d) => d !== id) : [...done, id];
@@ -152,7 +162,7 @@ export default function Investigation() {
   return (
     <>
       <CaseHeader data={data}
-        status={<div className="scroll-x"><Segmented label="Status" options={WORKFLOW} value={data.workflow} disabled={busy}
+        status={<div className="scroll-x"><Segmented label="Status" options={WORKFLOWS.map((w): [Workflow, string] => [w, capital(w)])} value={data.workflow} disabled={busy}
           onChange={(workflow) => act(() => api(`/investigations/${id}`, { method: "PATCH", body: { workflow } }), "Status saved")} /></div>}
         actions={<>
           <Link className="btn" to={`/logs/${id}`}><FileSearch size={15} aria-hidden />Logs</Link>

@@ -172,11 +172,18 @@ export function Confirm({ title, children, action, onConfirm, onClose }: {
   );
 }
 
-export function CopyButton({ text, label = "Copy", message = "Copied", disabled }: { text: string; label?: string; message?: string; disabled?: boolean }) {
+/** Copy to the clipboard and say whether it worked. */
+export function useCopy() {
   const toast = useToast();
+  return (text: string, message: string) =>
+    navigator.clipboard.writeText(text).then(() => toast(message, "ok"), () => toast("Copy was blocked by the browser.", "error"));
+}
+
+export function CopyButton({ text, label = "Copy", message = "Copied", disabled }: { text: string; label?: string; message?: string; disabled?: boolean }) {
+  const copy = useCopy();
   return (
     <button type="button" className="copy" aria-label={label} title={label} disabled={disabled}
-            onClick={() => navigator.clipboard.writeText(text).then(() => toast(message, "ok"), () => toast("Copy was blocked by the browser.", "error"))}>
+            onClick={() => copy(text, message)}>
       <Copy size={14} aria-hidden />
     </button>
   );

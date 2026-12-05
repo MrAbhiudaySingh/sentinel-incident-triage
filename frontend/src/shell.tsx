@@ -3,7 +3,7 @@ import { Activity, BarChart3, Bell, BookOpen, Cloud, CornerDownLeft, FileSearch,
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import type { Analytics, Doc, Policy, Summary } from "./api";
-import { sortIncidents } from "./incidents";
+import { isOpen, sortIncidents } from "./incidents";
 import { Drawer } from "./kit";
 import { setTheme } from "./theme";
 import { Badge, capital, day, useLoad, Problem } from "./ui";
@@ -16,8 +16,6 @@ const NAV = [
   { path: "/analytics", label: "Analytics", short: "Analytics", icon: BarChart3, group: "Knowledge" },
   { path: "/settings", label: "Settings", short: "Settings", icon: Cog, group: "System" },
 ];
-
-export const isOpen = (r: Summary) => r.workflow === "open" || r.workflow === "investigating";
 
 interface Command { label: string; kind: string; hint?: string; icon: ReactNode; run: () => void }
 

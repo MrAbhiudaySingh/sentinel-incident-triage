@@ -1,10 +1,13 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { ReactNode, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import type { Summary } from "./api";
+import type { Summary, Workflow } from "./api";
 import { Badge, causeName, Confidence, day, VerificationBadge } from "./ui";
 
 export const SEVERITIES = ["critical", "high", "medium", "low"];
+export const WORKFLOWS: readonly Workflow[] = ["open", "investigating", "mitigated", "resolved"];
+/** Still needs someone: mirrors the server's ACTIVE_WORKFLOWS. */
+export const isOpen = (r: Summary) => r.workflow === "open" || r.workflow === "investigating";
 export const severityTone = (s: string) => (s === "critical" || s === "high" ? "bad" : s === "medium" ? "warn" : "neutral");
 
 export type SortKey = "severity" | "title" | "confidence" | "verification" | "workflow" | "created_at";

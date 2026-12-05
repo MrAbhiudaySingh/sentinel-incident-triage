@@ -1,44 +1,12 @@
-import { ArrowRight, Eye, FileSearch, FileText, MoreHorizontal, Play, Plus, Upload, X } from "lucide-react";
+import { ArrowRight, Eye, FileSearch, FileText, MoreHorizontal, Plus, Upload, X } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Analytics, api, Collection, Investigation, Scenario, Summary, upload, Workflow } from "../api";
-import { IncidentTable, SEVERITIES } from "../incidents";
+import { Analytics, api, Collection, Investigation, Summary, upload, Workflow } from "../api";
+import { IncidentTable, SEVERITIES, WORKFLOWS } from "../incidents";
+import { Samples } from "../samples";
 import { CodeBlock, Drawer, Menu, MultiSelect, Segmented } from "../kit";
 import { Analysing, Badge, capital, Confidence, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast, VerificationBadge } from "../ui";
 import { Illustration } from "../art";
-
-export function Samples() {
-  const { data, error, reload } = useLoad<Scenario[]>("/scenarios");
-  const [busy, setBusy] = useState("");
-  const toast = useToast(), navigate = useNavigate();
-  if (error) return <Problem message={error} retry={reload} />;
-  if (!data) return <Skeleton />;
-  if (!data.length) return <Empty title="No sample incidents found">Run scripts/generate_scenarios.py to create them.</Empty>;
-  const run = async (name: string) => {
-    setBusy(name);
-    try {
-      const { id } = await api<{ id: string }>(`/scenarios/${name}/investigate`, { method: "POST" });
-      toast("Investigation complete", "ok");
-      navigate(`/incidents/${id}`);
-    } catch (e) {
-      toast((e as Error).message, "error");
-      setBusy("");
-    }
-  };
-  return (
-    <>
-    {busy && <Analysing label="Analysing logs and runbooks…" />}
-    <div className="samples">
-      {data.map((s) => (
-        <button key={s.name} onClick={() => run(s.name)} disabled={!!busy} aria-busy={busy === s.name}>
-          <Play size={15} aria-hidden />
-          <span><strong>{s.title}</strong><span className="muted">{busy === s.name ? "Investigating…" : `${s.logs} log files, ${s.runbooks} runbooks`}</span></span>
-        </button>
-      ))}
-    </div>
-    </>
-  );
-}
 
 function FilePicker({ label, hint, accept, files, onChange }: {
   label: string; hint: string; accept: string; files: File[]; onChange: (f: File[]) => void;
@@ -166,8 +134,6 @@ function Preview({ id, onClose }: { id: string; onClose: () => void }) {
   );
 }
 
-const STATUSES = ["open", "investigating", "mitigated", "resolved"] as const;
-
 export default function Incidents() {
   const [params, setParams] = useSearchParams();
   const { data, error, reload } = useLoad<Summary[]>("/investigations");
@@ -207,7 +173,7 @@ export default function Incidents() {
       <section className="panel history" aria-label="Incident history">
         <div className="scroll-x">
           <Segmented label="Status" value={status} onChange={(v) => filter("status", v === "all" ? [] : [v])}
-            options={["all", ...STATUSES].map((w) => [w, <>{capital(w)}<span className="count">{w === "all" ? matching.length : matching.filter((r) => r.workflow === w).length}</span></>])} />
+            options={["all", ...WORKFLOWS].map((w) => [w, <>{capital(w)}<span className="count">{w === "all" ? matching.length : matching.filter((r) => r.workflow === w).length}</span></>])} />
         </div>
         <div className="filters">
           <input type="search" aria-label="Search incidents" placeholder="Search title, dataset or service" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -224,7 +190,7 @@ export default function Incidents() {
                   { label: "Quick preview", icon: <Eye size={15} />, onSelect: () => setPreview(r.id) },
                   { label: "Open investigation", icon: <ArrowRight size={15} />, onSelect: () => navigate(`/incidents/${r.id}`) },
                   { label: "View logs", icon: <FileSearch size={15} />, onSelect: () => navigate(`/logs/${r.id}`) },
-                  ...STATUSES.filter((w) => w !== r.workflow).map((w) => ({ label: `Mark ${w}`, onSelect: () => setStatus(r.id, w) })),
+                  ...WORKFLOWS.filter((w) => w !== r.workflow).map((w) => ({ label: `Mark ${w}`, onSelect: () => setStatus(r.id, w) })),
                 ]}><MoreHorizontal size={16} aria-hidden /></Menu>
               )} />
               <p className="muted table-count" role="status">{rows.length} of {data.length} incidents</p>

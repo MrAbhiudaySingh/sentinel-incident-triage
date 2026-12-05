@@ -6,6 +6,7 @@ import App from "./App";
 import type { Report } from "./api";
 import { SignalTrace } from "./charts";
 import { Highlight } from "./pages/LogExplorer";
+import { readTicks } from "./pages/Investigation";
 import { headings } from "./pages/Runbooks";
 import { Badge } from "./ui";
 
@@ -68,6 +69,13 @@ test("log highlighting treats the search as literal text", () => {
 
 test("headings inside code fences are ignored", () => {
   expect(headings("# A\n```\n# no\n```\n## B").map((h) => h.title)).toEqual(["A", "B"]);
+});
+
+test("unreadable saved ticks do not break an investigation", () => {
+  const saved: Record<string, string> = { broken: "{oops", wrong: '{"a":1}', mixed: '["step_1",2,null]' };
+  vi.stubGlobal("localStorage", { getItem: (key: string) => saved[key] ?? null });
+  expect(["broken", "wrong", "mixed", "absent"].map(readTicks)).toEqual([[], [], ["step_1"], []]);
+  vi.unstubAllGlobals();
 });
 
 test("timeline events are keyboard operable", () => {

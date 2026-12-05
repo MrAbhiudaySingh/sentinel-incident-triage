@@ -3,8 +3,8 @@ import { Fragment, useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import type { Facets, LogPage, LogRow, Summary } from "../api";
 import { Histogram } from "../charts";
-import { CodeBlock, Segmented } from "../kit";
-import { Badge, capital, clock, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+import { CodeBlock, Segmented, useCopy } from "../kit";
+import { Badge, capital, clock, Empty, number, PageHeader, Panel, Problem, Skeleton, useLoad } from "../ui";
 import { Illustration } from "../art";
 
 const LIMIT = 100;
@@ -20,7 +20,7 @@ const ORDER = ["critical", "error", "warning", "info", "debug"];
 function Inspector({ record: r, term, onClose, onFilter, onStep }: {
   record: LogRow; term: string; onClose: () => void; onFilter: (changes: Record<string, string>) => void; onStep: (by: number) => void;
 }) {
-  const toast = useToast();
+  const copy = useCopy();
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", key);
@@ -49,7 +49,7 @@ function Inspector({ record: r, term, onClose, onFilter, onStep }: {
       <div className="actions">
         <button className="btn" onClick={() => onFilter({ group: r.group_id })}>Show this group</button>
         <button className="btn" onClick={() => onFilter({ service: r.service })}>Only {r.service}</button>
-        <button className="btn" onClick={() => navigator.clipboard.writeText(r.raw).then(() => toast("Record copied", "ok"), () => toast("Copy was blocked by the browser.", "error"))}>
+        <button className="btn" onClick={() => copy(r.raw, "Record copied")}>
           <Copy size={14} aria-hidden />Copy
         </button>
       </div>

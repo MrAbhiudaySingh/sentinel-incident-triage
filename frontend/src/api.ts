@@ -73,7 +73,9 @@ export interface Analytics {
   records: { total_records: number; noise_records: number; signal_records: number };
   recent_activity: { at: string; kind: string; detail: string }[];
 }
-export interface Doc { id: string; collection_id: string; collection: string; path: string; title: string; lines: number; sha256: string; indexed_at: string; content?: string }
+export interface Doc { id: string; collection_id: string; collection: string; path: string; title: string; lines: number; sha256: string; indexed_at: string }
+/** One runbook with its source. Title and length are optional so a reply without them still renders. */
+export interface DocDetail extends Omit<Doc, "title" | "lines"> { title?: string; lines?: number; content: string }
 export interface Collection { id: string; name: string; documents: number }
 export interface Scenario { name: string; title: string; logs: number; runbooks: number }
 export interface Policy {

@@ -1,7 +1,7 @@
 import { FileText, Folder, MoreHorizontal, Trash2, Upload } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { api, Doc, upload } from "../api";
+import { api, Doc, DocDetail, upload } from "../api";
 import { Confirm, CopyButton, Menu } from "../kit";
 import { Badge, day, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
 import { Illustration } from "../art";
@@ -28,7 +28,7 @@ export function lineKinds(content: string) {
 
 /** Source is shown as numbered plain text: line numbers are what citations point at, and no HTML is rendered. */
 function Viewer({ id }: { id: string }) {
-  const { data, error, reload } = useLoad<Doc>(`/documents/${encodeURIComponent(id)}`);
+  const { data, error, reload } = useLoad<DocDetail>(`/documents/${encodeURIComponent(id)}`);
   const [params] = useSearchParams();
   const from = Number(params.get("from")), to = Number(params.get("to"));
   const [confirming, setConfirming] = useState(false);
@@ -38,9 +38,8 @@ function Viewer({ id }: { id: string }) {
   useEffect(() => { if (data && from) jump(from); }, [data, from]);
   if (error) return <Panel><Problem message={`${error} It may have been replaced or removed since it was cited.`} retry={reload} /></Panel>;
   if (!data) return <Panel><Skeleton rows={10} /></Panel>;
-  const lines = data.content!.split("\n"), kinds = lineKinds(data.content!);
-  // the single-document endpoint returns no title, so the first heading names it
-  const title = data.title ?? headings(data.content!)[0]?.title ?? data.path;
+  const lines = data.content.split("\n"), kinds = lineKinds(data.content), outline = headings(data.content);
+  const title = data.title ?? outline[0]?.title ?? data.path;
   const remove = () => api(`/documents/${id}`, { method: "DELETE" })
     .then(() => { toast("Runbook deleted", "ok"); navigate("/runbooks"); }, (e: Error) => { setConfirming(false); toast(e.message, "error"); });
   return (
@@ -65,7 +64,7 @@ function Viewer({ id }: { id: string }) {
       )}
       <div className="reader">
         <nav aria-label="Sections" className="outline">
-          {headings(data.content!).map((h) => (
+          {outline.map((h) => (
             <button key={h.line} aria-current={at === h.line ? "location" : undefined} style={{ paddingLeft: 10 + (h.level - 1) * 12 }} onClick={() => jump(h.line)}>{h.title}</button>
           ))}
         </nav>
@@ -73,7 +72,7 @@ function Viewer({ id }: { id: string }) {
           <ol className="source">
             {lines.map((line, i) => <li key={i} id={`L${i + 1}`} className={`${kinds[i]} ${i + 1 >= from && i + 1 <= to ? "cited" : ""}`}><code>{line || " "}</code></li>)}
           </ol>
-          <CopyButton text={data.content!} label="Copy document" />
+          <CopyButton text={data.content} label="Copy document" />
         </div>
       </div>
       {confirming && <Confirm title="Delete this runbook?" action="Delete permanently" onConfirm={remove} onClose={() => setConfirming(false)}>Reports citing this file will fail re-verification.</Confirm>}
