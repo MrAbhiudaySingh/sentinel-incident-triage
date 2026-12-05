@@ -9,11 +9,15 @@ SENTINEL is a modular monolith: one Python process serving a JSON API and the bu
 | `backend/sentinel/logs/` | Parse logs, group by signature, classify, failure taxonomy |
 | `backend/sentinel/correlation.py` | Service relations and cause candidate scoring |
 | `backend/sentinel/retrieval/` | Markdown chunking with exact lines, FAISS + BM25 index, step extraction |
-| `backend/sentinel/analysis.py` | Builds the incident report |
+| `backend/sentinel/analysis.py` | Runs an investigation and assembles the report |
+| `backend/sentinel/evidence.py`, `remediation.py`, `sections.py` | Evidence ids and excerpts, runbook steps, the report's sections |
+| `backend/sentinel/model_pass.py` | The optional model pass over the rules' hypotheses |
 | `backend/sentinel/ai/` | Redaction, providers, routing, constrained model reasoning |
 | `backend/sentinel/verification.py` | Independent checks of a finished report |
 | `backend/sentinel/schemas.py` | The report contract |
-| `backend/sentinel/storage.py`, `service.py`, `api.py`, `ingest.py` | Persistence, orchestration, HTTP boundary, upload validation |
+| `backend/sentinel/storage.py`, `service.py`, `ingest.py` | Persistence, orchestration, upload validation |
+| `backend/sentinel/api.py`, `guard.py`, `demo.py` | HTTP routes; request limits, write checks and headers; public demo workspaces |
+| `backend/sentinel/analytics.py` | Totals over stored investigations |
 | `frontend/src/` | React and TypeScript interface |
 | `benchmarks/`, `scripts/` | Synthetic scenarios, their generator, measured results |
 

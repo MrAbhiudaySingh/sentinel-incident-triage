@@ -2,7 +2,15 @@
 
 A **public hackathon demonstration**: no authentication, temporary storage, rules-based analysis.
 
-**Status:** prepared and rehearsed in a Linux container with the pinned dependencies. **It has not been built or run on Vercel.** Treat it as unproven until the checks under *Test the deployment* pass on a real URL.
+**Status:** deployed at <https://sentinel-incident-triage.vercel.app> from local commit `1a2a2f0` with the Vercel CLI (function region `iad1`, no environment variables, no Git connection). Later code changes are not deployed.
+
+### What was measured on the live URL
+
+* A scripted check passed 23 of 24 cases. The failing case was an error in the check itself; repeated with a 3.8 MB log, the upload was accepted in 4.0 s.
+* **Saved results are unreliable there.** In 10 rounds of the browser requesting one saved investigation's pages in parallel, 20 responses were 404 and 10 were 200, and the missing-workspace notice appeared in 9 rounds. 20 reads made one after another all returned 200. After a burst of load, reads 2, 5 and 8 minutes later all returned 404.
+* Not done: the firewall rate limiting rule below, and a recheck after 15 idle minutes without prior load.
+
+Treat the deployment as good for showing one analysis at a time, not for keeping history.
 
 ## How it fits Vercel
 
