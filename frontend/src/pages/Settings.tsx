@@ -1,8 +1,34 @@
-import { Cloud, HardDrive, ShieldAlert, ShieldCheck } from "lucide-react";
+import { ArrowRight, Ban, Cloud, HardDrive } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
-import { api, Policy, Providers } from "../api";
-import { Badge, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+import { api, Analytics, Policy, Providers } from "../api";
+import { Segmented } from "../kit";
 import { Theme, useTheme } from "../theme";
+import { Badge, capital, number, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+
+const SECTIONS = [["privacy", "Privacy and data"], ["local", "Local model"], ["cloud", "Cloud model"], ["runtime", "Runtime status"], ["preferences", "Preferences"]];
+
+/** Where evidence is processed under the saved policy, drawn as the two places it could go. */
+function DataRoute({ sends }: { sends: boolean }) {
+  return (
+    <section className={`deck route ${sends ? "sends" : ""}`} aria-label="Where your data goes">
+      <p className="display headline">{sends ? "Redacted evidence and runbook steps may be sent to Anthropic" : "Nothing leaves this machine"}</p>
+      {sends && <p className="muted">Redaction can miss things.</p>}
+      <div className="lanes">
+        <div>
+          <HardDrive size={20} aria-hidden />
+          <h2>This machine</h2>
+          <p className="tags"><span>Logs</span><span>Runbooks</span><span>Search index</span><span>Rules engine</span><span>Reports</span></p>
+        </div>
+        <span className="gate">{sends ? <ArrowRight size={18} aria-hidden /> : <Ban size={18} aria-hidden />}<b>{sends ? "Redacted" : "Blocked"}</b></span>
+        <div className="far">
+          <Cloud size={20} aria-hidden />
+          <h2>Anthropic cloud</h2>
+          <p className="tags">{sends ? <><span>Redacted evidence</span><span>Runbook steps</span></> : <span>Receives nothing</span>}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Provider({ providers, cloud }: { providers?: Providers; cloud: boolean }) {
   if (!providers) return <Skeleton rows={1} />;
@@ -10,8 +36,8 @@ function Provider({ providers, cloud }: { providers?: Providers; cloud: boolean 
   if (!p) return null;
   return (
     <div className="provider">
-      {cloud ? <Cloud size={20} aria-hidden /> : <HardDrive size={20} aria-hidden />}
-      <span><strong>{cloud ? "Anthropic (cloud)" : "Ollama (this machine)"}</strong><span className="muted">{p.model}: {p.detail}</span></span>
+      <i>{cloud ? <Cloud size={18} aria-hidden /> : <HardDrive size={18} aria-hidden />}</i>
+      <span><strong>{cloud ? "Anthropic (cloud)" : "Ollama (this machine)"}</strong><small><span className="mono">{p.model}</span>: {p.detail}</small></span>
       <Badge value={p.available && p.permitted ? "verified" : "low"} label={!p.permitted ? "Not permitted" : p.available ? "Ready" : "Unavailable"} />
     </div>
   );
@@ -20,6 +46,7 @@ function Provider({ providers, cloud }: { providers?: Providers; cloud: boolean 
 export default function Settings() {
   const stored = useLoad<Policy>("/settings");
   const providers = useLoad<Providers>("/providers");
+  const analytics = useLoad<Analytics>("/analytics");
   const [policy, setPolicy] = useState<Policy>();
   const [theme, setTheme] = useTheme();
   const toast = useToast();
@@ -40,8 +67,8 @@ export default function Settings() {
   };
   const toggle = (key: "use_local_model" | "local_only" | "allow_cloud", label: string, disabled = false) => (
     <label className="switch">
-      <input type="checkbox" checked={policy[key]} disabled={disabled} onChange={(e) => setPolicy({ ...policy, [key]: e.target.checked })} />
       <strong>{label}</strong>
+      <input type="checkbox" role="switch" checked={policy[key]} disabled={disabled} onChange={(e) => setPolicy({ ...policy, [key]: e.target.checked })} />
     </label>
   );
   const numeric = (key: "complexity_services" | "ambiguity_margin" | "max_local_prompt_chars", label: string, min: number, max: number, step = 1) => (
@@ -49,52 +76,61 @@ export default function Settings() {
       <input type="number" min={min} max={max} step={step} required value={policy[key]} onChange={(e) => setPolicy({ ...policy, [key]: Number(e.target.value) })} />
     </label>
   );
+  const a = analytics.data;
   return (
     <>
       <PageHeader title="Settings" />
-      <form onSubmit={save} className="settings">
-        {providers.error && <Problem message={providers.error} retry={providers.reload} />}
-        <Panel title="Privacy">
-          <div className={`flow ${sends ? "warn" : ""}`}>
-            {sends ? <ShieldAlert size={18} aria-hidden /> : <ShieldCheck size={18} aria-hidden />}
-            <div>
-              <strong>{sends ? "Redacted evidence and runbook steps may be sent to Anthropic" : "Nothing leaves this machine"}</strong>
-              {sends && <p className="muted">Redaction can miss things.</p>}
+      <div className="settings">
+        <nav aria-label="Settings sections" className="section-nav">
+          {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
+        <form onSubmit={save} className="stack">
+          {providers.error && <Problem message={providers.error} retry={providers.reload} />}
+          <DataRoute sends={sends} />
+          <Panel id="privacy" title="Privacy and data">{toggle("local_only", "Local only")}</Panel>
+          <Panel id="local" title="Local model">
+            <div className="stack tight">
+              <Provider providers={providers.data} cloud={false} />
+              {toggle("use_local_model", "Use the local model")}
+              <div className="grid two">{numeric("max_local_prompt_chars", "Largest prompt for the local model", 2000, 200000, 1000)}</div>
             </div>
-          </div>
-          <div className="stack below">
-            {toggle("local_only", "Local only")}
-          </div>
-        </Panel>
-        <Panel title="Local model" note={providers.data && `Retrieval embeddings: ${providers.data.embedder}`}>
-          <div className="stack">
-            <Provider providers={providers.data} cloud={false} />
-            {toggle("use_local_model", "Use the local model")}
-            <div className="grid two">{numeric("max_local_prompt_chars", "Largest prompt for the local model", 2000, 200000, 1000)}</div>
-          </div>
-        </Panel>
-        <Panel title="Cloud model">
-          <div className="stack">
-            <Provider providers={providers.data} cloud />
-            {toggle("allow_cloud", "Allow cloud analysis", policy.local_only)}
-            <div className="grid two">
-              {numeric("complexity_services", "Prefer cloud from this many services", 2, 50)}
-              {numeric("ambiguity_margin", "Prefer cloud below this hypothesis margin", 0, 10, 0.1)}
+          </Panel>
+          <Panel id="cloud" title="Cloud model">
+            <div className="stack tight">
+              <Provider providers={providers.data} cloud />
+              {toggle("allow_cloud", "Allow cloud analysis", policy.local_only)}
+              <div className="grid two">
+                {numeric("complexity_services", "Prefer cloud from this many services", 2, 50)}
+                {numeric("ambiguity_margin", "Prefer cloud below this hypothesis margin", 0, 10, 0.1)}
+              </div>
             </div>
-          </div>
-        </Panel>
-        <div className="save-bar">
-          <button className="btn primary">Save settings</button>
-          {dirty && <span className="muted" role="status">Unsaved changes</span>}
-        </div>
-        <Panel title="Preferences">
-          <label className="inline">Theme
-            <select value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
-              <option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option>
-            </select>
-          </label>
-        </Panel>
-      </form>
+          </Panel>
+          {dirty && (
+            <div className="save-bar" role="status">
+              <span>Unsaved changes</span>
+              <button type="button" className="btn" onClick={() => setPolicy(saved)}>Discard</button>
+              <button className="btn primary">Save settings</button>
+            </div>
+          )}
+          <Panel id="runtime" title="Runtime status">
+            <dl className="fields wide">
+              <dt>Retrieval embeddings</dt><dd className="mono">{providers.data?.embedder ?? "Checking"}</dd>
+              {providers.data?.providers.map((p) => [
+                <dt key={`${p.name}-t`}>{capital(p.name)}</dt>,
+                <dd key={`${p.name}-d`}>{p.available ? "Reachable" : "Unavailable"}, {p.permitted ? "permitted" : "not permitted"}</dd>,
+              ])}
+              <dt>Runbooks indexed</dt><dd>{a ? number(a.runbooks ?? 0) : "Checking"}</dd>
+              <dt>Investigations stored</dt><dd>{a ? number(a.investigations ?? 0) : "Checking"}</dd>
+            </dl>
+          </Panel>
+          <Panel id="preferences" title="Preferences">
+            <div className="switch">
+              <strong>Theme</strong>
+              <Segmented<Theme> label="Theme" value={theme} onChange={setTheme} options={[["system", "System"], ["light", "Light"], ["dark", "Dark"]]} />
+            </div>
+          </Panel>
+        </form>
+      </div>
     </>
   );
 }

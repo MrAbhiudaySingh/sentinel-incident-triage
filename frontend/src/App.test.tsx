@@ -62,3 +62,30 @@ test("timeline events are keyboard operable", () => {
   fireEvent.keyDown(screen.getByRole("button"), { key: "Enter" });
   expect(open).toHaveBeenCalledWith(entry);
 });
+
+test("a runbook is named by its first heading when the document carries no title", async () => {
+  const doc = { id: "d", collection_id: "c", collection: "Ops", path: "a.md", content: "# Pool exhaustion\ntext", sha256: "abc", indexed_at: "2026-01-01T00:00:00Z" };
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("/analytics") ? analytics : url.endsWith("/documents/d") ? doc : url.includes("/documents") ? [{ ...doc, title: "Pool exhaustion", lines: 2 }] : []), { status: 200 })));
+  Element.prototype.scrollIntoView = () => {};
+  mount("/runbooks/d");
+  expect(await screen.findByRole("heading", { level: 2, name: "Pool exhaustion" })).toBeTruthy();
+});
+
+test("changing the level while a search is still being typed keeps both", async () => {
+  const asked: string[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    asked.push(url);
+    const body = url.endsWith("/analytics") ? analytics : url.includes("/logs?") ? { total: 0, offset: 0, limit: 100, records: [] }
+      : url.endsWith("/facets") ? { levels: { error: 1 }, services: {}, categories: {}, histogram: [], groups: [] }
+      : url.endsWith("/investigations") ? [{ id: "r1", dataset: "d", title: "t", workflow: "open", severity: "low", services: [], created_at: "2026-01-01T00:00:00Z" }] : [];
+    return new Response(JSON.stringify(body), { status: 200 });
+  }));
+  mount("/logs/r1?level=error");
+  const all = await screen.findByRole("radio", { name: "All" });
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search log text" }), { target: { value: "pool" } });
+  fireEvent.click(all);
+  await new Promise((resolve) => setTimeout(resolve, 450));
+  const last = asked.filter((u) => u.includes("/logs?")).at(-1)!;
+  expect(last).toContain("q=pool");
+  expect(last).not.toContain("level=error");
+});

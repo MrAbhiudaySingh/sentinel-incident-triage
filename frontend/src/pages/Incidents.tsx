@@ -1,9 +1,10 @@
-import { FileText, Play, Plus, Upload, X } from "lucide-react";
+import { ArrowRight, Eye, FileSearch, FileText, MoreHorizontal, Play, Plus, Upload, X } from "lucide-react";
 import { FormEvent, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { api, Collection, Scenario, Summary, upload } from "../api";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { api, Collection, Investigation, Scenario, Summary, upload, Workflow } from "../api";
 import { IncidentTable, SEVERITIES } from "../incidents";
-import { Analysing, capital, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+import { CodeBlock, Drawer, Menu, MultiSelect, Segmented } from "../kit";
+import { Analysing, Badge, capital, Confidence, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast, VerificationBadge } from "../ui";
 import { Illustration } from "../art";
 
 export function Samples() {
@@ -46,7 +47,7 @@ function FilePicker({ label, hint, accept, files, onChange }: {
   const add = (list: FileList | null) => list && onChange([...files, ...Array.from(list)]);
   return (
     <div className="field">
-      <label className={`drop ${over ? "over" : ""}`}
+      <label className={`dropzone ${over ? "over" : ""}`}
              onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
              onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}>
         <Upload size={18} aria-hidden />
@@ -134,38 +135,97 @@ function NewInvestigation() {
   );
 }
 
+/** Enough of a report to decide whether to open it, without losing your place in the list. */
+function Preview({ id, onClose }: { id: string; onClose: () => void }) {
+  const { data, error, reload } = useLoad<Investigation>(`/investigations/${encodeURIComponent(id)}`);
+  const r = data?.report, cause = r?.probable_root_cause;
+  const first = r?.supporting_evidence.find((e) => e.kind === "log");
+  return (
+    <Drawer title={r?.incident_title ?? "Incident"} onClose={onClose}
+            footer={<><Link className="btn primary" to={`/incidents/${id}`}>Open investigation<ArrowRight size={15} aria-hidden /></Link><Link className="btn" to={`/logs/${id}`}>Logs</Link></>}>
+      {error ? <Problem message={error} retry={reload} /> : !r ? <Skeleton rows={6} /> : (
+        <>
+          <div className="meta"><Badge value={r.severity} /><Badge value={r.status} /><VerificationBadge value={r.verification_results.status} /></div>
+          <p>{r.summary}</p>
+          <h3>Probable cause</h3>
+          {cause ? <><p>{cause.statement}</p><Confidence score={r.confidence.score} /></> : <p className="muted">Undetermined</p>}
+          <h3>Affected services</h3>
+          <p className="tags">{r.affected_services.map((s) => <span key={s.name} className={s.impact}>{s.name}</span>)}</p>
+          {first && <><h3>First cited log line</h3><CodeBlock title={first.record_id ?? "log"} text={first.excerpt} /></>}
+          {r.remediation_checklist[0] && <><h3>First action</h3><p>{r.remediation_checklist[0].description}</p></>}
+        </>
+      )}
+    </Drawer>
+  );
+}
+
+const STATUSES = ["open", "investigating", "mitigated", "resolved"] as const;
+
 export default function Incidents() {
   const [params, setParams] = useSearchParams();
   const { data, error, reload } = useLoad<Summary[]>("/investigations");
   const [query, setQuery] = useState("");
-  const [severity, setSeverity] = useState("");
-  const [workflow, setWorkflow] = useState("");
+  const [preview, setPreview] = useState("");
+  const toast = useToast(), navigate = useNavigate();
   const creating = params.has("new");
-  const rows = data?.filter((r) => (!severity || r.severity === severity) && (!workflow || r.workflow === workflow)
+  const severity = params.getAll("severity"), service = params.getAll("service"), status = params.get("status") ?? "all";
+  const filter = (key: string, values: string[]) => setParams((previous) => {
+    const next = new URLSearchParams(previous);
+    next.delete(key);
+    values.forEach((v) => next.append(key, v));
+    return next;
+  }, { replace: true });
+  const matching = (data ?? []).filter((r) => (!severity.length || severity.includes(r.severity))
+    && (!service.length || r.services.some((s) => service.includes(s)))
     && `${r.title} ${r.dataset} ${r.services.join(" ")} ${r.root_category ?? ""}`.toLowerCase().includes(query.toLowerCase()));
+  const rows = matching.filter((r) => status === "all" || r.workflow === status);
+  const count = (pick: (r: Summary) => string[]) => {
+    const totals = new Map<string, number>();
+    (data ?? []).forEach((r) => pick(r).forEach((v) => totals.set(v, (totals.get(v) ?? 0) + 1)));
+    return totals;
+  };
+  const severities = count((r) => [r.severity]), services = count((r) => r.services);
+  const filtered = !!(query || severity.length || service.length || status !== "all");
+  const setStatus = (id: string, workflow: Workflow) =>
+    api(`/investigations/${id}`, { method: "PATCH", body: { workflow } }).then(() => { toast("Status saved", "ok"); reload(); }, (e: Error) => toast(e.message, "error"));
+
   return (
     <>
       <PageHeader title="Incidents">
-        <button className="btn primary" onClick={() => setParams(creating ? {} : { new: "1" })}>
+        <button className="btn primary" onClick={() => filter("new", creating ? [] : ["1"])}>
           {creating ? <X size={16} aria-hidden /> : <Plus size={16} aria-hidden />}{creating ? "Close" : "New investigation"}
         </button>
       </PageHeader>
       {creating && <NewInvestigation />}
-      <Panel title="History">
+      <section className="panel history" aria-label="Incident history">
+        <div className="scroll-x">
+          <Segmented label="Status" value={status} onChange={(v) => filter("status", v === "all" ? [] : [v])}
+            options={["all", ...STATUSES].map((w) => [w, <>{capital(w)}<span className="count">{w === "all" ? matching.length : matching.filter((r) => r.workflow === w).length}</span></>])} />
+        </div>
         <div className="filters">
           <input type="search" aria-label="Search incidents" placeholder="Search title, dataset or service" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <select aria-label="Severity" value={severity} onChange={(e) => setSeverity(e.target.value)}>
-            <option value="">All severities</option>{SEVERITIES.map((s) => <option key={s} value={s}>{capital(s)}</option>)}
-          </select>
-          <select aria-label="Status" value={workflow} onChange={(e) => setWorkflow(e.target.value)}>
-            <option value="">All statuses</option>{["open", "investigating", "mitigated", "resolved"].map((w) => <option key={w} value={w}>{capital(w)}</option>)}
-          </select>
+          <MultiSelect label="Severity" format={capital} value={severity} onChange={(v) => filter("severity", v)}
+                       options={SEVERITIES.map((s) => [s, severities.get(s) ?? 0])} />
+          <MultiSelect label="Service" value={service} onChange={(v) => filter("service", v)} options={[...services].sort((a, b) => b[1] - a[1])} />
+          {filtered && <button className="btn" onClick={() => { setQuery(""); setParams({}, { replace: true }); }}>Clear filters</button>}
         </div>
-        {error ? <Problem message={error} retry={reload} /> : !rows ? <Skeleton /> :
-          rows.length ? <IncidentTable rows={rows} /> :
-          <Empty title={data!.length ? "No incidents match" : "No investigations yet"} art={<Illustration scene="quiet" decorative />} />}
-      </Panel>
+        {error ? <Problem message={error} retry={reload} /> : !data ? <Skeleton /> :
+          rows.length ? (
+            <>
+              <IncidentTable rows={rows} actions={(r) => (
+                <Menu label={`Actions for ${r.title}`} items={[
+                  { label: "Quick preview", icon: <Eye size={15} />, onSelect: () => setPreview(r.id) },
+                  { label: "Open investigation", icon: <ArrowRight size={15} />, onSelect: () => navigate(`/incidents/${r.id}`) },
+                  { label: "View logs", icon: <FileSearch size={15} />, onSelect: () => navigate(`/logs/${r.id}`) },
+                  ...STATUSES.filter((w) => w !== r.workflow).map((w) => ({ label: `Mark ${w}`, onSelect: () => setStatus(r.id, w) })),
+                ]}><MoreHorizontal size={16} aria-hidden /></Menu>
+              )} />
+              <p className="muted table-count" role="status">{rows.length} of {data.length} incidents</p>
+            </>
+          ) : <Empty title={data.length ? "No incidents match" : "No investigations yet"} art={<Illustration scene="quiet" decorative />} />}
+      </section>
       <Panel title="Sample incidents" note="Synthetic benchmark data"><Samples /></Panel>
+      {preview && <Preview id={preview} onClose={() => setPreview("")} />}
     </>
   );
 }

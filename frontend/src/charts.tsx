@@ -130,7 +130,7 @@ export function Bars({ rows, tone, verbatim }: { rows: [string, number][]; tone?
 }
 
 /** Counts per day: one series, so the panel title names it and each column reads out on hover or focus. */
-export function Columns({ rows, unit }: { rows: [string, number][]; unit: string }) {
+export function Columns({ rows, unit, caption }: { rows: [string, number][]; unit: string; caption?: string }) {
   const [active, setActive] = useState<number | null>(null);
   if (!rows.length) return <p className="muted">Nothing recorded yet.</p>;
   const peak = Math.max(...rows.map((r) => r[1]), 1);
@@ -141,20 +141,24 @@ export function Columns({ rows, unit }: { rows: [string, number][]; unit: string
       <div className="y" aria-hidden><span>{top}</span><span>{top / 2}</span><span>0</span></div>
       <div className="plot">
         {rows.map(([label, value], i) => (
-          <button key={label} aria-label={`${label}: ${value} ${unit}`} title={`${label}: ${value} ${unit}`}
+          <button key={i} aria-label={`${label}: ${value} ${unit}`} title={`${label}: ${value} ${unit}`}
                   onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
             <i style={{ height: `${(value / top) * 100}%` }} />
           </button>
         ))}
       </div>
       <div className="x" aria-hidden><span>{rows[0][0]}</span>{rows.length > 1 && <span>{rows[rows.length - 1][0]}</span>}</div>
-      <p className="readout muted" aria-live="polite">{shown ? `${shown[0]}: ${number(shown[1])} ${unit}` : `${unit} per day`}</p>
+      <p className="readout muted" aria-live="polite">{shown ? `${shown[0]}: ${number(shown[1])} ${unit}` : caption ?? `${unit} per day`}</p>
+      <details className="as-table">
+        <summary>View as table</summary>
+        <table><tbody>{rows.map(([label, value], i) => <tr key={i}><th scope="row">{label}</th><td>{number(value)} {unit}</td></tr>)}</tbody></table>
+      </details>
     </div>
   );
 }
 
 /** Parts of one whole, each labelled with its count and share. */
-export function Composition({ parts }: { parts: [string, number, "accent" | "neutral" | "other"][] }) {
+export function Composition({ parts }: { parts: [string, number, "accent" | "neutral" | "other" | "bad" | "warn" | "good"][] }) {
   const total = parts.reduce((n, p) => n + p[1], 0) || 1;
   return (
     <div>

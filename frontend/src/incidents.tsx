@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { Summary } from "./api";
 import { Badge, causeName, Confidence, day, VerificationBadge } from "./ui";
@@ -32,7 +32,7 @@ export function sortIncidents(rows: Summary[], key: SortKey, direction: Directio
   return [...rows].sort((a, b) => sign * compare(a, b, key) || b.created_at.localeCompare(a.created_at));
 }
 
-export function IncidentTable({ rows, limit }: { rows: Summary[]; limit?: number }) {
+export function IncidentTable({ rows, actions }: { rows: Summary[]; actions?: (row: Summary) => ReactNode }) {
   const [[key, direction], setSort] = useState<[SortKey, Direction]>(["severity", "descending"]);
   const navigate = useNavigate();
   const sortBy = (next: SortKey) =>
@@ -53,21 +53,23 @@ export function IncidentTable({ rows, limit }: { rows: Summary[]; limit?: number
       </label>
       <table className="data">
         <thead>
-          <tr>{heading(COLUMNS[0])}{heading(COLUMNS[1])}<th>Probable cause</th>{COLUMNS.slice(2).map(heading)}</tr>
+          <tr>{heading(COLUMNS[0])}{heading(COLUMNS[1])}<th>Probable cause</th>{COLUMNS.slice(2).map(heading)}{actions && <th><span className="sr-only">Actions</span></th>}</tr>
         </thead>
         <tbody>
-          {sortIncidents(rows, key, direction).slice(0, limit).map((r) => (
-            <tr key={r.id} onClick={(e) => !(e.target as Element).closest("a") && navigate(`/incidents/${r.id}`)}>
+          {sortIncidents(rows, key, direction).map((r) => (
+            <tr key={r.id} onClick={(e) => !(e.target as Element).closest("a, button, .menu") && navigate(`/incidents/${r.id}`)}>
               <td><Badge value={r.severity} /></td>
               <td className="title">
                 <Link to={`/incidents/${r.id}`}>{r.title}</Link>
-                <span className="muted">{r.dataset} · {r.services.slice(0, 3).join(", ") || "no services"}</span>
+                <span className="muted">{r.dataset}</span>
+                <span className="tags">{r.services.slice(0, 3).map((s) => <span key={s}>{s}</span>)}</span>
               </td>
               <td className="cause-cell">{r.root_category ? causeName(r.root_category) : <span className="muted">Undetermined</span>}</td>
               <td>{r.root_category && <Confidence score={r.confidence} />}</td>
               <td><VerificationBadge value={r.verification} /></td>
               <td className="capital">{r.workflow}</td>
               <td className="muted nowrap">{day(r.created_at)}</td>
+              {actions && <td className="row-actions">{actions(r)}</td>}
             </tr>
           ))}
         </tbody>
