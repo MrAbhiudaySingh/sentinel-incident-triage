@@ -223,3 +223,25 @@ def test_a_step_repeated_by_a_second_runbook_is_listed_once():
     report = run(DISK, {"storage.md": runbook, "disk-space.md": runbook + "\n"}).report
     assert [i.description for i in report.remediation_checklist] == ["Expand the volume."]
     assert report.verification_results.status == Verification.VERIFIED
+
+
+@pytest.mark.parametrize("changes", [{"score": 1.0}, {"level": "none"}, {"score": 0.1, "level": "high"}])
+def test_confidence_the_rules_cannot_produce_is_unverified(pool, changes):
+    def apply(report):
+        for name, value in changes.items():
+            setattr(report.confidence, name, value)
+
+    report = reverify(pool, apply)
+    assert "root_cause_support" in failed(report)
+    assert report.verification_results.status == Verification.UNVERIFIED
+
+
+def test_an_inconclusive_report_stays_inconclusive_and_cannot_claim_confidence():
+    result = run({"a.log": "2026-01-01T10:00:00Z ERROR [api] request failed"})
+    assert result.report.status.value == "inconclusive" and result.report.confidence.level == "none"
+    assert result.report.verification_results.status == Verification.VERIFIED
+    report = result.report.model_copy(deep=True)
+    report.confidence.score, report.confidence.level = 0.9, "high"
+    checked = verify(report, {}, {r.record_id: r for r in result.records})
+    assert checked.verification_results.status == Verification.UNVERIFIED
+    assert checked.probable_root_cause is None

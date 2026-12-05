@@ -135,6 +135,10 @@ def anomalies(involved: list[Group]) -> list[Anomaly]:
             for g in ordered[:ANOMALIES]]
 
 
+def level_of(score: float) -> Literal["low", "medium", "high"]:
+    return "high" if score >= HIGH_CONFIDENCE else "medium" if score >= MEDIUM_CONFIDENCE else "low"
+
+
 def confidence(chosen: Candidate | None, margin: float, competing: bool, downstream: set[str],
                has_steps: bool) -> Confidence:
     """A fixed formula, never a model's opinion of itself.
@@ -148,11 +152,9 @@ def confidence(chosen: Candidate | None, margin: float, competing: bool, downstr
     lead = min(max(margin, 0) / 2, 1)
     score = min(MAX_CONFIDENCE, round(0.55 * strength + 0.2 * lead + (0.15 if downstream else 0)
                                       + (0.1 if has_steps else 0), 2))
-    level: Literal["low", "medium", "high"] = \
-        "high" if score >= HIGH_CONFIDENCE else "medium" if score >= MEDIUM_CONFIDENCE else "low"
     comparison = f"margin over next hypothesis {min(margin, NO_COMPETITOR_MARGIN):.2f}" \
         if competing else "no competing hypothesis"
-    return Confidence(score=score, level=level, factors=[*chosen.factors, comparison])
+    return Confidence(score=score, level=level_of(score), factors=[*chosen.factors, comparison])
 
 
 def severity(signal: list[Group], failing_services: int) -> Severity:

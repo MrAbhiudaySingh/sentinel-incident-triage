@@ -22,6 +22,7 @@ from .schemas import (
     VerificationCheck,
     VerificationResults,
 )
+from .sections import MAX_CONFIDENCE, level_of
 
 # destructive commands together with what they act on: naming the tool somewhere in a source is not enough
 TARGETED = re.compile(
@@ -192,16 +193,27 @@ def _reference_problems(report: IncidentReport, documents: dict[str, Document], 
     return problems
 
 
+def _confidence_problems(report: IncidentReport) -> list[str]:
+    """Confidence must fit the claim: none without a cause, and with one a score and level the formula can give."""
+    score, level = report.confidence.score, report.confidence.level
+    if report.probable_root_cause is None:
+        claimed = score or level != "none" or report.remediation_checklist
+        return ["an inconclusive report claims confidence or remediation"] if claimed else []
+    if score > MAX_CONFIDENCE or level != level_of(score):
+        return ["confidence score and level are not ones the rules can produce"]
+    return []
+
+
 def _cause_problems(report: IncidentReport, documents: dict[str, Document], records: dict[str, Record]) -> list[str]:
     """A claimed cause needs log evidence from its own service, and its wording may not add commands."""
     cause = report.probable_root_cause
     if cause is None:
-        return []
+        return _confidence_problems(report)
     repeated = set(_repeated([e.evidence_id for e in report.supporting_evidence]))
     cited = [records[e.record_id] for e in report.supporting_evidence
              if e.evidence_id in cause.evidence_ids and e.evidence_id not in repeated
              and e.kind == "log" and e.record_id in records and e.excerpt in records[e.record_id].raw]
-    problems = []
+    problems = _confidence_problems(report)
     if not cited:
         problems.append("root cause has no log evidence")
     elif cause.service not in {r.service for r in cited}:
