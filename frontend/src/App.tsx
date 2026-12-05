@@ -9,7 +9,7 @@ import LogExplorer from "./pages/LogExplorer";
 import Overview from "./pages/Overview";
 import Runbooks from "./pages/Runbooks";
 import Settings from "./pages/Settings";
-import { setTheme } from "./theme";
+import { centre, setTheme } from "./theme";
 import { Empty, Panel, ToastContext, useLoad } from "./ui";
 
 const NAV = [
@@ -98,11 +98,12 @@ export default function App() {
         <div className="content">
           <div className="topbar">
             <button className="search" onClick={() => setPalette(true)}><Search size={15} aria-hidden /><span>Search or jump to</span><kbd>Ctrl K</kbd></button>
-            <button className="btn icon" aria-label="Switch light or dark theme" onClick={() => setTheme(dark() ? "light" : "dark")}>
+            <button className="btn icon" aria-label="Switch light or dark theme" onClick={(e) => setTheme(dark() ? "light" : "dark", centre(e.currentTarget))}>
               <Sun size={16} className="when-dark" /><Moon size={16} className="when-light" />
             </button>
           </div>
           <main id="main" tabIndex={-1}>
+            <div className="page" key={location.pathname.split("/")[1]}>
             <Routes>
               <Route path="/" element={<Overview />} />
               <Route path="/incidents" element={<Incidents />} />
@@ -113,6 +114,7 @@ export default function App() {
               <Route path="/settings" element={<Settings />} />
               <Route path="*" element={<Panel><Empty title="Page not found"><Link to="/">Go to the overview</Link></Empty></Panel>} />
             </Routes>
+            </div>
           </main>
         </div>
       </div>

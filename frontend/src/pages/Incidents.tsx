@@ -3,7 +3,7 @@ import { FormEvent, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { api, Collection, Scenario, Summary, upload } from "../api";
 import { IncidentTable, SEVERITIES } from "../incidents";
-import { capital, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
+import { Analysing, capital, Empty, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
 
 export function Samples() {
   const { data, error, reload } = useLoad<Scenario[]>("/scenarios");
@@ -24,6 +24,8 @@ export function Samples() {
     }
   };
   return (
+    <>
+    {busy && <Analysing label="Analysing logs and runbooks…" />}
     <div className="samples">
       {data.map((s) => (
         <button key={s.name} onClick={() => run(s.name)} disabled={!!busy} aria-busy={busy === s.name}>
@@ -32,6 +34,7 @@ export function Samples() {
         </button>
       ))}
     </div>
+    </>
   );
 }
 
@@ -121,9 +124,9 @@ function NewInvestigation() {
           </fieldset>
         )}
         {error && <Problem message={error} />}
-        {progress !== null && (
-          <div role="status"><progress value={progress} max={1} /> <span className="muted">{progress < 1 ? `Uploading ${Math.round(progress * 100)}%` : "Analysing logs and runbooks…"}</span></div>
-        )}
+        {progress !== null && (progress < 1
+          ? <div role="status"><progress value={progress} max={1} /> <span className="muted">Uploading {Math.round(progress * 100)}%</span></div>
+          : <Analysing label="Analysing logs and runbooks…" />)}
         <div><button className="btn primary" disabled={progress !== null}>Investigate</button></div>
       </form>
     </Panel>
