@@ -2,7 +2,7 @@ import { Cloud, HardDrive, ShieldAlert, ShieldCheck } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 import { api, Policy, Providers } from "../api";
 import { Badge, PageHeader, Panel, Problem, Skeleton, useLoad, useToast } from "../ui";
-import { centre, Theme, useTheme } from "../theme";
+import { Theme, useTheme } from "../theme";
 
 function Provider({ providers, cloud }: { providers?: Providers; cloud: boolean }) {
   if (!providers) return <Skeleton rows={1} />;
@@ -92,7 +92,7 @@ export default function Settings() {
         </div>
         <Panel title="Preferences" note="Applies at once, in this browser">
           <label className="inline">Theme
-            <select value={theme} onChange={(e) => setTheme(e.target.value as Theme, centre(e.target))}>
+            <select value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
               <option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option>
             </select>
           </label>

@@ -9,7 +9,7 @@ import LogExplorer from "./pages/LogExplorer";
 import Overview from "./pages/Overview";
 import Runbooks from "./pages/Runbooks";
 import Settings from "./pages/Settings";
-import { centre, setTheme } from "./theme";
+import { setTheme } from "./theme";
 import { Empty, Panel, ToastContext, useLoad } from "./ui";
 
 const NAV = [
@@ -98,7 +98,7 @@ export default function App() {
         <div className="content">
           <div className="topbar">
             <button className="search" onClick={() => setPalette(true)}><Search size={15} aria-hidden /><span>Search or jump to</span><kbd>Ctrl K</kbd></button>
-            <button className="btn icon" aria-label="Switch light or dark theme" onClick={(e) => setTheme(dark() ? "light" : "dark", centre(e.currentTarget))}>
+            <button className="btn icon" aria-label="Switch light or dark theme" onClick={() => setTheme(dark() ? "light" : "dark")}>
               <Sun size={16} className="when-dark" /><Moon size={16} className="when-light" />
             </button>
           </div>

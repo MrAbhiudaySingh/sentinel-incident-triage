@@ -363,8 +363,7 @@ mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; pad
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 
 /* motion: data draws itself once; only the working indicator loops */
-.page { display: flex; flex-direction: column; gap: 16px; animation: appear .28s ease-out backwards; }
-@keyframes appear { from { opacity: 0; } }
+.page { display: flex; flex-direction: column; gap: 16px; }
 .meter span, .bar { transform-origin: left; animation: grow-x .8s cubic-bezier(.2,.8,.2,1) backwards; }
 @keyframes grow-x { from { transform: scaleX(0); } }
 .columns .plot i { transform-origin: bottom; animation: grow-y .7s cubic-bezier(.2,.8,.2,1) backwards; }
@@ -384,7 +383,6 @@ mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; pad
 @keyframes slide { from { opacity: 0; transform: translateX(-10px); } }
 .inspector { animation: slide-in .22s ease-out; }
 @keyframes slide-in { from { opacity: 0; transform: translateY(10px); } }
-.palette[open] { animation: rise .18s ease-out; }
 details[open] > summary ~ * { animation: slide-in .2s ease-out; }
 .samples button svg { transition: transform .15s; }
 .samples button:hover:not(:disabled) svg { transform: translateX(3px); }
@@ -396,10 +394,43 @@ details[open] > summary ~ * { animation: slide-in .2s ease-out; }
 @keyframes read { 40% { fill: var(--accent); } }
 @keyframes scan { to { transform: translateY(56px); } }
 
-/* theme switch: the circle itself is animated in theme.ts, these are the rings riding its edge */
+/* arrivals: sections rise in turn, then their rows */
+.page > * { animation: rise-in .45s cubic-bezier(.2,.8,.2,1) backwards; }
+.page > :nth-child(2) { animation-delay: .07s; } .page > :nth-child(3) { animation-delay: .14s; }
+.page > :nth-child(4) { animation-delay: .21s; } .page > :nth-child(n+5) { animation-delay: .28s; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } }
+:is(.data tbody tr, .activity li, .samples button, .evidence > li, .checks li, .steps > li, .palette li) { animation: slide .4s cubic-bezier(.2,.8,.2,1) backwards; }
+:is(.data tbody tr, .activity li, .samples button, .evidence > li, .checks li, .steps > li, .palette li):nth-child(2) { animation-delay: .06s; }
+:is(.data tbody tr, .activity li, .samples button, .evidence > li, .checks li, .steps > li, .palette li):nth-child(3) { animation-delay: .12s; }
+:is(.data tbody tr, .activity li, .samples button, .evidence > li, .checks li, .steps > li, .palette li):nth-child(4) { animation-delay: .18s; }
+:is(.data tbody tr, .activity li, .samples button, .evidence > li, .checks li, .steps > li, .palette li):nth-child(5) { animation-delay: .24s; }
+:is(.data tbody tr, .activity li, .samples button, .evidence > li, .checks li, .steps > li, .palette li):nth-child(n+6) { animation-delay: .3s; }
+.checks li svg { animation: pop .45s .35s cubic-bezier(.3,1.6,.5,1) backwards; }
+@keyframes pop { from { opacity: 0; transform: scale(.2); } }
+
+/* answers to what you just did */
+.btn { transition: border-color .15s, background-color .15s, transform .15s cubic-bezier(.3,1.6,.5,1); }
+.btn:active:not(:disabled) { transform: scale(.95); }
+.btn.icon svg { animation: turn .5s cubic-bezier(.3,1.4,.5,1); }
+@keyframes turn { from { opacity: 0; transform: rotate(-120deg) scale(.4); } }
+.steps input:checked { animation: tick .35s cubic-bezier(.3,1.6,.5,1); }
+@keyframes tick { from { transform: scale(.5); } }
+.sidebar nav a.active { animation: select .3s ease-out; }
+@keyframes select { from { background-color: transparent; } }
+.sidebar nav a.active svg { animation: pop .4s cubic-bezier(.3,1.6,.5,1); }
+.samples button { transition: border-color .15s, background-color .15s, transform .2s ease-out, box-shadow .2s; }
+.samples button:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 22px -14px rgb(0 0 0 / .45); }
+.toasts div { position: relative; overflow: hidden; animation: toast .35s cubic-bezier(.2,.9,.3,1.2); }
+.toasts div::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: currentColor; opacity: .35; transform-origin: left; animation: drain 3.5s linear forwards; }
+.toasts div.error::after { animation-duration: 8s; }
+@keyframes toast { from { opacity: 0; transform: translateX(110%); } }
+@keyframes drain { to { transform: scaleX(0); } }
+.palette[open] { animation: unfold .22s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes unfold { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
+
+/* theme switch: the new theme shows through the ink sprite; theme.ts steps through its frames */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-.ripple { position: fixed; z-index: 100; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent); pointer-events: none; opacity: 0; animation: ripple .85s cubic-bezier(.3,.7,.3,1) forwards; }
-@keyframes ripple { from { scale: 0; opacity: .75; } to { scale: 1.05; opacity: 0; } }
+.inking::view-transition-new(root) { mask-image: url("./assets/ink.png"); mask-repeat: no-repeat; mask-size: 2500% 100%; }
 
 @media (max-width: 1180px) {
   .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "finding" "rail" "detail"; grid-template-rows: none; }
@@ -468,6 +499,5 @@ details[open] > summary ~ * { animation: slide-in .2s ease-out; }
   .btn.icon { width: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ripple { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
