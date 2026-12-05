@@ -3,6 +3,7 @@
 import json
 import sqlite3
 import uuid
+from collections.abc import Callable
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import UTC, datetime
@@ -42,6 +43,8 @@ CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 # set per request in the public demo, so each visitor reads and writes their own database
 workspace: ContextVar[Path | None] = ContextVar("sentinel_workspace", default=None)
+# set for requests that may store something in a demo: allocates the visitor's database when first needed
+allocate: ContextVar[Callable[[], Path] | None] = ContextVar("sentinel_allocate", default=None)
 
 
 def now() -> str:
@@ -60,6 +63,11 @@ class Store:
         self.fixed_policy = fixed_policy
         with self._connect() as db:
             db.executescript(SCHEMA)
+
+    def claim(self) -> None:
+        """Call once input is known to be good and before the first write."""
+        if make := allocate.get():
+            workspace.set(make())
 
     @contextmanager
     def _connect(self):

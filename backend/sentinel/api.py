@@ -146,10 +146,8 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
         dataset = name.strip() or ", ".join(n for n, _ in log_files)[:120]
 
         def work():
-            if documents:
-                added = service.add_runbooks(collection.strip() or "Uploaded runbooks", documents)
-                selected.append(added["collection_id"])
-            return {"id": service.investigate(log_files, list(dict.fromkeys(selected)), dataset)}
+            return {"id": service.investigate(log_files, list(dict.fromkeys(selected)), dataset,
+                                              documents, collection.strip())}
 
         try:
             return await analyse(work)

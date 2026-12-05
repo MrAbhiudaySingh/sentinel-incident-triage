@@ -10,8 +10,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 
 from .config import Settings
-from .demo import COOKIE, SAVED, NoRoom, Workspaces, lost
-from .storage import workspace
+from .demo import COOKIE, INSTANCE, SAVED, NoRoom, Visit, Workspaces, lost, servers
+from .storage import allocate, workspace
 
 log = logging.getLogger("sentinel.api")
 
@@ -91,26 +91,30 @@ def install_guard(app: FastAPI, settings: Settings) -> None:  # noqa: C901
         return not limiter.allow("any", client, settings.rate_limit_per_minute) or \
             (heavy and not limiter.allow("heavy", client, settings.analyses_per_minute))
 
-    def enter_workspace(store: Workspaces, request: Request, heavy: bool) -> str | JSONResponse:
-        """Point this request at the visitor's own database. Returns their token, or a refusal."""
+    def enter_workspace(store: Workspaces, request: Request, heavy: bool) -> Visit | JSONResponse:
+        """Point this request at the visitor's own database. Nothing is created here."""
         token = store.token(request.cookies.get(COOKIE))
-        full = heavy and store.size(token) >= settings.max_session_bytes
-        try:
-            # only uploads and analyses create one, so their stricter limit also bounds how fast they appear
-            database = store.open(token, writing=heavy)
-        except NoRoom:
-            return refuse(503, "The demonstration is full right now. Try again in a few minutes.")
-        if full:
+        if heavy and store.size(token) >= settings.max_session_bytes:
             return refuse(507, "This demo workspace is full. Delete an investigation or runbook first.")
+        database = store.open(token)
         workspace.set(database)
-        lost.set(SAVED in request.cookies and database == store.empty)
-        return token
+        visit = Visit(store, token)
+        # only uploads and analyses may create one, so their stricter limit also bounds how fast they appear
+        allocate.set(visit.claim if heavy else None)
+        held = servers(request.cookies.get(SAVED))
+        lost.set(SAVED in request.cookies and (database == store.empty or any(s != INSTANCE for s in held)))
+        return visit
 
     def keep_workspace(store: Workspaces, token: str, request: Request, response: Response) -> None:
         secure = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
-        names = [COOKIE] + ([SAVED] if store.size(token) or SAVED in request.cookies else [])
-        for name in names:
-            response.set_cookie(name, token if name == COOKIE else "1", max_age=settings.workspace_ttl_s,
+        cookies = {COOKIE: token}
+        held = servers(request.cookies.get(SAVED))
+        if store.size(token):
+            held = [s for s in held if s != INSTANCE] + [INSTANCE]
+        if held or SAVED in request.cookies:
+            cookies[SAVED] = ".".join(held) or "1"
+        for name, value in cookies.items():
+            response.set_cookie(name, value, max_age=settings.workspace_ttl_s,
                                 httponly=True, samesite="lax", secure=secure)
 
     @app.middleware("http")
@@ -122,23 +126,31 @@ def install_guard(app: FastAPI, settings: Settings) -> None:  # noqa: C901
             return refuse(429, "Too many requests. Wait a minute and try again.")
         if method not in SAFE_METHODS and (refusal := write_refusal(request, settings, origins)):
             return refuse(*refusal)
-        token = None
+        visit = None
         if workspaces:
             entered = enter_workspace(workspaces, request, heavy)
             if isinstance(entered, JSONResponse):
                 return entered
-            token = entered
+            visit = entered
+        failed = True
         try:
             response = await call_next(request)
+            failed = response.status_code >= 400
+        except NoRoom:
+            return refuse(503, "The demonstration is full right now. Try again in a few minutes.")
         except Exception as error:  # the last line of defence: nothing internal reaches the client
+            # %r: a decoded path can hold line breaks, which must not start new log lines
             if demo:  # exception messages can quote uploaded text, which stays out of hosted logs
-                log.error("unhandled %s on %s %s", type(error).__name__, method, path)
+                log.error("unhandled %s on %s %r", type(error).__name__, method, path)
             else:
-                log.exception("unhandled error on %s %s", method, path)
+                log.exception("unhandled error on %s %r", method, path)
             return refuse(500, "Something went wrong on the server. Check the server log.")
+        finally:
+            if visit:
+                visit.close(failed)
         response.headers.update(headers)
         if api:
             response.headers["Cache-Control"] = "no-store"
-        if workspaces and token:
-            keep_workspace(workspaces, token, request, response)
+        if workspaces and visit:
+            keep_workspace(workspaces, visit.token, request, response)
         return response

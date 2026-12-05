@@ -169,7 +169,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </button>
           </div>
           <main id="main" tabIndex={-1}>
-            {analytics.data?.workspace_reset && <Problem message="Demo storage is temporary, and your earlier results are not on the server that answered. Reload, or run the investigation again." />}
+            {analytics.data?.workspace_reset && <Problem message="Demo storage is temporary, and the server that answered does not have all your earlier results. Reload, or run the investigation again." />}
             {children}
           </main>
         </div>

@@ -50,6 +50,7 @@ class Service:
         return {"providers": rows, "embedder": self.embedder.name}
 
     def add_runbooks(self, collection: str, files: list[tuple[str, str]]) -> dict:
+        self.store.claim()
         collection_id = self.store.ensure_collection(collection)
         documents = [make_document(collection_id, name, text) for name, text in unique_names(files)]
         for document in documents:
@@ -60,7 +61,9 @@ class Service:
         return {"collection_id": collection_id, "documents": [d.document_id for d in documents],
                 "chunks": len(index.chunks), "chunks_embedded": index.embedded}
 
-    def investigate(self, logs: list[tuple[str, str]], collection_ids: list[str], dataset: str) -> str:
+    def investigate(self, logs: list[tuple[str, str]], collection_ids: list[str], dataset: str,
+                    runbooks: list[tuple[str, str]] | None = None, collection: str = "") -> str:
+        """Everything is checked before anything, uploaded runbooks included, is stored."""
         known = {c["id"] for c in self.store.collections()}
         if unknown := set(collection_ids) - known:
             raise IngestError(f"unknown runbook collection: {', '.join(sorted(unknown))[:80]}")
@@ -70,6 +73,10 @@ class Service:
             raise IngestError("no log records were found in the upload")
         if len(records) > self.settings.max_log_records:
             raise IngestError(f"more than {self.settings.max_log_records} records; split the upload")
+        self.store.claim()
+        if runbooks:
+            added = self.add_runbooks(collection or "Uploaded runbooks", runbooks)["collection_id"]
+            collection_ids = list(dict.fromkeys([*collection_ids, added]))
         policy = self.store.policy()
         result = investigate(records, self.store.documents(collection_ids), self.embedder, policy,
                              self.local if policy.use_local_model else None,
