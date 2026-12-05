@@ -36,31 +36,73 @@ def _normalise(text: str) -> str:
 
 
 def verify(report: IncidentReport, documents: dict[str, Document], records: dict[str, Record]) -> IncidentReport:
-    """Return a copy of the report with citation statuses and verification results filled in."""
+    """Return a copy of the report with citation statuses and verification results filled in.
+
+    A failed critical check makes the report unverified. Any other failure makes it partially verified,
+    unless every remediation step lost its source, which leaves nothing to rely on.
+    """
     report = report.model_copy(deep=True)
     checks: list[VerificationCheck] = []
-    fatal = degraded = False
+    fatal = False
 
-    def check(name: str, problems: list[str], ok: str, critical: bool = True):
-        nonlocal fatal, degraded
+    def check(name: str, problems: list[str], ok: str, critical: bool = True) -> None:
+        nonlocal fatal
         checks.append(VerificationCheck(name=name, passed=not problems,
                                         detail=ok if not problems else "; ".join(problems[:5])))
-        if problems:
-            fatal, degraded = fatal or critical, True
+        fatal = fatal or (critical and bool(problems))
 
+    verdicts, broken = _judge_citations(report, documents)
+    check("citation_integrity", broken,
+          f"{len(verdicts)} citation(s) match the original Markdown line for line", critical=False)
+    steps = report.remediation_checklist
+    check("remediation_provenance", _check_provenance(report),
+          f"{len(steps)} step(s) and their commands come verbatim from cited passages", critical=False)
+    rejected = sum(i.citation.verification_status == ItemStatus.REJECTED for i in steps)
+    check("remediation_source_coverage", [f"{rejected} step(s) have no verified source"] if rejected else [],
+          "every remediation step has a verified source", critical=False)
+    check("evidence_references", _reference_problems(report, records, verdicts),
+          f"{len(report.supporting_evidence)} evidence item(s) resolve to original records")
+    cause = report.probable_root_cause
+    check("root_cause_support", _cause_problems(report, documents, records),
+          "root cause is backed by log evidence" if cause else "no cause claimed (inconclusive)")
+    uncovered = ["no applicable runbook step was found for the identified cause"] if cause and not steps else []
+    check("remediation_available", uncovered, "remediation guidance is present where a cause is claimed",
+          critical=False)
+    check("schema_compliance", _schema_problems(report), "report matches the strict schema")
+
+    if fatal or (steps and rejected == len(steps)):
+        status = Verification.UNVERIFIED
+    elif all(c.passed for c in checks):
+        status = Verification.VERIFIED
+    else:
+        status = Verification.PARTIALLY_VERIFIED
+    report.verification_results = VerificationResults(status=status, checks=checks)
+    return report
+
+
+def _judge_citations(report: IncidentReport,
+                     documents: dict[str, Document]) -> tuple[dict[str, str | None], list[str]]:
+    """Re-read every citation from its source and mark it.
+
+    Returns the verdict by citation id, and every failure: each id appears twice (in the list and on its
+    step), and a bad copy must be reported even when the other one is sound.
+    """
     verdicts: dict[str, str | None] = {}
-    citation_problems, item_problems = [], []
+    broken: set[str] = set()
     for citation in [*report.citations, *(i.citation for i in report.remediation_checklist)]:
         reason = citation_failure(citation, documents)
         citation.verification_status = ItemStatus.REJECTED if reason else ItemStatus.VERIFIED
         citation.failure_reason = reason
         verdicts[citation.citation_id] = reason
         if reason:
-            citation_problems.append(f"{citation.citation_id}: {reason}")
-    check("citation_integrity", sorted(set(citation_problems)),
-          f"{len(verdicts)} citation(s) match the original Markdown line for line", critical=False)
+            broken.add(f"{citation.citation_id}: {reason}")
+    return verdicts, sorted(broken)
 
+
+def _check_provenance(report: IncidentReport) -> list[str]:
+    """Each step must say exactly what its cited passage says. Steps that do not are marked rejected."""
     listed = {c.citation_id: c for c in report.citations}
+    problems = []
     for item in report.remediation_checklist:
         problem = None
         if item.citation.citation_id not in listed:
@@ -76,16 +118,14 @@ def verify(report: IncidentReport, documents: dict[str, Document], records: dict
         if problem or item.citation.failure_reason:
             item.citation.verification_status = ItemStatus.REJECTED
             item.citation.failure_reason = item.citation.failure_reason or problem
-            if problem:
-                item_problems.append(f"{item.step_id}: {problem}")
-    check("remediation_provenance", item_problems,
-          f"{len(report.remediation_checklist)} step(s) and their commands come verbatim from cited passages",
-          critical=False)
-    rejected = [i.step_id for i in report.remediation_checklist
-                if i.citation.verification_status == ItemStatus.REJECTED]
-    check("remediation_source_coverage", [f"{len(rejected)} step(s) have no verified source"] if rejected else [],
-          "every remediation step has a verified source", critical=False)
+        if problem:
+            problems.append(f"{item.step_id}: {problem}")
+    return problems
 
+
+def _reference_problems(report: IncidentReport, records: dict[str, Record],
+                        verdicts: dict[str, str | None]) -> list[str]:
+    """Every id the report mentions must resolve to a real record, citation or evidence item."""
     evidence = {e.evidence_id: e for e in report.supporting_evidence}
     problems = []
     for item in evidence.values():
@@ -106,36 +146,27 @@ def verify(report: IncidentReport, documents: dict[str, Document], records: dict
         used += report.probable_root_cause.evidence_ids
     if unknown := set(used) - set(evidence):
         problems.append(f"unknown evidence id(s): {', '.join(sorted(unknown))}")
-    check("evidence_references", problems, f"{len(evidence)} evidence item(s) resolve to original records")
+    return problems
 
+
+def _cause_problems(report: IncidentReport, documents: dict[str, Document], records: dict[str, Record]) -> list[str]:
+    """A claimed cause needs log evidence, and its wording may not contain commands found in no source."""
     cause = report.probable_root_cause
-    problems = []
-    if cause:
-        if not any(evidence.get(i) and evidence[i].kind == "log" for i in cause.evidence_ids):
-            problems.append("root cause has no log evidence")
-        corpus = _normalise(" ".join([r.raw for r in records.values()] + [d.content for d in documents.values()]))
-        narrative = " ".join([report.summary, cause.statement, cause.explanation])
-        for match in SHELLISH.finditer(narrative):
-            if _normalise(match[0].strip("`")) not in corpus:
-                snippet = " ".join(match[0].split())[:60]
-                problems.append(f"narrative contains unsourced command text: {snippet}")
-    check("root_cause_support", problems,
-          "root cause is backed by log evidence" if cause else "no cause claimed (inconclusive)")
+    if cause is None:
+        return []
+    log_evidence = {e.evidence_id for e in report.supporting_evidence if e.kind == "log"}
+    problems = [] if log_evidence & set(cause.evidence_ids) else ["root cause has no log evidence"]
+    corpus = _normalise(" ".join([r.raw for r in records.values()] + [d.content for d in documents.values()]))
+    for match in SHELLISH.finditer(" ".join([report.summary, cause.statement, cause.explanation])):
+        if _normalise(match[0].strip("`")) not in corpus:
+            snippet = " ".join(match[0].split())[:60]
+            problems.append(f"narrative contains unsourced command text: {snippet}")
+    return problems
 
-    uncovered = ["no applicable runbook step was found for the identified cause"] \
-        if cause and not report.remediation_checklist else []
-    check("remediation_available", uncovered, "remediation guidance is present where a cause is claimed",
-          critical=False)
 
+def _schema_problems(report: IncidentReport) -> list[str]:
     try:
         IncidentReport.model_validate_json(report.model_dump_json())
-        problems = []
     except ValidationError as error:
-        problems = [f"{error.error_count()} schema violation(s)"]
-    check("schema_compliance", problems, "report matches the strict schema")
-
-    if report.remediation_checklist and len(rejected) == len(report.remediation_checklist):
-        fatal = True
-    status = Verification.UNVERIFIED if fatal else Verification.PARTIALLY_VERIFIED if degraded else Verification.VERIFIED
-    report.verification_results = VerificationResults(status=status, checks=checks)
-    return report
+        return [f"{error.error_count()} schema violation(s)"]
+    return []

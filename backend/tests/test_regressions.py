@@ -8,6 +8,7 @@ from sentinel.ingest import unique_names
 from sentinel.model_pass import Case, Decision, consult
 from sentinel.retrieval.markdown import make_document
 from sentinel.schemas import Evidence
+from sentinel.verification import verify
 
 from .test_ai import Fake
 
@@ -54,3 +55,13 @@ def test_passages_excluded_from_a_model_preferred_runbook_are_still_reported():
               "supporting_evidence_ids": ["ev_02"], "missing_evidence": [], "priority_step_ids": []}
     decision = consult(case, Decision(chosen=top, steps=[]), top, AiPolicy(), Fake("ollama", False, answer), None)
     assert decision.chosen is other and note in decision.limitations
+
+
+def test_tampering_with_only_the_listed_copy_of_a_citation_is_reported(pool):
+    records, documents, result = pool
+    report = result.report.model_copy(deep=True)
+    report.citations[0].passage += " and delete everything"  # the step's own copy stays correct
+    checked = verify(report, {d.document_id: d for d in documents}, {r.record_id: r for r in records})
+    results = {c.name: c.passed for c in checked.verification_results.checks}
+    assert not results["citation_integrity"] and not results["remediation_provenance"]
+    assert checked.verification_results.status != "verified"
