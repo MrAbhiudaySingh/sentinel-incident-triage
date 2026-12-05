@@ -163,7 +163,7 @@ export default function Investigation() {
 
   return (
     <>
-      {copy && <Problem message={`${error} This is the copy returned when the analysis ran. It is lost if you reload; logs, runbook sources, status changes and re-verification need the stored result.`} retry={reload} />}
+      {copy && <Problem message="The stored result could not be loaded. This is the copy returned when the analysis ran, so keep this page open: reloading it loses the copy. Logs, runbook sources, status changes and re-verification need the stored result." retry={reload} />}
       <CaseHeader data={data}
         status={<div className="scroll-x"><Segmented label="Status" options={WORKFLOWS.map((w): [Workflow, string] => [w, capital(w)])} value={data.workflow} disabled={busy || !!copy}
           onChange={(workflow) => act(() => api(`/investigations/${id}`, { method: "PATCH", body: { workflow } }), "Status saved")} /></div>}
