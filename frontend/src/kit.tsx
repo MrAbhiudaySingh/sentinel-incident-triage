@@ -143,9 +143,9 @@ function Modal({ title, onClose, className, children }: { title: string; onClose
   );
 }
 
-export function Drawer({ title, onClose, children, footer, className = "" }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; className?: string }) {
+export function Drawer({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
   return (
-    <Modal title={title} onClose={onClose} className={`drawer ${className}`}>
+    <Modal title={title} onClose={onClose} className="drawer">
       <div className="drawer-body">
         <header><h2>{title}</h2><button type="button" className="btn icon" aria-label="Close" onClick={onClose}><X size={16} /></button></header>
         <div className="drawer-scroll">{children}</div>

@@ -175,4 +175,4 @@ Automated tests: 71 backend tests (92% line coverage) and 7 frontend tests. They
 
 ## Credits
 
-[Archivo](https://github.com/Omnibus-Type/Archivo) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) typefaces (SIL Open Font License) and [Lucide](https://lucide.dev) icons (ISC). All logs and runbooks in `benchmarks/` are synthetic.
+[Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Lucide](https://lucide.dev) icons (ISC). All logs and runbooks in `benchmarks/` are synthetic.
