@@ -4,10 +4,11 @@ from fastapi.testclient import TestClient
 from sentinel.analysis import investigate
 from sentinel.api import create_app
 from sentinel.config import ROOT, Settings
+from sentinel.ingest import read_folder
 from sentinel.logs.parser import parse_log
 from sentinel.retrieval.index import HashEmbedder
 from sentinel.retrieval.markdown import make_document
-from sentinel.service import Service, read_folder
+from sentinel.service import Service
 
 SCENARIOS = ROOT / "benchmarks" / "scenarios"
 

@@ -19,10 +19,7 @@ class Document:
 
     @property
     def title(self) -> str:
-        for line in self.content.splitlines():
-            if match := HEADING.match(line):
-                return match[2]
-        return self.path
+        return title_of(self.content, self.path)
 
 
 @dataclass(frozen=True)
@@ -37,6 +34,17 @@ class Chunk:
     @property
     def sha256(self) -> str:
         return hashlib.sha256(f"{self.section}\n{self.text}".encode()).hexdigest()
+
+
+def title_of(content: str, fallback: str) -> str:
+    """The first heading outside code fences: a `# comment` in a shell block is not a title."""
+    fenced = False
+    for line in content.splitlines():
+        if FENCE.match(line):
+            fenced = not fenced
+        elif not fenced and (match := HEADING.match(line)):
+            return match[2]
+    return fallback
 
 
 def make_document(collection_id: str, path: str, content: str) -> Document:

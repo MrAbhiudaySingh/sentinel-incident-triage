@@ -7,7 +7,7 @@ from .ai.providers import AnthropicProvider, OllamaProvider, Provider
 from .ai.router import AiPolicy
 from .analysis import investigate
 from .config import Settings
-from .ingest import IngestError, unique_names
+from .ingest import IngestError, read_folder, unique_names
 from .logs.parser import parse_log
 from .retrieval.index import Embedder, Index, make_embedder
 from .retrieval.markdown import chunk_document, make_document
@@ -98,7 +98,3 @@ class Service:
         collection = self.add_runbooks(f"Sample: {match['title']}", read_folder(folder / "runbooks"))
         return self.investigate(read_folder(folder / "logs"), [collection["collection_id"]],
                                 f"Sample: {match['title']}")
-
-
-def read_folder(folder: Path) -> list[tuple[str, str]]:
-    return [(p.name, p.read_text("utf-8")) for p in sorted(folder.iterdir()) if p.is_file()]

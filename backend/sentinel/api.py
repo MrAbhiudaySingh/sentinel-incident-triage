@@ -213,16 +213,11 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
 
     @app.get("/api/documents")
     def documents():
-        rows = store.document_rows()
-        for row in rows:
-            content = row.pop("content")
-            title = next((l.lstrip("# ").strip() for l in content.split("\n") if l.startswith("#")), row["path"])
-            row.update(title=title, lines=content.count("\n") + 1)
-        return rows
+        return [{k: v for k, v in row.items() if k != "content"} for row in store.document_rows()]
 
     @app.get("/api/documents/{document_id}")
     def document(document_id: str):
-        return found(next((r for r in store.document_rows() if r["id"] == document_id), None), "Document")
+        return found(next(iter(store.document_rows(document_id)), None), "Document")
 
     @app.delete("/api/documents/{document_id}", status_code=204)
     def delete_document(document_id: str):
@@ -332,7 +327,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
             "activity_by_day": [{"day": d, "investigations": days[d]} for d in sorted(days)[-30:]],
             "records": {k: totals.get(k, 0) for k in ("total_records", "noise_records", "signal_records")},
             "median_duration_ms": sorted(r["duration_ms"] for r in rows)[len(rows) // 2] if rows else 0,
-            "runbooks": len(store.document_rows()),
+            "runbooks": store.document_count(),
             "recent_activity": store.activity(),
             "public_demo": demo,
             "workspace_reset": lost.get(),

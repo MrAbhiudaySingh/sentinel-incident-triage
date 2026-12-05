@@ -13,7 +13,7 @@ import numpy as np
 from .ai.router import AiPolicy
 from .analysis import Result
 from .logs.parser import Record
-from .retrieval.markdown import Document
+from .retrieval.markdown import Document, title_of
 from .schemas import IncidentReport, LogLevel
 
 SCHEMA = """
@@ -124,9 +124,18 @@ class Store:
         return [Document(r["id"], r["collection_id"], r["path"], r["content"], r["sha256"])
                 for r in self._rows(sql + " ORDER BY path, id", args)]
 
-    def document_rows(self) -> list[dict]:
-        return self._rows("SELECT d.id, d.collection_id, c.name AS collection, d.path, d.sha256, d.indexed_at, "
-                          "d.content FROM documents d JOIN collections c ON c.id = d.collection_id ORDER BY d.path")
+    def document_rows(self, document_id: str | None = None) -> list[dict]:
+        """Stored runbooks as the interface lists them, with title and length derived from the content."""
+        where, args = ("WHERE d.id = ? ", (document_id,)) if document_id else ("", ())
+        rows = self._rows("SELECT d.id, d.collection_id, c.name AS collection, d.path, d.sha256, d.indexed_at, "
+                          "d.content FROM documents d JOIN collections c ON c.id = d.collection_id "
+                          f"{where}ORDER BY d.path", args)
+        for row in rows:
+            row.update(title=title_of(row["content"], row["path"]), lines=row["content"].count("\n") + 1)
+        return rows
+
+    def document_count(self) -> int:
+        return self._rows("SELECT COUNT(*) AS n FROM documents")[0]["n"]
 
     def delete_document(self, document_id: str) -> bool:
         with self._connect() as db:

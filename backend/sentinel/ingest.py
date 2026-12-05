@@ -1,6 +1,7 @@
 """Validation of untrusted files. Filenames are labels only and are never used as filesystem paths."""
 
 import re
+from pathlib import Path
 
 LOG_EXTENSIONS = (".log", ".txt", ".json", ".jsonl", ".ndjson")
 RUNBOOK_EXTENSIONS = (".md", ".markdown")
@@ -34,12 +35,22 @@ def decode(name: str, data: bytes, extensions: tuple[str, ...], max_bytes: int) 
 
 
 def unique_names(files: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    seen: dict[str, int] = {}
+    """Number repeated names. Names become record and document ids, so no two files may end up with the same one."""
+    taken: set[str] = set()
     result = []
     for name, text in files:
-        seen[name] = seen.get(name, 0) + 1
-        if seen[name] > 1:
-            stem, dot, extension = name.rpartition(".")
-            name = f"{stem}-{seen[name]}{dot}{extension}"
-        result.append((name, text))
+        stem, dot, extension = name.rpartition(".")
+        if not dot:
+            stem, extension = name, ""
+        candidate, copy = name, 1
+        while candidate in taken:  # the numbered form can itself be the name of another upload
+            copy += 1
+            candidate = f"{stem}-{copy}{dot}{extension}"
+        taken.add(candidate)
+        result.append((candidate, text))
     return result
+
+
+def read_folder(folder: Path) -> list[tuple[str, str]]:
+    """The (name, text) pairs of a bundled sample folder, in a stable order."""
+    return [(p.name, p.read_text("utf-8")) for p in sorted(folder.iterdir()) if p.is_file()]
