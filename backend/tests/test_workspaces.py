@@ -45,9 +45,8 @@ def test_a_request_that_is_refused_allocates_nothing(demo, tmp_path, path, reque
 def test_too_many_records_store_nothing_not_even_the_uploaded_runbook(tmp_path):
     settings = demo_settings(tmp_path, max_log_records=1)
     client = visitor(create_app(settings, Service(settings, embedder=HashEmbedder())))
-    response = client.post("/api/investigations", files=[("logs", ("a.log", LOG[1] + b"
-" + LOG[1])),
-                                                         ("runbooks", RUNBOOK)])
+    two_lines = b"\n".join([LOG[1], LOG[1]])
+    response = client.post("/api/investigations", files=[("logs", ("a.log", two_lines)), ("runbooks", RUNBOOK)])
     assert response.status_code == 422 and "records" in response.json()["detail"]
     assert workspaces(tmp_path) == [] and client.get("/api/collections").json() == []
 
